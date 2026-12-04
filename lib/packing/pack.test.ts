@@ -1,0 +1,206 @@
+import { describe, expect, it } from "vitest";
+
+import { CATALOG, type CartonCode } from "../data/catalog";
+import { generateDay } from "../generate";
+import { packTrailer, type LoadPlan, type PackBox, type Placement } from "./pack";
+import { TRAILER_53, type TrailerSpec } from "./trailer";
+
+let seq = 0;
+function box(stopId: string, code: CartonCode, extra: Partial<PackBox> = {}): PackBox {
+  const c = CATALOG[code];
+  seq += 1;
+  return { id: `t${String(seq).padStart(4, "0")}`, stopId, l: c.l, w: c.w, h: c.h, weight: (c.minKg + c.maxKg) / 2, fragile: false, highValue: false, maxStackKg: c.maxStackKg, ...extra };
+}
+
+function many(n: number, stopId: string, code: CartonCode, extra: Partial<PackBox> = {}) {
+  return Array.from({ length: n }, () => box(stopId, code, extra));
+}
+
+const overlap = (a0: number, a1: number, b0: number, b1: number) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+const EPS = 1e-6;
+
+function assertGeometry(plan: LoadPlan, t: TrailerSpec = plan.trailer) {
+  const ps = plan.placements;
+  for (const p of ps) {
+    expect(p.x).toBeGreaterThanOrEqual(-EPS);
+    expect(p.y).toBeGreaterThanOrEqual(-EPS);
+    expect(p.z).toBeGreaterThanOrEqual(-EPS);
+    expect(p.x + p.l).toBeLessThanOrEqual(t.length + EPS);
+    expect(p.y + p.w).toBeLessThanOrEqual(t.width + EPS);
+    expect(p.z + p.h).toBeLessThanOrEqual(t.height + EPS);
+  }
+  for (let i = 0; i < ps.length; i++)
+    for (let j = i + 1; j < ps.length; j++) {
+      const a = ps[i];
+      const b = ps[j];
+      const v = overlap(a.x, a.x + a.l, b.x, b.x + b.l) * overlap(a.y, a.y + a.w, b.y, b.y + b.w) * overlap(a.z, a.z + a.h, b.z, b.z + b.h);
+      expect(v, `${a.boxId} overlaps ${b.boxId}`).toBeLessThanOrEqual(EPS);
+    }
+}
+
+/** Fraction of p's base resting on boxes whose top is exactly p.z. */
+function measuredSupport(p: Placement, all: Placement[]) {
+  if (p.z <= EPS) return 1;
+  let area = 0;
+  for (const o of all) {
+    if (o === p || Math.abs(o.z + o.h - p.z) > EPS) continue;
+    area += overlap(p.x, p.x + p.l, o.x, o.x + o.l) * overlap(p.y, p.y + p.w, o.y, o.y + o.w);
+  }
+  return area / (p.l * p.w);
+}
+
+describe("packTrailer: LIFO stop zones", () => {
+  it("puts the last stop at the nose and the first stop at the door, in contiguous slices", () => {
+    const route = ["A", "B", "C"];
+    const boxes = [...many(30, "A", "M"), ...many(20, "B", "L"), ...many(25, "C", "XL"), ...many(2, "B", "PLT")];
+    const plan = packTrailer(boxes, route);
+    expect(plan.overflow).toHaveLength(0);
+    assertGeometry(plan);
+
+    // Zones listed in load order: C (last stop) first.
+    expect(plan.zones.map((z) => z.stopId)).toEqual(["C", "B", "A"]);
+    for (let i = 1; i < plan.zones.length; i++) expect(plan.zones[i].xStart).toBeCloseTo(plan.zones[i - 1].xEnd);
+
+    // Every box of an earlier stop sits entirely door-side of every box of a later stop.
+    const rank = new Map(route.map((s, i) => [s, i]));
+    for (const a of plan.placements)
+      for (const b of plan.placements) {
+        if (rank.get(a.stopId)! < rank.get(b.stopId)!) expect(a.x).toBeGreaterThanOrEqual(b.x + b.l - EPS);
+      }
+
+    // Load sequence: all of C, then all of B, then all of A.
+    const seqStops = plan.placements.map((p) => p.stopId);
+    expect(seqStops.indexOf("B")).toBeGreaterThan(seqStops.lastIndexOf("C"));
+    expect(seqStops.indexOf("A")).toBeGreaterThan(seqStops.lastIndexOf("B"));
+  });
+
+  it("keeps LIFO on a full generated day", () => {
+    const day = generateDay(20261203);
+    const route = day.stops.map((s) => s.id);
+    const plan = packTrailer(day.boxes, route);
+    assertGeometry(plan);
+    const rank = new Map(route.map((s, i) => [s, i]));
+    for (const a of plan.placements)
+      for (const b of plan.placements) if (rank.get(a.stopId)! < rank.get(b.stopId)!) expect(a.x).toBeGreaterThanOrEqual(b.x + b.l - EPS);
+    expect(plan.placements.length + plan.overflow.length).toBe(day.boxes.length);
+  });
+});
+
+describe("packTrailer: support", () => {
+  it("rests every stacked box on at least 75% of its base", () => {
+    const boxes = [...many(40, "A", "S"), ...many(30, "A", "M"), ...many(20, "A", "L"), ...many(10, "A", "TALL"), ...many(8, "A", "FLAT")];
+    const plan = packTrailer(boxes, ["A"]);
+    assertGeometry(plan);
+    const stacked = plan.placements.filter((p) => p.z > 0);
+    expect(stacked.length).toBeGreaterThan(0);
+    for (const p of plan.placements) {
+      expect(p.support).toBeGreaterThanOrEqual(0.75 - EPS);
+      expect(measuredSupport(p, plan.placements)).toBeGreaterThanOrEqual(0.75 - EPS);
+    }
+  });
+
+  it("refuses a box that would overhang more than the allowed ratio", () => {
+    // A tiny 10 x 10 trailer slot: one 10x10x10 base, then a 20x10 box can only sit half on it.
+    const t: TrailerSpec = { ...TRAILER_53, length: 20, width: 10, height: 30 };
+    const base = box("A", "S", { id: "base", l: 10, w: 10, h: 10, weight: 50, maxStackKg: 500 });
+    const wide = box("A", "S", { id: "wide", l: 20, w: 10, h: 10, weight: 1 });
+    // Wide box is lighter so it is packed second; floor beside the base is free, so block it.
+    const blocker = box("A", "S", { id: "blocker", l: 10, w: 10, h: 25, weight: 40, maxStackKg: 0 });
+    const plan = packTrailer([base, blocker, wide], ["A"], t);
+    expect(plan.overflow.map((o) => o.boxId)).toContain("wide");
+  });
+});
+
+describe("packTrailer: fragile and high-value", () => {
+  it("never stacks anything on a fragile or high-value box", () => {
+    const boxes = [
+      ...many(12, "A", "S", { fragile: true }),
+      ...many(8, "A", "M", { highValue: true }),
+      ...many(60, "A", "S"),
+      ...many(40, "A", "M"),
+      ...many(15, "B", "L"),
+      ...many(10, "B", "M", { fragile: true }),
+    ];
+    const plan = packTrailer(boxes, ["A", "B"]);
+    assertGeometry(plan);
+    const delicate = new Set(boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id));
+    const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
+    for (const p of plan.placements) {
+      for (const under of p.restsOn) expect(delicate.has(under), `${p.boxId} rests on delicate ${under}`).toBe(false);
+      // Geometric check as well: nothing touches the top face of a delicate box.
+      if (!delicate.has(p.boxId)) continue;
+      const top = p.z + p.h;
+      for (const o of plan.placements) {
+        if (Math.abs(o.z - top) > EPS) continue;
+        const a = overlap(p.x, p.x + p.l, o.x, o.x + o.l) * overlap(p.y, p.y + p.w, o.y, o.y + o.w);
+        expect(a, `${o.boxId} sits on ${p.boxId}`).toBeLessThanOrEqual(EPS);
+      }
+    }
+    // Delicate boxes are loaded last within their stop.
+    for (const stop of ["A", "B"]) {
+      const seqStop = plan.placements.filter((p) => p.stopId === stop);
+      const firstDelicate = seqStop.findIndex((p) => delicate.has(p.boxId));
+      if (firstDelicate >= 0) expect(seqStop.slice(firstDelicate).every((p) => delicate.has(p.boxId))).toBe(true);
+    }
+    expect(byId.size).toBe(plan.placements.length);
+  });
+});
+
+describe("packTrailer: payload and overflow", () => {
+  it("stops at the payload limit and reports the rest as payload overflow", () => {
+    const pallets = many(60, "A", "PLT", { weight: 600 }); // 36,000 kg asked, ~20,412 kg allowed
+    const plan = packTrailer(pallets, ["A"]);
+    expect(plan.totalWeightKg).toBeLessThanOrEqual(TRAILER_53.maxPayloadKg);
+    expect(plan.placements.length).toBe(Math.floor(TRAILER_53.maxPayloadKg / 600));
+    expect(plan.overflow.length).toBe(60 - plan.placements.length);
+    expect(plan.overflow.every((o) => o.reason === "payload")).toBe(true);
+    expect(plan.weightUtil).toBeLessThanOrEqual(1);
+  });
+
+  it("reports boxes that do not fit as space overflow for a second trailer", () => {
+    // 53 ft floor takes 26 pallets in two rows of 48 x 40 (13 x 48 = 624 in). Light pallets cannot double-stack (50 + 50 < 108 but stack limit 0).
+    const pallets = many(40, "A", "PLT", { weight: 200, maxStackKg: 0 });
+    const plan = packTrailer(pallets, ["A"]);
+    assertGeometry(plan);
+    expect(plan.placements.length).toBeGreaterThanOrEqual(26);
+    expect(plan.placements.length).toBeLessThan(40);
+    expect(plan.overflow.length).toBe(40 - plan.placements.length);
+    expect(plan.overflow.every((o) => o.reason === "space")).toBe(true);
+  });
+
+  it("respects each box's stack-load limit", () => {
+    const base = many(4, "A", "S", { weight: 5, maxStackKg: 10 });
+    const heavy = many(4, "A", "S", { weight: 4.9 });
+    const plan = packTrailer([...base, ...heavy], ["A"], { ...TRAILER_53, length: 24, width: 20 });
+    // Never more than 10 kg resting on any small carton.
+    const loadOn = new Map<string, number>();
+    for (const p of plan.placements) for (const id of p.restsOn) loadOn.set(id, (loadOn.get(id) ?? 0) + p.weight / p.restsOn.length);
+    for (const v of loadOn.values()) expect(v).toBeLessThanOrEqual(10 + EPS);
+  });
+});
+
+describe("packTrailer: rotation, balance and determinism", () => {
+  it("only yaws boxes: height never changes", () => {
+    const day = generateDay(42);
+    const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
+    const byId = new Map(day.boxes.map((b) => [b.id, b]));
+    for (const p of plan.placements) {
+      const b = byId.get(p.boxId)!;
+      expect(p.h).toBe(b.h);
+      expect([p.l, p.w].sort()).toEqual([b.l, b.w].sort());
+    }
+  });
+
+  it("moves a short, nose-heavy load toward the door so the CoG lands in band", () => {
+    const plan = packTrailer(many(6, "A", "PLT", { weight: 500 }), ["A"]);
+    expect(plan.shiftIn).toBeGreaterThan(0);
+    expect(plan.cogInBand).toBe(true);
+    expect(plan.cogFraction).toBeGreaterThanOrEqual(TRAILER_53.cogBand[0] - 1e-3);
+  });
+
+  it("is deterministic", () => {
+    const day = generateDay(7);
+    const route = day.stops.map((s) => s.id);
+    expect(packTrailer(day.boxes, route)).toEqual(packTrailer(day.boxes, route));
+  });
+});
