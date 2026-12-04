@@ -13,7 +13,7 @@
 ## How a day is built
 1. A seed (default: today's date in US Central time, for example 20261203) feeds a mulberry32 random number generator. The same seed always gives the same day.
 2. 6 to 10 stops are drawn from a pool of 32 commercial locations around the Twin Cities. Labels are generic ("Customer 07 · Eagan") and name no real business.
-3. 40 to 76 orders are spread across the stops. Each order is 1 to 10 cartons from a fixed catalog, or (about 20% of orders) 1 to 3 standard 48 x 40 in pallets. About 39% of days need a second truck. About 8% of cartons are fragile and about 5% high value.
+3. 40 to 76 orders are spread across the stops. Each order is 1 to 10 cartons from a fixed catalog, or (about 20% of orders) 1 to 3 standard 48 x 40 in pallets. About 26% of days need a second truck. About 8% of cartons are fragile and about 5% high value.
 
 ## Routing
 - A truck is planned to 65% of the trailer's cube and 95% of its payload. A day over either gets two trucks.

@@ -64,7 +64,7 @@ The brief asked for 75% to 80% of the cube in one trailer before a second truck.
 | Centre of gravity in band | 48 of 48 | 44 of 44 |
 | Pack time for the day (Node), median / max | 26 / 108 ms | 27 / 199 ms |
 
-Four days that needed a second truck for 5% to 14% of the cube now go on one truck, and the two days where v3 left cartons at the dock (9 and 4) load fully. The 32 routes were recomputed with openrouteservice for the new split. With the straight-line fallback order instead of the routed one, one carton of 8,882 stays at the dock (Dec 24).
+Over seeds 1 to 1,000, 26.2% of days now need a second truck (39.0% at 60%); a truck is planned to 2,559 ft3. Four cached days that needed a second truck for 5% to 14% of the cube now go on one truck, and the two days where v3 left cartons at the dock (9 and 4) load fully. The 32 routes were recomputed with openrouteservice for the new split. With the straight-line fallback order instead of the routed one, one carton of 8,882 stays at the dock (Dec 24).
 
 On the 20 heaviest of 3,000 generated days both versions use two trucks every day and leave nothing at the dock; the figures are the same to a tenth of a point except open floor (12.0% v3, 12.3% v4) and open-sided cartons (40.0%, 40.6%).
 
