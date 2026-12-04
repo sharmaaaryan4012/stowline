@@ -86,43 +86,46 @@ export function computeFloorLayout(model: Model, orientation: Orientation): Floo
   if (orientation === "landscape") {
     const vbW = 1200;
     const vbH = 600;
-    const font = 12;
+    const font = 14;
     const top = 14;
     const gap = 6;
     const left = 14;
-    const right = 520;
-    const laneH = (vbH - top * 2 - gap * (n - 1)) / n;
-    const labelH = 16;
+    const right = 380;
+    // Lanes are only as tall as a stop's boxes need (at most 96 units), centred on the dock door.
+    const laneH = Math.min(96, (vbH - top * 2 - gap * (n - 1)) / n);
+    const lanesTop = (vbH - (laneH * n + gap * (n - 1))) / 2;
+    // Each lane: a stop-number chip at the left, the stop's boxes packed to its right.
+    const chipW = 34;
     const lanes: Lane[] = model.stops.map((s, i) => {
-      const y = top + i * (laneH + gap);
+      const y = lanesTop + i * (laneH + gap);
       return {
         stopId: s.id,
         index: model.stopIndex.get(s.id) ?? i,
-        label: `${(model.stopIndex.get(s.id) ?? i) + 1}  ${s.label}`,
+        label: String((model.stopIndex.get(s.id) ?? i) + 1),
         x: left,
         y,
         w: right - left,
         h: laneH,
-        labelX: left + 6,
-        labelY: y + 12,
+        labelX: left + chipW / 2,
+        labelY: y + laneH / 2,
         overflow: overflowByStop.get(s.id) ?? 0,
       };
     });
-    const local = packLanes(model, right - left - 10, laneH - labelH - 4);
+    const local = packLanes(model, right - left - chipW - 10, laneH - 8);
     const laneBox = new Map<string, Rect>();
     const laneOf = new Map(model.stops.map((s, i) => [s.id, lanes[i]]));
     for (const b of model.day.boxes) {
       const pos = local.get(b.id);
       const lane = laneOf.get(b.stopId);
       if (!pos || !lane) continue;
-      laneBox.set(b.id, { x: lane.x + lane.w - 5 - pos.u - pos.a, y: lane.y + labelH + pos.v, w: pos.a, h: pos.b });
+      laneBox.set(b.id, { x: lane.x + lane.w - 5 - pos.u - pos.a, y: lane.y + 4 + pos.v, w: pos.a, h: pos.b });
     }
 
-    const st = 520 / T.length;
+    const st = 700 / T.length;
     const doorY = vbH / 2;
-    const wallX = 650;
+    const wallX = 470;
     const trailer: Rect = { x: wallX + 14, y: doorY - (T.width * st) / 2, w: T.length * st, h: T.width * st };
-    const aisleX = 585;
+    const aisleX = 425;
     return {
       orientation,
       vbW,

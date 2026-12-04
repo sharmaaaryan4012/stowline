@@ -123,7 +123,7 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
         </p>
       </div>
       <div className="mt-3 border-t border-rule">
-        <div className="hidden grid-cols-[48px_190px_56px_150px_minmax(0,1fr)] gap-x-3 border-b border-rule py-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3 md:grid" aria-hidden="true">
+        <div className="hidden grid-cols-[48px_190px_56px_150px_minmax(0,1fr)] gap-x-3 border-b border-rule py-1.5 text-xs text-ink-3 md:grid" aria-hidden="true">
           <span>#</span>
           <span>Box</span>
           <span>Stop</span>
@@ -164,7 +164,7 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
         {!shown.length ? <p className="py-4 text-sm text-ink-2">No box matches &quot;{query}&quot;.</p> : null}
         {model.plan.overflow.length ? (
           <div className="border-b border-rule bg-paper-2 px-3 py-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-warn">Left at the dock</p>
+            <p className="text-sm font-medium text-warn">Left at the dock</p>
             <ul className="mt-1 space-y-0.5">
               {model.plan.overflow.map((o) => {
                 const box = model.boxById.get(o.boxId)!;
@@ -263,7 +263,7 @@ export function ExplainStep({
             <Securement model={model} />
           </Section>
 
-          <Section title="Load sequence" aside={<p className="text-xs text-ink-3">Pick a row to see that box in 3D</p>}>
+          <Section title="Load sequence">
             <SequenceTable model={model} reasons={reasons} onOpen={onOpenStep} />
           </Section>
         </div>

@@ -9,7 +9,7 @@ import { RULE_LABEL, type Reason } from "@/lib/reasons";
 
 import { FloorView } from "../floor-view";
 import { Segmented, StepHead, Toggle, TruckTabs } from "../flow-ui";
-import { Legend } from "../legend";
+import { Deliveries, ViewerKey } from "../legend";
 import { Skeleton } from "../panel";
 import { Timeline } from "../timeline";
 
@@ -30,9 +30,9 @@ function BoxCaption({ model, step, reasons }: { model: Model; step: number; reas
   const [customer, place] = stop?.label.includes(" · ") ? stop.label.split(" · ") : ["", stop?.label ?? ""];
   return (
     <section aria-label="Current box" className="border border-rule p-3" aria-live="polite">
-      <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">
+      <h2 className="text-sm text-ink-3">
         Box {step} of {total}
-      </p>
+      </h2>
       {p && box && r ? (
         <>
           <p className="mt-1 text-[15px] font-medium leading-snug">
@@ -59,7 +59,7 @@ function BoxCaption({ model, step, reasons }: { model: Model; step: number; reas
             <dt className="text-ink-3">Label</dt>
             <dd className="font-mono text-xs leading-5 text-ink-2">{box.id}</dd>
           </dl>
-          <p className="mt-3 border-t border-rule pt-3 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">Why here</p>
+          <h3 className="mt-3 border-t border-rule pt-3 text-sm font-semibold">Why here</h3>
           <p className="mt-1 text-sm leading-relaxed text-ink">
             <span className="font-medium">{RULE_LABEL[r.rule]}.</span> {r.text}
           </p>
@@ -115,7 +115,6 @@ export function LoadStep({
   const [xray, setXray] = useState(false);
   const total = model?.plan.placements.length ?? 0;
   const animate = playing && !reducedMotion;
-  const wide = typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
 
   const lead = model
     ? `${total} boxes, loaded last stop first so each stop's freight is at the door when the truck gets there.`
@@ -138,8 +137,23 @@ export function LoadStep({
               ]}
             />
             <TruckTabs count={day?.trucks.length ?? 1} truck={truck} onPick={onPickTruck} />
+            {model && selectedStop ? (
+              <button
+                type="button"
+                onClick={() => onSelectStop(null)}
+                className="tap inline-flex h-11 items-center gap-2 rounded-sm border border-ink bg-paper px-2.5 text-sm xl:h-9"
+                aria-label={`Showing stop ${(model.stopIndex.get(selectedStop) ?? 0) + 1} only. Show all stops`}
+              >
+                <span className="h-3 w-3" style={{ background: stopColor(model.stopIndex.get(selectedStop) ?? 0) }} aria-hidden="true" />
+                Stop {(model.stopIndex.get(selectedStop) ?? 0) + 1} only
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </button>
+            ) : null}
             {view === "trailer" ? (
               <div className="flex gap-1.5 sm:ml-auto">
+                <ViewerKey />
                 <Toggle on={!roof} onClick={() => setRoof((v) => !v)}>
                   Hide roof
                 </Toggle>
@@ -165,7 +179,7 @@ export function LoadStep({
           {model ? (
             <>
               <BoxCaption model={model} step={step} reasons={reasons} />
-              <Legend key={model.truck} model={model} selectedStop={selectedStop} onSelectStop={onSelectStop} defaultOpen={wide} />
+              <Deliveries model={model} selectedStop={selectedStop} onSelectStop={onSelectStop} />
             </>
           ) : (
             <>

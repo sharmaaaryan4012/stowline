@@ -103,13 +103,13 @@ const StaticFloor = memo(function StaticFloor({
               </>
             ) : (
               <>
-                <rect x={lane.labelX} y={lane.labelY - 9} width={10} height={10} fill={color} />
-                <text x={lane.labelX + 16} y={lane.labelY} fontSize={f - 1} fontFamily={MONO} fill="var(--ink-2)">
+                <rect x={lane.x} y={lane.y} width={34} height={lane.h} fill={color} />
+                <text x={lane.labelX} y={lane.labelY + f * 0.35} fontSize={f + 2} fontFamily={MONO} fill="var(--paper)" textAnchor="middle">
                   {lane.label}
-                  {lane.overflow ? `  ·  ${lane.overflow} left at the dock` : ""}
                 </text>
               </>
             )}
+            <title>{`Stop ${lane.index + 1}: ${model.stops.find((s) => s.id === lane.stopId)?.label ?? ""}${lane.overflow ? `, ${lane.overflow} boxes left at the dock` : ""}`}</title>
           </g>
         );
       })}
@@ -130,9 +130,8 @@ const StaticFloor = memo(function StaticFloor({
             width={r.w}
             height={r.h}
             fill={over ? "url(#hatch)" : stopColor(si)}
-            stroke={over ? stopColor(si) : b.fragile || b.highValue ? "var(--ink)" : "none"}
-            strokeWidth={over ? 1 : 0.8}
-            strokeDasharray={b.fragile ? "2 1.5" : undefined}
+            stroke={over ? stopColor(si) : "none"}
+            strokeWidth={over ? 1 : 0}
             opacity={dim ? 0.3 : over ? 0.9 : 0.88}
             pointerEvents="none"
           />
@@ -143,16 +142,6 @@ const StaticFloor = memo(function StaticFloor({
       {layout.wall.map(([x1, y1, x2, y2], i) => (
         <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--ink)" strokeWidth={4} />
       ))}
-      <text
-        x={portrait ? layout.door.x : layout.door.x - 8}
-        y={portrait ? layout.door.y - 10 : layout.door.y - 60}
-        fontSize={f - 2}
-        fontFamily={MONO}
-        fill="var(--ink-3)"
-        textAnchor={portrait ? "middle" : "end"}
-      >
-        DOCK DOOR
-      </text>
 
       {/* Trailer, top down */}
       <rect x={tr.x} y={tr.y} width={tr.w} height={tr.h} fill="var(--paper)" stroke="var(--ink)" strokeWidth={1.5} />
@@ -198,7 +187,7 @@ const StaticFloor = memo(function StaticFloor({
         fill="var(--ink-3)"
         textAnchor={portrait ? "end" : "start"}
       >
-        DOOR
+        Door
       </text>
       <text
         x={portrait ? tr.x - 8 : tr.x + tr.w}
@@ -208,13 +197,8 @@ const StaticFloor = memo(function StaticFloor({
         fill="var(--ink-3)"
         textAnchor="end"
       >
-        NOSE
+        Nose
       </text>
-      {!portrait ? (
-        <text x={tr.x} y={tr.y + tr.h + 36} fontSize={f - 2} fontFamily={MONO} fill="var(--ink-3)">
-          53 FT DRY VAN · TOP VIEW · DARKER = TALLER STACK
-        </text>
-      ) : null}
     </g>
   );
 });

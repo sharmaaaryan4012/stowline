@@ -54,7 +54,7 @@ export const StopList = memo(function StopList({
                   className={`flex min-h-11 w-full items-center gap-3 px-3 py-2 text-left text-xs ${truck === m.truck ? "bg-paper-3" : "bg-paper-2 hover:bg-paper-3"}`}
                 >
                   <span className="h-1 w-5 shrink-0" style={{ background: TRUCK_COLORS[m.truck] }} aria-hidden="true" />
-                  <span className="whitespace-nowrap font-mono uppercase tracking-[0.06em] text-ink">Truck {m.truck + 1}</span>
+                  <span className="whitespace-nowrap text-sm font-medium text-ink">Truck {m.truck + 1}</span>
                   <span className="ml-auto font-mono text-ink-3">
                     {(Math.round(m.route.distanceKm * 10) / 10).toLocaleString("en-US")} km
                     {m.route.durationMin != null ? ` · ${hm(m.route.durationMin)}` : ""}
@@ -65,7 +65,6 @@ export const StopList = memo(function StopList({
             <li className="flex min-h-11 items-center gap-3 px-3 py-2 text-sm text-ink-2">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-ink font-mono text-[10px]">DC</span>
               <span>{day.day.depot.label}</span>
-              <span className="ml-auto font-mono text-xs text-ink-3">start and end</span>
             </li>
             {rows.map((r) => {
               const active = selectedStop === r.stop.id;

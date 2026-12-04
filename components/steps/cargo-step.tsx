@@ -84,7 +84,7 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
     <div className="mx-auto max-w-[1100px] pb-8">
       <StepHead
         title="Cargo"
-        lead={day && data ? `${day.day.boxes.length} cartons, ${kg(data.weight)}, checked against a 53 ft dry van before packing.` : "Counting the day's cartons"}
+        lead={day && data ? `${day.day.boxes.length} cartons, ${kg(data.weight)}, ${data.fragile} fragile and ${data.high} high value, checked against a 53 ft dry van before packing.` : "Counting the day's cartons"}
         onBack={onBack}
         next="Pack the trailer"
         onNext={day ? onNext : undefined}
@@ -124,10 +124,10 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
             </div>
           </Section>
 
-          <Section title="Cartons" aside={<p className="text-xs text-ink-3">Drawn to scale · {data.fragile} fragile · {data.high} high value</p>}>
+          <Section title="Cartons">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-rule text-left font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">
+                <tr className="border-b border-rule text-left text-xs text-ink-3">
                   <th scope="col" className="w-[108px] py-1.5 font-normal">
                     <span className="sr-only">Drawing</span>
                   </th>
@@ -167,7 +167,7 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
             </table>
           </Section>
 
-          <Section title="By stop" aside={<p className="text-xs text-ink-3">In delivery order · % of the day&apos;s carton space</p>}>
+          <Section title="By stop">
             <ol className="divide-y divide-rule border-y border-rule">
               {data.stops.map((s) => (
                 <li key={s.stop.id} className="grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 sm:grid-cols-[24px_minmax(0,1fr)_160px_auto]">

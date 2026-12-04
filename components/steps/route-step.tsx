@@ -82,7 +82,7 @@ export function RouteStep({
           ) : null}
         </div>
         <section aria-label="Stops in delivery order" className="flex min-h-0 flex-col border border-rule">
-          <h2 className="border-b border-rule bg-paper-2 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-2">Delivery order</h2>
+          <h2 className="flex min-h-11 items-center border-b border-rule bg-paper-2 px-3 text-sm font-semibold">Delivery order</h2>
           {day ? (
             <StopList day={day} truck={truck} selectedStop={selectedStop} onSelect={onSelectStop} onPickTruck={onPickTruck} />
           ) : (

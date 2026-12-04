@@ -208,7 +208,6 @@ export const TrailerView = memo(function TrailerView({
   const coarse = useMedia("(pointer: coarse)");
   const t = model.plan.trailer;
   const focus = selectedStop ?? (xray ? activeStop : null);
-  const focusIndex = focus ? (model.stopIndex.get(focus) ?? 0) + 1 : null;
 
   return (
     <div className="relative h-full w-full bg-paper">
@@ -248,10 +247,6 @@ export const TrailerView = memo(function TrailerView({
         <TouchPolicy fills={!coarse} />
       </Canvas>
 
-      <p className="pointer-events-none absolute left-2 top-2 bg-paper/90 px-2 py-1 font-mono text-[11px] text-ink-2">
-        {focusIndex ? `Stop ${focusIndex} only · ` : ""}
-        {coarse ? "Swipe sideways to turn, pinch to zoom" : "Drag to turn, scroll to zoom"}
-      </p>
     </div>
   );
 });

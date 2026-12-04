@@ -84,7 +84,7 @@ export function Section({ title, aside, children, className = "" }: { title: str
   return (
     <section aria-label={title} className={`border-t border-rule pt-3 ${className}`}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-2">{title}</h2>
+        <h2 className="text-base font-semibold">{title}</h2>
         {aside}
       </div>
       {children}
