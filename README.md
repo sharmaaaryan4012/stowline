@@ -135,6 +135,8 @@ Over 31 consecutive generated days with their cached openrouteservice routes, th
 - **Routing**: openrouteservice optimization (VROOM) and directions, `driving-hgv` profile
 - **Styling**: Tailwind CSS 4, IBM Plex Sans and IBM Plex Mono
 - **Tests**: Vitest (17 tests: packer, day generator, route fallback)
+- **Discoverability**: per-page titles, descriptions and canonical URLs, Open Graph and Twitter cards, schema.org `SoftwareApplication` JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt`
+- **Hosting**: Vercel (planned at stowline.saaryan.com). The only server code is the `/api/route` function; there is no database.
 
 ---
 
@@ -144,8 +146,11 @@ Over 31 consecutive generated days with their cached openrouteservice routes, th
 stowline/
 ├── app/
 │   ├── api/route/route.ts       # GET /api/route?day=seed
-│   ├── layout.tsx               # Fonts and metadata
-│   └── page.tsx                 # The planner, seeded from the URL
+│   ├── layout.tsx               # Fonts, metadata, Open Graph
+│   ├── page.tsx                 # The planner, seeded from the URL, plus JSON-LD
+│   ├── terms/, privacy/         # Terms of Service and Privacy Policy
+│   ├── not-found.tsx            # Custom 404
+│   └── sitemap.ts, robots.ts
 ├── components/
 │   ├── planner.tsx              # Shared timeline state for every view
 │   ├── floor-view.tsx           # Warehouse floor, lift and placement robot (SVG)
@@ -158,6 +163,7 @@ stowline/
 │   ├── data/                    # Carton catalog, depot and location pool
 │   ├── packing/                 # Packer, trailer spec, tests
 │   └── route/                   # openrouteservice client, cache, fallback, tests
+├── public/                      # llms.txt, llms-full.txt, Open Graph image
 ├── data/route-cache/            # Precomputed routes, one file per stop set
 ├── scripts/precompute-routes.mjs
 └── docs/screens/                # README screenshots

@@ -1,15 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
+import { AUTHOR, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+
 import "./globals.css";
 
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
+const defaultTitle = `${SITE_NAME} · ${SITE_TAGLINE} planner`;
+
 export const metadata: Metadata = {
-  title: "Stowline · Route-aware trailer loading planner",
-  description:
-    "Plan a delivery route, then load a 53 ft trailer so each stop's freight is at the door when the truck arrives. Seeded daily orders, LIFO stop zones, support and weight checks.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: defaultTitle, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/",
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#f1eee7", width: "device-width", initialScale: 1 };

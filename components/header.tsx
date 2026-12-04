@@ -71,7 +71,7 @@ export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       <div className="mx-auto flex h-14 max-w-[1760px] items-center gap-4 px-3 sm:px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-ink no-underline" aria-label="Stowline home">
+        <Link href="/" className="flex h-11 shrink-0 items-center gap-2 text-ink no-underline" aria-label="Stowline home">
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
             <rect x="1" y="5" width="20" height="12" fill="none" stroke="currentColor" strokeWidth="1.5" />
             <rect x="3.5" y="10" width="5" height="5" fill="var(--accent)" />

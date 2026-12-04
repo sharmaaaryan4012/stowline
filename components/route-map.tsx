@@ -12,7 +12,6 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
 function markerEl(text: string, bg: string, selected: boolean, label: string, onClick?: () => void) {
   const el = document.createElement(onClick ? "button" : "div");
-  el.textContent = text;
   el.setAttribute("aria-label", label);
   el.title = label;
   if (onClick) {
@@ -22,7 +21,22 @@ function markerEl(text: string, bg: string, selected: boolean, label: string, on
       onClick();
     });
   }
+  // A 44 px transparent hit area around the 26 px marker, so it is easy to tap.
   Object.assign(el.style, {
+    width: "44px",
+    height: "44px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    background: "transparent",
+    border: "0",
+    padding: "0",
+    cursor: onClick ? "pointer" : "default",
+  });
+  const face = document.createElement("span");
+  face.textContent = text;
+  face.setAttribute("aria-hidden", "true");
+  Object.assign(face.style, {
     width: "26px",
     height: "26px",
     display: "flex",
@@ -34,9 +48,8 @@ function markerEl(text: string, bg: string, selected: boolean, label: string, on
     border: selected ? `2px solid ${ACCENT}` : "1px solid #f1eee7",
     outline: selected ? `2px solid #f1eee7` : "none",
     borderRadius: "2px",
-    cursor: onClick ? "pointer" : "default",
-    padding: "0",
   });
+  el.appendChild(face);
   return el;
 }
 
