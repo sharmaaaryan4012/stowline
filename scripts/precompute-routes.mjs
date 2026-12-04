@@ -7,8 +7,9 @@
 //    Default range: today's date seed plus the next 30 days.
 //    Set BASE_URL if the dev server is not on http://localhost:3000.
 //
-// The free plan allows 500 optimization and 2,000 directions calls a day; the
-// script waits 2 s between days to stay under the per-minute limits.
+// Each uncached day costs one optimization call and one directions call. Check
+// the current free-plan quotas on your HeiGIT dashboard; the script waits 2 s
+// between days to stay under the per-minute limits.
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 

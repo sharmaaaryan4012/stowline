@@ -17,7 +17,7 @@ The URL carries the day and the step: `/?day=20261203&step=120`. With no `day`, 
 
 ### Routing key (optional)
 
-Routes come from openrouteservice (VROOM optimization + directions, `driving-hgv` profile). Copy `.env.example` to `.env.local` and set `ORS_API_KEY`. `.env.local` is gitignored.
+Routes come from openrouteservice (VROOM optimization + directions, `driving-hgv` profile), served from `api.heigit.org` since `api.openrouteservice.org` was retired in November 2026. Copy `.env.example` to `.env.local` and set `ORS_API_KEY`. `.env.local` is gitignored.
 
 Without a key, or if openrouteservice fails, `/api/route` falls back to nearest neighbour + 2-opt over straight-line distances, draws straight dashed segments, and the UI shows "Approximate route (routing key not configured)". The app never needs the key to work.
 
@@ -56,7 +56,7 @@ Typical 53 ft dry van interior from common manufacturer spec sheets: about 52 ft
 
 ## Known gaps (Milestone 1)
 
-- No openrouteservice key yet: the ORS path is written against the documented API but has not been exercised live; `data/route-cache/` is empty.
+- `data/route-cache/` holds openrouteservice routes for 2026-12-03 through 2027-01-02 (plus seeds 42, 777 and 123456). Other days call openrouteservice live when a key is set, else fall back to the approximate route.
 - The packer is a greedy heuristic. On heavy days it reaches roughly 55 to 70% cube before overflowing, partly because each stop zone ends at a straight wall.
 - The load sequence assumes the placement robot can reach any free slot inside the current stop zone.
 - No lateral (left/right) balance check.

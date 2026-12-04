@@ -7,7 +7,11 @@ import type { Place } from "../data/locations";
 import type { RoutePlan } from "../types";
 import { approximateRoute, stopSetKey } from "./fallback";
 
-const ORS_BASE = "https://api.openrouteservice.org";
+// api.openrouteservice.org was shut down in November 2026; openrouteservice now lives
+// under api.heigit.org (same keys, same request bodies, new paths).
+const HEIGIT_BASE = "https://api.heigit.org";
+const OPTIMIZATION_URL = `${HEIGIT_BASE}/vroom/v0`;
+const DIRECTIONS_HGV_URL = `${HEIGIT_BASE}/openrouteservice/v2/directions/driving-hgv/geojson`;
 const CACHE_DIR = path.join(process.cwd(), "data", "route-cache");
 
 /**
@@ -46,7 +50,10 @@ async function orsJson<T>(url: string, key: string, body: unknown): Promise<T> {
     signal: AbortSignal.timeout(10_000),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`openrouteservice ${res.status}`);
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 300);
+    throw new Error(`openrouteservice ${res.status} ${new URL(url).pathname}: ${detail}`);
+  }
   return (await res.json()) as T;
 }
 
@@ -64,7 +71,7 @@ interface DirectionsResponse {
 
 async function fromOrs(apiKey: string, depot: Place, stops: readonly Place[]): Promise<RoutePlan> {
   const start: [number, number] = [depot.lng, depot.lat];
-  const opt = await orsJson<OptimizationResponse>(`${ORS_BASE}/optimization`, apiKey, {
+  const opt = await orsJson<OptimizationResponse>(OPTIMIZATION_URL, apiKey, {
     jobs: stops.map((s, i) => ({ id: i + 1, location: [s.lng, s.lat] })),
     vehicles: [{ id: 1, profile: "driving-hgv", start, end: start }],
   });
@@ -73,7 +80,7 @@ async function fromOrs(apiKey: string, depot: Place, stops: readonly Place[]): P
   if (order.length !== stops.length) throw new Error("optimization left stops unassigned");
 
   const coords = [depot, ...order, depot].map((p) => [p.lng, p.lat]);
-  const dir = await orsJson<DirectionsResponse>(`${ORS_BASE}/v2/directions/driving-hgv/geojson`, apiKey, {
+  const dir = await orsJson<DirectionsResponse>(DIRECTIONS_HGV_URL, apiKey, {
     coordinates: coords,
     options: { vehicle_type: "hgv", profile_params: { restrictions: HGV_RESTRICTIONS } },
   });
@@ -111,7 +118,8 @@ export async function planRoute(depot: Place, stops: readonly Place[]): Promise<
     memory.set(key, plan);
     await writeCacheFile(key, plan).catch(() => undefined);
     return { ...plan, key };
-  } catch {
+  } catch (err) {
+    console.warn(`[route] ${key}: ${err instanceof Error ? err.message : String(err)}`);
     return { ...approximateRoute(depot, stops, ORS_FAILED_NOTE), key };
   }
 }
