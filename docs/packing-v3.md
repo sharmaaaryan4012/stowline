@@ -86,3 +86,5 @@ Same days, 1440 x 900, in `docs/screens/packing-v3/`: `before/` is v2 as deploye
 ### Securement and the rules
 
 FMCSA's cargo securement rules (49 CFR 393.100 to 393.136) say cargo must be contained, immobilized or secured so it cannot shift in a way that hurts the vehicle's stability (393.100(c)). The performance standard is 0.8 g forward, 0.5 g rearward and 0.5 g sideways (393.102(a)); cargo in a sided vehicle that is in contact with, or close to, a wall or other cargo meets it (393.102(c)(2)), and 393.106(b) lists the means: structures of adequate strength, dunnage or dunnage bags, shoring bars and tiedowns. v3 follows that pattern: walls tight to the sidewalls and to each other, dunnage airbags in gaps of 3 to 18 in, and a load bar across the open face, moved up after each stop. No cargo net is drawn; the rules read for this did not call for one in a closed van, and the walls, bags and bars do that job.
+
+v4 keeps these rules and raises the planned fill per truck from 60% to 65%: [packing-v4.md](packing-v4.md).

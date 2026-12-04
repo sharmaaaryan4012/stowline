@@ -25,7 +25,7 @@ const jsonLd = {
   codeRepository: REPO_URL,
   featureList: [
     "Seeded daily orders, shareable by URL",
-    "One or two trucks per day, each with its own stops and openrouteservice route (driving-hgv)",
+    "One or two trucks per day, each with its own stops and openrouteservice route (driving-hgv); a second truck only past 65% of the trailer's cube or 95% of its payload",
     "Wall-built multi-drop load: each stop unloads without moving later freight",
     "Support, braced stacks, stack-load, payload and centre of gravity checks",
     "Airbags and load bars placed for every load",

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { approximateDispatch, dispatchKey, stopDemand, sweepSplit, truckCapacity, trucksNeeded } from "./dispatch";
@@ -73,5 +74,21 @@ describe("dispatch", () => {
       }
       expect(total).toBe(day.boxes.length);
     }
+  });
+
+  it("loads every box of a truck planned to the cube share in one trailer on sampled days", () => {
+    // The 32 days with cached openrouteservice routes, as the app serves them; one or two trucks
+    // each. (With the straight-line fallback order instead, one carton of 8,882 stays at the dock.)
+    let trucks = 0;
+    let left = 0;
+    for (let i = 0; i < 32; i++) {
+      const d = new Date(Date.UTC(2026, 11, 3 + i));
+      const day = generateDay(d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate());
+      const model = buildModel(day, JSON.parse(readFileSync(`data/route-cache/${dispatchKey(day)}.json`, "utf8")));
+      trucks += model.trucks.length;
+      for (const m of model.trucks) left += m.overflowIds.size;
+    }
+    expect(trucks).toBeGreaterThan(32);
+    expect(left).toBe(0);
   });
 });

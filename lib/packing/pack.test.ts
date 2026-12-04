@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { CATALOG, type CartonCode } from "../data/catalog";
 import { generateDay } from "../generate";
-import { packTrailer, type LoadPlan, type PackBox, type Placement } from "./pack";
+import { lastPackStats, packTrailer, type LoadPlan, type PackBox, type Placement } from "./pack";
 import { TRAILER_53, type TrailerSpec } from "./trailer";
 
 let seq = 0;
@@ -86,6 +86,53 @@ function assertLoadable(plan: LoadPlan) {
     }
   }
   expect(bad).toEqual([]);
+}
+
+/** No box hangs over bare floor: every 2 in square under a raised box has freight below it. */
+function assertNoBareOverhang(plan: LoadPlan) {
+  const bad: string[] = [];
+  for (const p of plan.placements) {
+    if (p.z <= EPS) continue;
+    for (let x = p.x + 0.5; x < p.x + p.l; x += 2)
+      for (let y = p.y + 0.5; y < p.y + p.w; y += 2)
+        if (!plan.placements.some((o) => o !== p && o.z + o.h <= p.z + EPS && x > o.x && x < o.x + o.l && y > o.y && y < o.y + o.w)) bad.push(`${p.boxId} over bare floor at ${x},${y}`);
+  }
+  expect(bad.slice(0, 3)).toEqual([]);
+}
+
+/** Tall narrow stacks have a neighbour or a sidewall within 3 in when the top box goes in. */
+function assertBraced(plan: LoadPlan) {
+  const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
+  const base = (p: Placement): number => (p.restsOn.length ? Math.max(...p.restsOn.map((id) => base(byId.get(id)!))) : Math.min(p.l, p.w));
+  const bad: string[] = [];
+  for (const p of plan.placements) {
+    if (p.z <= EPS || p.z + p.h <= 3 * Math.min(base(p), Math.max(p.l, p.w))) continue;
+    const before = plan.placements.filter((o) => o.step < p.step);
+    const beside = (side: "l" | "r") =>
+      (side === "l" ? p.y <= 3 : plan.trailer.width - (p.y + p.w) <= 3) ||
+      before.some(
+        (o) =>
+          overlap(p.x, p.x + p.l, o.x, o.x + o.l) > EPS &&
+          overlap(p.z, p.z + p.h, o.z, o.z + o.h) > EPS &&
+          (side === "l" ? o.y + o.w <= p.y + EPS && p.y - (o.y + o.w) <= 3 : o.y >= p.y + p.w - EPS && o.y - (p.y + p.w) <= 3),
+      );
+    if (!beside("l") && !beside("r")) bad.push(p.boxId);
+  }
+  expect(bad).toEqual([]);
+}
+
+/** Nothing rests on or touches the top of a fragile or high-value box. */
+function assertNothingOnDelicate(plan: LoadPlan, delicate: Set<string>) {
+  for (const p of plan.placements) {
+    for (const under of p.restsOn) expect(delicate.has(under), `${p.boxId} rests on delicate ${under}`).toBe(false);
+    if (!delicate.has(p.boxId)) continue;
+    const top = p.z + p.h;
+    for (const o of plan.placements) {
+      if (Math.abs(o.z - top) > EPS) continue;
+      const a = overlap(p.x, p.x + p.l, o.x, o.x + o.l) * overlap(p.y, p.y + p.w, o.y, o.y + o.w);
+      expect(a, `${o.boxId} sits on ${p.boxId}`).toBeLessThanOrEqual(EPS);
+    }
+  }
 }
 
 describe("packTrailer: multi-drop accessibility", () => {
@@ -177,17 +224,7 @@ describe("packTrailer: fragile and high-value", () => {
     assertGeometry(plan);
     const delicate = new Set(boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id));
     const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
-    for (const p of plan.placements) {
-      for (const under of p.restsOn) expect(delicate.has(under), `${p.boxId} rests on delicate ${under}`).toBe(false);
-      // Geometric check as well: nothing touches the top face of a delicate box.
-      if (!delicate.has(p.boxId)) continue;
-      const top = p.z + p.h;
-      for (const o of plan.placements) {
-        if (Math.abs(o.z - top) > EPS) continue;
-        const a = overlap(p.x, p.x + p.l, o.x, o.x + o.l) * overlap(p.y, p.y + p.w, o.y, o.y + o.w);
-        expect(a, `${o.boxId} sits on ${p.boxId}`).toBeLessThanOrEqual(EPS);
-      }
-    }
+    assertNothingOnDelicate(plan, delicate);
     // Delicate boxes are loaded last within their stop.
     for (const stop of ["A", "B"]) {
       const seqStop = plan.placements.filter((p) => p.stopId === stop);
@@ -261,42 +298,11 @@ describe("packTrailer: stable walls", () => {
   const days = [20261203, 20261210, 20261217, 42].map((s) => generateDay(s));
 
   it("never hangs a box over bare floor", () => {
-    for (const day of days) {
-      const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
-      const bad: string[] = [];
-      for (const p of plan.placements) {
-        if (p.z <= EPS) continue;
-        // Every inch-square under the box has freight somewhere below it.
-        for (let x = p.x + 0.5; x < p.x + p.l; x += 2)
-          for (let y = p.y + 0.5; y < p.y + p.w; y += 2)
-            if (!plan.placements.some((o) => o !== p && o.z + o.h <= p.z + EPS && x > o.x && x < o.x + o.l && y > o.y && y < o.y + o.w)) bad.push(`${p.boxId} over bare floor at ${x},${y}`);
-      }
-      expect(bad.slice(0, 3)).toEqual([]);
-    }
+    for (const day of days) assertNoBareOverhang(packTrailer(day.boxes, day.stops.map((s) => s.id)));
   });
 
   it("braces tall narrow stacks against a neighbour or a sidewall", () => {
-    for (const day of days) {
-      const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
-      const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
-      const base = (p: Placement): number => (p.restsOn.length ? Math.max(...p.restsOn.map((id) => base(byId.get(id)!))) : Math.min(p.l, p.w));
-      const bad: string[] = [];
-      for (const p of plan.placements) {
-        if (p.z <= EPS || p.z + p.h <= 3 * Math.min(base(p), Math.max(p.l, p.w))) continue;
-        // Braced at placement time: something already loaded beside it, or the sidewall, within 3 in.
-        const before = plan.placements.filter((o) => o.step < p.step);
-        const beside = (side: "l" | "r") =>
-          (side === "l" ? p.y <= 3 : plan.trailer.width - (p.y + p.w) <= 3) ||
-          before.some(
-            (o) =>
-              overlap(p.x, p.x + p.l, o.x, o.x + o.l) > EPS &&
-              overlap(p.z, p.z + p.h, o.z, o.z + o.h) > EPS &&
-              (side === "l" ? o.y + o.w <= p.y + EPS && p.y - (o.y + o.w) <= 3 : o.y >= p.y + p.w - EPS && o.y - (p.y + p.w) <= 3),
-          );
-        if (!beside("l") && !beside("r")) bad.push(p.boxId);
-      }
-      expect(bad).toEqual([]);
-    }
+    for (const day of days) assertBraced(packTrailer(day.boxes, day.stops.map((s) => s.id)));
   });
 
   it("lets an earlier stop ride on a later stop's freight, never the reverse", () => {
@@ -331,5 +337,77 @@ describe("packTrailer: securement", () => {
     expect(door.x).toBeCloseTo(Math.max(...plan.placements.map((p) => p.x + p.l)));
     // Each later bar sits at the face left after that stop, nearer the nose than the one before.
     for (let i = 1; i < loadBars.length; i++) expect(loadBars[i].x).toBeLessThan(loadBars[i - 1].x);
+  });
+});
+
+describe("packTrailer v4: strategy portfolio", () => {
+  // Days whose cartons fill 64% to 66% of the trailer; on each, a strategy other than v3's wins.
+  const heavy = [14, 38, 50, 62].map((s) => generateDay(s));
+
+  it("keeps every loading rule when a later strategy wins", () => {
+    for (const day of heavy) {
+      const route = day.stops.map((s) => s.id);
+      const plan = packTrailer(day.boxes, route);
+      expect(lastPackStats.tries, `seed ${day.seed} was settled by v3's own strategy`).toBeGreaterThan(1);
+      expect(plan.overflow).toHaveLength(0);
+      assertGeometry(plan);
+      assertAccessible(plan, route);
+      assertLoadable(plan);
+      assertNoBareOverhang(plan);
+      assertBraced(plan);
+      const byBox = new Map(day.boxes.map((b) => [b.id, b]));
+      assertNothingOnDelicate(plan, new Set(day.boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id)));
+      // Earlier stops ride on later ones, never the reverse.
+      const pos = new Map(route.map((id, i) => [id, i]));
+      const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
+      for (const p of plan.placements) for (const id of p.restsOn) expect(pos.get(p.stopId)!).toBeLessThanOrEqual(pos.get(byId.get(id)!.stopId)!);
+      // Yaw only.
+      for (const p of plan.placements) {
+        const b = byBox.get(p.boxId)!;
+        expect(p.h).toBe(b.h);
+        expect([p.l, p.w].sort()).toEqual([b.l, b.w].sort());
+      }
+      // Stack limits, with the weight above shared down by contact area all the way to the floor.
+      const load = new Map<string, number>();
+      for (const p of plan.placements.slice().sort((a, b) => b.z - a.z)) {
+        const kg = p.weight + (load.get(p.boxId) ?? 0);
+        const areas = p.restsOn.map((id) => {
+          const o = byId.get(id)!;
+          return overlap(p.x, p.x + p.l, o.x, o.x + o.l) * overlap(p.y, p.y + p.w, o.y, o.y + o.w);
+        });
+        const total = areas.reduce((s, a) => s + a, 0);
+        p.restsOn.forEach((id, i) => load.set(id, (load.get(id) ?? 0) + (kg * areas[i]) / total));
+      }
+      for (const [id, kg] of load) expect(kg, `load on ${id}`).toBeLessThanOrEqual(byBox.get(id)!.maxStackKg + 1e-3);
+      expect(plan.weightUtil).toBeLessThanOrEqual(1);
+      expect(plan.cogInBand).toBe(true);
+    }
+  });
+
+  it("caps nearly full columns with fragile and high-value cartons instead of leaving them all for last", () => {
+    for (const day of heavy) {
+      const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
+      const delicate = new Set(day.boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id));
+      const capping = plan.placements.filter((p) => delicate.has(p.boxId) && p.z > EPS && plan.trailer.height - (p.z + p.h) <= 8 + EPS);
+      expect(capping.length, `seed ${day.seed}`).toBeGreaterThanOrEqual(10);
+      // At least one stop loads a delicate carton before some of its sturdy ones.
+      const early = day.stops.some((s) => {
+        const seq = plan.placements.filter((p) => p.stopId === s.id);
+        const first = seq.findIndex((p) => delicate.has(p.boxId));
+        return first >= 0 && seq.slice(first).some((p) => !delicate.has(p.boxId));
+      });
+      expect(early).toBe(true);
+    }
+  });
+
+  it("gives the same plan for the same day when several strategies run", () => {
+    const day = heavy[1];
+    const route = day.stops.map((s) => s.id);
+    const a = packTrailer(day.boxes, route);
+    const triesA = lastPackStats.tries;
+    const b = packTrailer(day.boxes, route);
+    expect(lastPackStats.tries).toBe(triesA);
+    expect(b.placements).toEqual(a.placements);
+    expect(b.securement).toEqual(a.securement);
   });
 });

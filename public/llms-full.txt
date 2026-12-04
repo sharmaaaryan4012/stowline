@@ -16,7 +16,7 @@
 3. 40 to 76 orders are spread across the stops. Each order is 1 to 10 cartons from a fixed catalog, or (about 20% of orders) 1 to 3 standard 48 x 40 in pallets. About 39% of days need a second truck. About 8% of cartons are fragile and about 5% high value.
 
 ## Routing
-- A truck is planned to 60% of the trailer's cube and 95% of its payload. A day over either gets two trucks.
+- A truck is planned to 65% of the trailer's cube and 95% of its payload. A day over either gets two trucks.
 - The server rebuilds the day from the seed and asks openrouteservice (api.heigit.org) for each truck's stops and order (VROOM optimization, driving-hgv, one or two vehicles with cube and weight capacities) and each truck's road geometry (directions, driving-hgv, GeoJSON) with restrictions of 22 m length, 2.6 m width, 4.11 m height and 36.3 t weight.
 - Results are cached by a hash of the stops and their freight, in memory and in saved files shipped with the site, so most days make no live request.
 - If routing is unavailable the app splits the stops between trucks by sweep angle from the depot under the same capacities, then uses nearest neighbour plus 2-opt over straight-line distances, draws straight segments and labels the route as approximate. It does not guess a driving time.
@@ -34,8 +34,8 @@
 ## Packing rules
 - Multi-drop accessibility: the last stop is loaded first at the nose. At every stop, with earlier stops' freight already off, no carton for a later stop sits on top of a carton for this stop or between it and the door. An earlier stop's cartons may sit on top of a later stop's, never the reverse, so stops share walls instead of ending in a straight wall.
 - Load sequence: every carton is reachable from the door when it is placed (nothing already loaded is in front of it or above it) and rests on the floor or on cartons already loaded.
-- Wall building: walls across the full 100 in width, floor to the 108 in ceiling, each tight against the nose or the previous wall. A wall's depth comes from the next carton in hand; slots are filled lowest first, then nose-most, then left-most, each with the carton that fills it best. Rotation is yaw only (this side up). Fragile and high-value cartons go on top with nothing above.
-- A stack taller than three times its base must be braced by a neighbour or the sidewall within 3 in. It packs several orderings (by weight, volume, footprint, height and longest side, then seeded shuffles of the best one) and keeps the plan that loads the most cube, then the most weight, then the best balance. A fixed budget of geometry checks keeps it deterministic and under about 200 ms.
+- Wall building: walls across the full 100 in width, floor to the 108 in ceiling, each tight against the nose or the previous wall. A wall's depth comes from the next carton in hand; slots are filled lowest first, then nose-most, then left-most, each with the carton that fills it best. Rotation is yaw only (this side up). Fragile and high-value cartons go on top with nothing above; one may cap a column that is already within 8 in of the ceiling before the rest of its stop is loaded.
+- A stack taller than three times its base must be braced by a neighbour or the sidewall within 3 in. It packs several strategies (wall depth from the next carton, its long side or the side with the most freight left; walls filled lowest first or column by column; with or without keeping headroom usable), each with two orderings, then seeded shuffles of the best one. v3's strategy is tried first. The first plan that loads everything wins, otherwise the one that loads the most cube. A fixed budget of geometry checks keeps it deterministic; the slowest cached day packs in 270 ms in a browser.
 - A stacked carton needs at least 75% of its base resting on cartons directly below, and no part of it may hang over bare floor.
 - Nothing is stacked on fragile or high-value cartons.
 - A carton's weight is shared by contact area among the cartons under it and passed down every column; no carton may carry more than its limit.
@@ -48,10 +48,10 @@
 - FMCSA cargo securement rules (49 CFR 393.100 to 393.136) require cargo to be contained, immobilized or secured so it cannot shift in a way that hurts the vehicle's stability. In a closed van that can be met by cargo touching the walls or other cargo, and by dunnage bags and shoring bars (393.102(c), 393.106(b)). No cargo net is drawn.
 
 ## Results
-Over 32 days with cached routes (8,882 boxes), 48 trucks left 13 boxes at the dock, against 179 for the previous packer in one trailer; on the 20 heaviest of 3,000 generated days, none against 1,024. Details: https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v3.md
+Over 32 days with cached routes (8,882 boxes), the current packer (v4) used 44 trucks and left nothing at the dock; v3 used 48 trucks and left 13 boxes, and the v2 packer in one trailer left 179. Cube per truck averaged 43% (v3 39%). In one trailer, a day whose cartons fill 60% to 65% of it fits 24 times in 25 (v3 18), and 65% to 70% fits 17 times in 25 (v3 8). Details: https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v4.md and https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v3.md
 
 ## Limits
-- The packer is a greedy heuristic, not an optimal solver. It reliably fills about 60% to 66% of one trailer's cube. At most two trucks per day.
+- The packer is a greedy heuristic, not an optimal solver. It reliably fits a day whose cartons fill 65% of one trailer's cube and reaches about 70% on tighter days. At most two trucks per day.
 - No lateral (left to right) balance check, no hazardous materials rules, no legal axle-weight check.
 - Orders and locations are generated; this is a demonstration, not a tool for loading or dispatching real vehicles.
 

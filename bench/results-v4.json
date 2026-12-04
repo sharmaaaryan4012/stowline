@@ -1,0 +1,5603 @@
+{
+ "planCubeShare": 0.65,
+ "dispatch": [
+  {
+   "set": "cached",
+   "seed": 20261203,
+   "cachedRoute": true,
+   "boxes": 188,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 188,
+      "cube": 0.3845220458553792,
+      "payload": 0.46321771506956694,
+      "overflow": 0,
+      "airbags": 43,
+      "loadBars": 5,
+      "wideGaps": 62,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 486,
+       "meanTop": 54.41135802469136,
+       "openFloor": 0.19045267489711934,
+       "trappedFt3": 16.26388888888889,
+       "unbracedFore": 73,
+       "unbracedSide": 109,
+       "boxes": 188
+      }
+     }
+    ],
+    "ms": 25.792750000000012
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 188,
+      "cube": 0.3845220458553792,
+      "payload": 0.46321771506956694,
+      "overflow": 0,
+      "airbags": 43,
+      "loadBars": 5,
+      "wideGaps": 62,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 486,
+       "meanTop": 54.41135802469136,
+       "openFloor": 0.19045267489711934,
+       "trappedFt3": 16.26388888888889,
+       "unbracedFore": 73,
+       "unbracedSide": 109,
+       "boxes": 188
+      }
+     }
+    ],
+    "ms": 31.179457999999954
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261204,
+   "cachedRoute": true,
+   "boxes": 306,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 306,
+      "cube": 0.5356825396825396,
+      "payload": 0.5908681167940426,
+      "overflow": 0,
+      "airbags": 53,
+      "loadBars": 8,
+      "wideGaps": 84,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 570,
+       "meanTop": 64.3560701754386,
+       "openFloor": 0.10835087719298246,
+       "trappedFt3": 13.606481481481481,
+       "unbracedFore": 114,
+       "unbracedSide": 106,
+       "boxes": 306
+      }
+     }
+    ],
+    "ms": 75.433042
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 306,
+      "cube": 0.5356825396825396,
+      "payload": 0.5908681167940426,
+      "overflow": 0,
+      "airbags": 53,
+      "loadBars": 8,
+      "wideGaps": 84,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 570,
+       "meanTop": 64.3560701754386,
+       "openFloor": 0.10835087719298246,
+       "trappedFt3": 13.606481481481481,
+       "unbracedFore": 114,
+       "unbracedSide": 106,
+       "boxes": 306
+      }
+     }
+    ],
+    "ms": 56.94745799999998
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261205,
+   "cachedRoute": true,
+   "boxes": 338,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 102,
+      "cube": 0.25496296296296295,
+      "payload": 0.34385655496766615,
+      "overflow": 0,
+      "airbags": 21,
+      "loadBars": 2,
+      "wideGaps": 24,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 274,
+       "meanTop": 63.66394160583942,
+       "openFloor": 0.11489051094890511,
+       "trappedFt3": 5.569444444444445,
+       "unbracedFore": 33,
+       "unbracedSide": 52,
+       "boxes": 102
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 236,
+      "cube": 0.5893051146384479,
+      "payload": 0.7073437193807558,
+      "overflow": 0,
+      "airbags": 40,
+      "loadBars": 6,
+      "wideGaps": 47,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 560,
+       "meanTop": 72.37185714285714,
+       "openFloor": 0.09907142857142857,
+       "trappedFt3": 24.99537037037037,
+       "unbracedFore": 79,
+       "unbracedSide": 95,
+       "boxes": 236
+      }
+     }
+    ],
+    "ms": 24.782791999999972
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 85,
+      "cube": 0.2364514991181658,
+      "payload": 0.2891877327062512,
+      "overflow": 0,
+      "airbags": 15,
+      "loadBars": 2,
+      "wideGaps": 19,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 222,
+       "meanTop": 73.62,
+       "openFloor": 0.10357142857142858,
+       "trappedFt3": 0.9351851851851852,
+       "unbracedFore": 23,
+       "unbracedSide": 35,
+       "boxes": 85
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 253,
+      "cube": 0.6078165784832451,
+      "payload": 0.7620125416421715,
+      "overflow": 0,
+      "airbags": 36,
+      "loadBars": 6,
+      "wideGaps": 56,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 584,
+       "meanTop": 71.17150684931507,
+       "openFloor": 0.1252054794520548,
+       "trappedFt3": 12.055555555555555,
+       "unbracedFore": 75,
+       "unbracedSide": 88,
+       "boxes": 253
+      }
+     }
+    ],
+    "ms": 27.498249999999985
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261206,
+   "cachedRoute": true,
+   "boxes": 181,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 181,
+      "cube": 0.49070194003527334,
+      "payload": 0.6884675680971976,
+      "overflow": 0,
+      "airbags": 31,
+      "loadBars": 7,
+      "wideGaps": 35,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 66.7284126984127,
+       "openFloor": 0.14317460317460318,
+       "trappedFt3": 14.106481481481481,
+       "unbracedFore": 55,
+       "unbracedSide": 77,
+       "boxes": 181
+      }
+     }
+    ],
+    "ms": 17.320791999999983
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 181,
+      "cube": 0.49070194003527334,
+      "payload": 0.6884675680971976,
+      "overflow": 0,
+      "airbags": 31,
+      "loadBars": 7,
+      "wideGaps": 35,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 66.7284126984127,
+       "openFloor": 0.14317460317460318,
+       "trappedFt3": 14.106481481481481,
+       "unbracedFore": 55,
+       "unbracedSide": 77,
+       "boxes": 181
+      }
+     }
+    ],
+    "ms": 16.52083300000004
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261207,
+   "cachedRoute": true,
+   "boxes": 340,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 6,
+      "boxes": 340,
+      "cube": 0.4993862433862434,
+      "payload": 0.5284734469919654,
+      "overflow": 0,
+      "airbags": 50,
+      "loadBars": 6,
+      "wideGaps": 78,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 488,
+       "meanTop": 70.46524590163935,
+       "openFloor": 0.0630327868852459,
+       "trappedFt3": 23.65740740740741,
+       "unbracedFore": 129,
+       "unbracedSide": 120,
+       "boxes": 340
+      }
+     }
+    ],
+    "ms": 98.60733299999993
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 6,
+      "boxes": 340,
+      "cube": 0.4993862433862434,
+      "payload": 0.5284734469919654,
+      "overflow": 0,
+      "airbags": 50,
+      "loadBars": 6,
+      "wideGaps": 78,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 488,
+       "meanTop": 70.46524590163935,
+       "openFloor": 0.0630327868852459,
+       "trappedFt3": 23.65740740740741,
+       "unbracedFore": 129,
+       "unbracedSide": 120,
+       "boxes": 340
+      }
+     }
+    ],
+    "ms": 72.58425
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261208,
+   "cachedRoute": true,
+   "boxes": 205,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 205,
+      "cube": 0.35043386243386243,
+      "payload": 0.3753625318440134,
+      "overflow": 0,
+      "airbags": 35,
+      "loadBars": 6,
+      "wideGaps": 53,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 366,
+       "meanTop": 65.57005464480875,
+       "openFloor": 0.09333333333333334,
+       "trappedFt3": 8.976851851851851,
+       "unbracedFore": 74,
+       "unbracedSide": 65,
+       "boxes": 205
+      }
+     }
+    ],
+    "ms": 25.457792000000154
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 205,
+      "cube": 0.35043386243386243,
+      "payload": 0.3753625318440134,
+      "overflow": 0,
+      "airbags": 35,
+      "loadBars": 6,
+      "wideGaps": 53,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 366,
+       "meanTop": 65.57005464480875,
+       "openFloor": 0.09333333333333334,
+       "trappedFt3": 8.976851851851851,
+       "unbracedFore": 74,
+       "unbracedSide": 65,
+       "boxes": 205
+      }
+     }
+    ],
+    "ms": 23.542374999999993
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261209,
+   "cachedRoute": true,
+   "boxes": 244,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 123,
+      "cube": 0.23137918871252205,
+      "payload": 0.26307564177934545,
+      "overflow": 0,
+      "airbags": 20,
+      "loadBars": 2,
+      "wideGaps": 28,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 268,
+       "meanTop": 60.001481481481484,
+       "openFloor": 0.0597037037037037,
+       "trappedFt3": 2.5925925925925926,
+       "unbracedFore": 38,
+       "unbracedSide": 42,
+       "boxes": 123
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 121,
+      "cube": 0.43708641975308643,
+      "payload": 0.631207133058985,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 25,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 394,
+       "meanTop": 75.58842639593908,
+       "openFloor": 0.10741116751269035,
+       "trappedFt3": 2.4583333333333335,
+       "unbracedFore": 32,
+       "unbracedSide": 63,
+       "boxes": 121
+      }
+     }
+    ],
+    "ms": 13.556874999999991
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 123,
+      "cube": 0.23137918871252205,
+      "payload": 0.26307564177934545,
+      "overflow": 0,
+      "airbags": 20,
+      "loadBars": 2,
+      "wideGaps": 28,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 268,
+       "meanTop": 60.001481481481484,
+       "openFloor": 0.0597037037037037,
+       "trappedFt3": 2.5925925925925926,
+       "unbracedFore": 38,
+       "unbracedSide": 42,
+       "boxes": 123
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 121,
+      "cube": 0.43708641975308643,
+      "payload": 0.631207133058985,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 25,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 394,
+       "meanTop": 75.58842639593908,
+       "openFloor": 0.10741116751269035,
+       "trappedFt3": 2.4583333333333335,
+       "unbracedFore": 32,
+       "unbracedSide": 63,
+       "boxes": 121
+      }
+     }
+    ],
+    "ms": 17.45354199999997
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261210,
+   "cachedRoute": true,
+   "boxes": 312,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 68,
+      "cube": 0.1485432098765432,
+      "payload": 0.17042915931804814,
+      "overflow": 0,
+      "airbags": 10,
+      "loadBars": 1,
+      "wideGaps": 13,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 180,
+       "meanTop": 56.966153846153844,
+       "openFloor": 0.15582417582417582,
+       "trappedFt3": 1,
+       "unbracedFore": 16,
+       "unbracedSide": 29,
+       "boxes": 68
+      }
+     },
+     {
+      "stops": 8,
+      "boxes": 244,
+      "cube": 0.5894814814814815,
+      "payload": 0.7736527532823828,
+      "overflow": 0,
+      "airbags": 47,
+      "loadBars": 8,
+      "wideGaps": 64,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 552,
+       "meanTop": 72.81507246376812,
+       "openFloor": 0.08971014492753623,
+       "trappedFt3": 4.953703703703703,
+       "unbracedFore": 86,
+       "unbracedSide": 97,
+       "boxes": 244
+      }
+     }
+    ],
+    "ms": 21.858374999999796
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 68,
+      "cube": 0.1485432098765432,
+      "payload": 0.17042915931804814,
+      "overflow": 0,
+      "airbags": 10,
+      "loadBars": 1,
+      "wideGaps": 13,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 180,
+       "meanTop": 56.966153846153844,
+       "openFloor": 0.15582417582417582,
+       "trappedFt3": 1,
+       "unbracedFore": 16,
+       "unbracedSide": 29,
+       "boxes": 68
+      }
+     },
+     {
+      "stops": 8,
+      "boxes": 244,
+      "cube": 0.5894814814814815,
+      "payload": 0.7736527532823828,
+      "overflow": 0,
+      "airbags": 47,
+      "loadBars": 8,
+      "wideGaps": 64,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 552,
+       "meanTop": 72.81507246376812,
+       "openFloor": 0.08971014492753623,
+       "trappedFt3": 4.953703703703703,
+       "unbracedFore": 86,
+       "unbracedSide": 97,
+       "boxes": 244
+      }
+     }
+    ],
+    "ms": 22.46033299999999
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261211,
+   "cachedRoute": true,
+   "boxes": 365,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 61,
+      "cube": 0.0531005291005291,
+      "payload": 0.03524887321183617,
+      "overflow": 0,
+      "airbags": 8,
+      "loadBars": 1,
+      "wideGaps": 6,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 88,
+       "meanTop": 42.69244444444445,
+       "openFloor": 0.10133333333333333,
+       "trappedFt3": 2.1666666666666665,
+       "unbracedFore": 4,
+       "unbracedSide": 17,
+       "boxes": 61
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 304,
+      "cube": 0.5702151675485009,
+      "payload": 0.6307172251616695,
+      "overflow": 0,
+      "airbags": 49,
+      "loadBars": 7,
+      "wideGaps": 64,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 552,
+       "meanTop": 71.77487364620939,
+       "openFloor": 0.09097472924187726,
+       "trappedFt3": 4.472222222222222,
+       "unbracedFore": 96,
+       "unbracedSide": 111,
+       "boxes": 304
+      }
+     }
+    ],
+    "ms": 37.8217080000004
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 365,
+      "cube": 0.62331569664903,
+      "payload": 0.6659660983735056,
+      "overflow": 0,
+      "airbags": 57,
+      "loadBars": 8,
+      "wideGaps": 89,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 618,
+       "meanTop": 68.89566343042071,
+       "openFloor": 0.0797411003236246,
+       "trappedFt3": 9.671296296296296,
+       "unbracedFore": 125,
+       "unbracedSide": 129,
+       "boxes": 365
+      }
+     }
+    ],
+    "ms": 48.506124999999884
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261212,
+   "cachedRoute": true,
+   "boxes": 286,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 84,
+      "cube": 0.26711816578483244,
+      "payload": 0.3618655692729766,
+      "overflow": 0,
+      "airbags": 20,
+      "loadBars": 2,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 240,
+       "meanTop": 77.11074380165289,
+       "openFloor": 0.07537190082644628,
+       "trappedFt3": 3.537037037037037,
+       "unbracedFore": 21,
+       "unbracedSide": 36,
+       "boxes": 84
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 202,
+      "cube": 0.5606772486772487,
+      "payload": 0.8009455222418184,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 48,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 520,
+       "meanTop": 75.06911877394636,
+       "openFloor": 0.09149425287356322,
+       "trappedFt3": 13.703703703703704,
+       "unbracedFore": 71,
+       "unbracedSide": 69,
+       "boxes": 202
+      }
+     }
+    ],
+    "ms": 17.907208999999966
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 84,
+      "cube": 0.26711816578483244,
+      "payload": 0.3618655692729766,
+      "overflow": 0,
+      "airbags": 20,
+      "loadBars": 2,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 240,
+       "meanTop": 77.11074380165289,
+       "openFloor": 0.07537190082644628,
+       "trappedFt3": 3.537037037037037,
+       "unbracedFore": 21,
+       "unbracedSide": 36,
+       "boxes": 84
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 202,
+      "cube": 0.5606772486772487,
+      "payload": 0.8009455222418184,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 48,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 520,
+       "meanTop": 75.06911877394636,
+       "openFloor": 0.09149425287356322,
+       "trappedFt3": 13.703703703703704,
+       "unbracedFore": 71,
+       "unbracedSide": 69,
+       "boxes": 202
+      }
+     }
+    ],
+    "ms": 17.782292000000098
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261213,
+   "cachedRoute": true,
+   "boxes": 286,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 120,
+      "cube": 0.3860246913580247,
+      "payload": 0.5417009602194787,
+      "overflow": 0,
+      "airbags": 22,
+      "loadBars": 4,
+      "wideGaps": 24,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 368,
+       "meanTop": 72.74335135135135,
+       "openFloor": 0.0758918918918919,
+       "trappedFt3": 4.5,
+       "unbracedFore": 43,
+       "unbracedSide": 52,
+       "boxes": 120
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 166,
+      "cube": 0.28932627865961197,
+      "payload": 0.3462424064275914,
+      "overflow": 0,
+      "airbags": 30,
+      "loadBars": 4,
+      "wideGaps": 35,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 328,
+       "meanTop": 60.1990243902439,
+       "openFloor": 0.21378048780487804,
+       "trappedFt3": 3.4444444444444446,
+       "unbracedFore": 51,
+       "unbracedSide": 65,
+       "boxes": 166
+      }
+     }
+    ],
+    "ms": 21.124207999999726
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 29,
+      "cube": 0.0555978835978836,
+      "payload": 0.05943072702331962,
+      "overflow": 0,
+      "airbags": 6,
+      "loadBars": 1,
+      "wideGaps": 5,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 64,
+       "meanTop": 59.1075,
+       "openFloor": 0.086875,
+       "trappedFt3": 0,
+       "unbracedFore": 4,
+       "unbracedSide": 11,
+       "boxes": 29
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 257,
+      "cube": 0.6197530864197531,
+      "payload": 0.828512639623751,
+      "overflow": 0,
+      "airbags": 48,
+      "loadBars": 7,
+      "wideGaps": 63,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 630,
+       "meanTop": 67.00952380952381,
+       "openFloor": 0.165015873015873,
+       "trappedFt3": 2.7777777777777777,
+       "unbracedFore": 86,
+       "unbracedSide": 121,
+       "boxes": 257
+      }
+     }
+    ],
+    "ms": 30.15908300000001
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261214,
+   "cachedRoute": true,
+   "boxes": 276,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 276,
+      "cube": 0.4565220458553792,
+      "payload": 0.5048696844993145,
+      "overflow": 0,
+      "airbags": 47,
+      "loadBars": 7,
+      "wideGaps": 59,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 482,
+       "meanTop": 65.51269709543568,
+       "openFloor": 0.08307053941908714,
+       "trappedFt3": 29.824074074074073,
+       "unbracedFore": 66,
+       "unbracedSide": 111,
+       "boxes": 276
+      }
+     }
+    ],
+    "ms": 44.989084000000275
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 276,
+      "cube": 0.4565220458553792,
+      "payload": 0.5048696844993145,
+      "overflow": 0,
+      "airbags": 47,
+      "loadBars": 7,
+      "wideGaps": 59,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 482,
+       "meanTop": 65.51269709543568,
+       "openFloor": 0.08307053941908714,
+       "trappedFt3": 29.824074074074073,
+       "unbracedFore": 66,
+       "unbracedSide": 111,
+       "boxes": 276
+      }
+     }
+    ],
+    "ms": 40.65800000000013
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261215,
+   "cachedRoute": true,
+   "boxes": 246,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 246,
+      "cube": 0.575005291005291,
+      "payload": 0.7277287869880465,
+      "overflow": 0,
+      "airbags": 36,
+      "loadBars": 7,
+      "wideGaps": 50,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 560,
+       "meanTop": 69.95971428571428,
+       "openFloor": 0.11528571428571428,
+       "trappedFt3": 3.1296296296296298,
+       "unbracedFore": 78,
+       "unbracedSide": 88,
+       "boxes": 246
+      }
+     }
+    ],
+    "ms": 17.467167000000245
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 246,
+      "cube": 0.575005291005291,
+      "payload": 0.7277287869880465,
+      "overflow": 0,
+      "airbags": 36,
+      "loadBars": 7,
+      "wideGaps": 50,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 560,
+       "meanTop": 69.95971428571428,
+       "openFloor": 0.11528571428571428,
+       "trappedFt3": 3.1296296296296298,
+       "unbracedFore": 78,
+       "unbracedSide": 88,
+       "boxes": 246
+      }
+     }
+    ],
+    "ms": 17.806542000000036
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261216,
+   "cachedRoute": true,
+   "boxes": 184,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 184,
+      "cube": 0.45198589065255734,
+      "payload": 0.5859788359788358,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 7,
+      "wideGaps": 45,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 448,
+       "meanTop": 70.08462222222222,
+       "openFloor": 0.11813333333333334,
+       "trappedFt3": 5.666666666666667,
+       "unbracedFore": 61,
+       "unbracedSide": 66,
+       "boxes": 184
+      }
+     }
+    ],
+    "ms": 12.084457999999813
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 184,
+      "cube": 0.45198589065255734,
+      "payload": 0.5859788359788358,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 7,
+      "wideGaps": 45,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 448,
+       "meanTop": 70.08462222222222,
+       "openFloor": 0.11813333333333334,
+       "trappedFt3": 5.666666666666667,
+       "unbracedFore": 61,
+       "unbracedSide": 66,
+       "boxes": 184
+      }
+     }
+    ],
+    "ms": 11.987750000000005
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261217,
+   "cachedRoute": true,
+   "boxes": 359,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 66,
+      "cube": 0.17312874779541446,
+      "payload": 0.21647070350774056,
+      "overflow": 0,
+      "airbags": 13,
+      "loadBars": 1,
+      "wideGaps": 8,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 182,
+       "meanTop": 64.8421978021978,
+       "openFloor": 0.06593406593406594,
+       "trappedFt3": 1.25,
+       "unbracedFore": 24,
+       "unbracedSide": 21,
+       "boxes": 66
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 293,
+      "cube": 0.5088465608465609,
+      "payload": 0.5923035469331764,
+      "overflow": 0,
+      "airbags": 49,
+      "loadBars": 6,
+      "wideGaps": 69,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 506,
+       "meanTop": 69.2809486166008,
+       "openFloor": 0.07209486166007906,
+       "trappedFt3": 25.12962962962963,
+       "unbracedFore": 111,
+       "unbracedSide": 117,
+       "boxes": 293
+      }
+     }
+    ],
+    "ms": 55.73512500000015
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 66,
+      "cube": 0.17312874779541446,
+      "payload": 0.21647070350774056,
+      "overflow": 0,
+      "airbags": 13,
+      "loadBars": 1,
+      "wideGaps": 8,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 182,
+       "meanTop": 64.8421978021978,
+       "openFloor": 0.06593406593406594,
+       "trappedFt3": 1.25,
+       "unbracedFore": 24,
+       "unbracedSide": 21,
+       "boxes": 66
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 293,
+      "cube": 0.5088465608465609,
+      "payload": 0.5923035469331764,
+      "overflow": 0,
+      "airbags": 49,
+      "loadBars": 6,
+      "wideGaps": 69,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 506,
+       "meanTop": 69.2809486166008,
+       "openFloor": 0.07209486166007906,
+       "trappedFt3": 25.12962962962963,
+       "unbracedFore": 111,
+       "unbracedSide": 117,
+       "boxes": 293
+      }
+     }
+    ],
+    "ms": 50.145542000000205
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261218,
+   "cachedRoute": true,
+   "boxes": 246,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 213,
+      "cube": 0.556994708994709,
+      "payload": 0.6849794238683127,
+      "overflow": 0,
+      "airbags": 37,
+      "loadBars": 8,
+      "wideGaps": 62,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 524,
+       "meanTop": 72.84290076335878,
+       "openFloor": 0.06366412213740458,
+       "trappedFt3": 15.726851851851851,
+       "unbracedFore": 83,
+       "unbracedSide": 80,
+       "boxes": 213
+      }
+     },
+     {
+      "stops": 1,
+      "boxes": 33,
+      "cube": 0.07144268077601411,
+      "payload": 0.08639525769155401,
+      "overflow": 0,
+      "airbags": 5,
+      "loadBars": 1,
+      "wideGaps": 8,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 80,
+       "meanTop": 61.81463414634146,
+       "openFloor": 0.0975609756097561,
+       "trappedFt3": 0.5,
+       "unbracedFore": 9,
+       "unbracedSide": 12,
+       "boxes": 33
+      }
+     }
+    ],
+    "ms": 50.9165839999996
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 246,
+      "cube": 0.628437389770723,
+      "payload": 0.7713746815598669,
+      "overflow": 0,
+      "airbags": 41,
+      "loadBars": 9,
+      "wideGaps": 55,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 600,
+       "meanTop": 71.37626666666667,
+       "openFloor": 0.113,
+       "trappedFt3": 3.8703703703703702,
+       "unbracedFore": 67,
+       "unbracedSide": 108,
+       "boxes": 246
+      }
+     }
+    ],
+    "ms": 17.478165999999874
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261219,
+   "cachedRoute": true,
+   "boxes": 205,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 205,
+      "cube": 0.39686772486772487,
+      "payload": 0.4558152067411328,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 8,
+      "wideGaps": 40,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 390,
+       "meanTop": 71.0208163265306,
+       "openFloor": 0.08744897959183673,
+       "trappedFt3": 4.597222222222222,
+       "unbracedFore": 59,
+       "unbracedSide": 54,
+       "boxes": 205
+      }
+     }
+    ],
+    "ms": 14.479500000000371
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 205,
+      "cube": 0.39686772486772487,
+      "payload": 0.4558152067411328,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 8,
+      "wideGaps": 40,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 390,
+       "meanTop": 71.0208163265306,
+       "openFloor": 0.08744897959183673,
+       "trappedFt3": 4.597222222222222,
+       "unbracedFore": 59,
+       "unbracedSide": 54,
+       "boxes": 205
+      }
+     }
+    ],
+    "ms": 17.033332999999857
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261220,
+   "cachedRoute": true,
+   "boxes": 335,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 106,
+      "cube": 0.2621375661375661,
+      "payload": 0.30108759553204,
+      "overflow": 0,
+      "airbags": 16,
+      "loadBars": 2,
+      "wideGaps": 19,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 280,
+       "meanTop": 63.83657142857143,
+       "openFloor": 0.17842857142857144,
+       "trappedFt3": 2.2222222222222223,
+       "unbracedFore": 19,
+       "unbracedSide": 43,
+       "boxes": 106
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 229,
+      "cube": 0.44626455026455025,
+      "payload": 0.5792083088379387,
+      "overflow": 0,
+      "airbags": 39,
+      "loadBars": 5,
+      "wideGaps": 67,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 448,
+       "meanTop": 68.07964285714286,
+       "openFloor": 0.05928571428571429,
+       "trappedFt3": 7.861111111111111,
+       "unbracedFore": 85,
+       "unbracedSide": 110,
+       "boxes": 229
+      }
+     }
+    ],
+    "ms": 33.482332999999926
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 106,
+      "cube": 0.2621375661375661,
+      "payload": 0.30108759553204,
+      "overflow": 0,
+      "airbags": 16,
+      "loadBars": 2,
+      "wideGaps": 19,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 280,
+       "meanTop": 63.83657142857143,
+       "openFloor": 0.17842857142857144,
+       "trappedFt3": 2.2222222222222223,
+       "unbracedFore": 19,
+       "unbracedSide": 43,
+       "boxes": 106
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 229,
+      "cube": 0.44626455026455025,
+      "payload": 0.5792083088379387,
+      "overflow": 0,
+      "airbags": 39,
+      "loadBars": 5,
+      "wideGaps": 67,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 448,
+       "meanTop": 68.07964285714286,
+       "openFloor": 0.05928571428571429,
+       "trappedFt3": 7.861111111111111,
+       "unbracedFore": 85,
+       "unbracedSide": 110,
+       "boxes": 229
+      }
+     }
+    ],
+    "ms": 31.44533300000012
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261221,
+   "cachedRoute": true,
+   "boxes": 278,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 22,
+      "cube": 0.05953439153439154,
+      "payload": 0.07429943170683911,
+      "overflow": 0,
+      "airbags": 4,
+      "loadBars": 1,
+      "wideGaps": 7,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 80,
+       "meanTop": 50.634,
+       "openFloor": 0.2195,
+       "trappedFt3": 0,
+       "unbracedFore": 4,
+       "unbracedSide": 12,
+       "boxes": 22
+      }
+     },
+     {
+      "stops": 8,
+      "boxes": 256,
+      "cube": 0.561347442680776,
+      "payload": 0.6829512051734274,
+      "overflow": 0,
+      "airbags": 42,
+      "loadBars": 8,
+      "wideGaps": 60,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 520,
+       "meanTop": 75.5311877394636,
+       "openFloor": 0.0485823754789272,
+       "trappedFt3": 12.949074074074074,
+       "unbracedFore": 79,
+       "unbracedSide": 113,
+       "boxes": 256
+      }
+     }
+    ],
+    "ms": 27.082000000000335
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 278,
+      "cube": 0.6208818342151675,
+      "payload": 0.7572506368802668,
+      "overflow": 0,
+      "airbags": 46,
+      "loadBars": 9,
+      "wideGaps": 55,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 608,
+       "meanTop": 69.88223684210526,
+       "openFloor": 0.06828947368421052,
+       "trappedFt3": 14.097222222222221,
+       "unbracedFore": 98,
+       "unbracedSide": 119,
+       "boxes": 278
+      }
+     }
+    ],
+    "ms": 33.98683300000039
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261222,
+   "cachedRoute": true,
+   "boxes": 300,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 6,
+      "boxes": 232,
+      "cube": 0.5954426807760141,
+      "payload": 0.7911865569272978,
+      "overflow": 0,
+      "airbags": 41,
+      "loadBars": 6,
+      "wideGaps": 42,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 548,
+       "meanTop": 75.11825454545455,
+       "openFloor": 0.10392727272727273,
+       "trappedFt3": 3.736111111111111,
+       "unbracedFore": 55,
+       "unbracedSide": 94,
+       "boxes": 232
+      }
+     },
+     {
+      "stops": 2,
+      "boxes": 68,
+      "cube": 0.08277248677248678,
+      "payload": 0.07421124828532236,
+      "overflow": 0,
+      "airbags": 15,
+      "loadBars": 2,
+      "wideGaps": 16,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 114,
+       "meanTop": 49.60842105263158,
+       "openFloor": 0.11473684210526315,
+       "trappedFt3": 1.3611111111111112,
+       "unbracedFore": 19,
+       "unbracedSide": 27,
+       "boxes": 68
+      }
+     }
+    ],
+    "ms": 21.025165999999444
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 277,
+      "cube": 0.6469135802469136,
+      "payload": 0.8382520086223793,
+      "overflow": 0,
+      "airbags": 35,
+      "loadBars": 7,
+      "wideGaps": 48,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 594,
+       "meanTop": 74.18545454545455,
+       "openFloor": 0.09919191919191919,
+       "trappedFt3": 2.9027777777777777,
+       "unbracedFore": 70,
+       "unbracedSide": 101,
+       "boxes": 277
+      }
+     },
+     {
+      "stops": 1,
+      "boxes": 23,
+      "cube": 0.0313015873015873,
+      "payload": 0.027145796590241047,
+      "overflow": 0,
+      "airbags": 1,
+      "loadBars": 1,
+      "wideGaps": 3,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 40,
+       "meanTop": 53.244,
+       "openFloor": 0.019,
+       "trappedFt3": 0,
+       "unbracedFore": 3,
+       "unbracedSide": 4,
+       "boxes": 23
+      }
+     }
+    ],
+    "ms": 26.462875000000167
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261223,
+   "cachedRoute": true,
+   "boxes": 147,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 6,
+      "boxes": 147,
+      "cube": 0.5535802469135802,
+      "payload": 0.7652312365275329,
+      "overflow": 0,
+      "airbags": 21,
+      "loadBars": 6,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 74.78031746031746,
+       "openFloor": 0.12071428571428572,
+       "trappedFt3": 1.3703703703703705,
+       "unbracedFore": 33,
+       "unbracedSide": 53,
+       "boxes": 147
+      }
+     }
+    ],
+    "ms": 3.9659590000001117
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 6,
+      "boxes": 147,
+      "cube": 0.5535802469135802,
+      "payload": 0.7652312365275329,
+      "overflow": 0,
+      "airbags": 21,
+      "loadBars": 6,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 74.78031746031746,
+       "openFloor": 0.12071428571428572,
+       "trappedFt3": 1.3703703703703705,
+       "unbracedFore": 33,
+       "unbracedSide": 53,
+       "boxes": 147
+      }
+     }
+    ],
+    "ms": 5.242208000000119
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261224,
+   "cachedRoute": true,
+   "boxes": 356,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 10,
+      "boxes": 356,
+      "cube": 0.5335026455026455,
+      "payload": 0.5420291985106801,
+      "overflow": 9,
+      "airbags": 49,
+      "loadBars": 10,
+      "wideGaps": 127,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 628,
+       "meanTop": 58.15273885350319,
+       "openFloor": 0.1129936305732484,
+       "trappedFt3": 12.75462962962963,
+       "unbracedFore": 153,
+       "unbracedSide": 135,
+       "boxes": 347
+      }
+     }
+    ],
+    "ms": 108.02224999999999
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 10,
+      "boxes": 356,
+      "cube": 0.5961199294532628,
+      "payload": 0.6079365079365082,
+      "overflow": 0,
+      "airbags": 59,
+      "loadBars": 10,
+      "wideGaps": 111,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 626,
+       "meanTop": 65.42798722044728,
+       "openFloor": 0.05718849840255591,
+       "trappedFt3": 23.02777777777778,
+       "unbracedFore": 141,
+       "unbracedSide": 135,
+       "boxes": 356
+      }
+     }
+    ],
+    "ms": 142.3100000000004
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261225,
+   "cachedRoute": true,
+   "boxes": 202,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 202,
+      "cube": 0.4933827160493827,
+      "payload": 0.6340045071526553,
+      "overflow": 0,
+      "airbags": 44,
+      "loadBars": 9,
+      "wideGaps": 59,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 522,
+       "meanTop": 64.74819923371648,
+       "openFloor": 0.1478927203065134,
+       "trappedFt3": 13.24074074074074,
+       "unbracedFore": 72,
+       "unbracedSide": 112,
+       "boxes": 202
+      }
+     }
+    ],
+    "ms": 11.964874999999665
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 202,
+      "cube": 0.4933827160493827,
+      "payload": 0.6340045071526553,
+      "overflow": 0,
+      "airbags": 44,
+      "loadBars": 9,
+      "wideGaps": 59,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 522,
+       "meanTop": 64.74819923371648,
+       "openFloor": 0.1478927203065134,
+       "trappedFt3": 13.24074074074074,
+       "unbracedFore": 72,
+       "unbracedSide": 112,
+       "boxes": 202
+      }
+     }
+    ],
+    "ms": 13.654916999999841
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261226,
+   "cachedRoute": true,
+   "boxes": 329,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 61,
+      "cube": 0.13606349206349205,
+      "payload": 0.17860082304526745,
+      "overflow": 0,
+      "airbags": 5,
+      "loadBars": 1,
+      "wideGaps": 11,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 144,
+       "meanTop": 64.87342465753424,
+       "openFloor": 0.1136986301369863,
+       "trappedFt3": 0,
+       "unbracedFore": 14,
+       "unbracedSide": 19,
+       "boxes": 61
+      }
+     },
+     {
+      "stops": 9,
+      "boxes": 268,
+      "cube": 0.4690793650793651,
+      "payload": 0.5303155006858711,
+      "overflow": 0,
+      "airbags": 60,
+      "loadBars": 8,
+      "wideGaps": 66,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 64.31301587301587,
+       "openFloor": 0.10095238095238095,
+       "trappedFt3": 28.796296296296298,
+       "unbracedFore": 119,
+       "unbracedSide": 101,
+       "boxes": 268
+      }
+     }
+    ],
+    "ms": 44.313208999999915
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 10,
+      "boxes": 329,
+      "cube": 0.6051428571428571,
+      "payload": 0.7089163237311378,
+      "overflow": 0,
+      "airbags": 69,
+      "loadBars": 9,
+      "wideGaps": 86,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 608,
+       "meanTop": 68.13223684210526,
+       "openFloor": 0.09907894736842106,
+       "trappedFt3": 14.49537037037037,
+       "unbracedFore": 122,
+       "unbracedSide": 148,
+       "boxes": 329
+      }
+     }
+    ],
+    "ms": 52.327584000000115
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261227,
+   "cachedRoute": true,
+   "boxes": 318,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 284,
+      "cube": 0.5554426807760141,
+      "payload": 0.6914217127180087,
+      "overflow": 0,
+      "airbags": 37,
+      "loadBars": 7,
+      "wideGaps": 71,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 568,
+       "meanTop": 66.65352112676057,
+       "openFloor": 0.156056338028169,
+       "trappedFt3": 3.8703703703703702,
+       "unbracedFore": 83,
+       "unbracedSide": 111,
+       "boxes": 284
+      }
+     },
+     {
+      "stops": 1,
+      "boxes": 34,
+      "cube": 0.1470194003527337,
+      "payload": 0.19854497354497352,
+      "overflow": 0,
+      "airbags": 8,
+      "loadBars": 1,
+      "wideGaps": 4,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 160,
+       "meanTop": 62.52,
+       "openFloor": 0.19075,
+       "trappedFt3": 0,
+       "unbracedFore": 8,
+       "unbracedSide": 14,
+       "boxes": 34
+      }
+     }
+    ],
+    "ms": 39.308583
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 22,
+      "cube": 0.0871252204585538,
+      "payload": 0.1325347834607094,
+      "overflow": 0,
+      "airbags": 2,
+      "loadBars": 1,
+      "wideGaps": 6,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 120,
+       "meanTop": 49.74032786885246,
+       "openFloor": 0.19868852459016392,
+       "trappedFt3": 0,
+       "unbracedFore": 2,
+       "unbracedSide": 11,
+       "boxes": 22
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 296,
+      "cube": 0.615336860670194,
+      "payload": 0.7574319028022733,
+      "overflow": 0,
+      "airbags": 53,
+      "loadBars": 6,
+      "wideGaps": 56,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 560,
+       "meanTop": 75.44914285714286,
+       "openFloor": 0.07471428571428572,
+       "trappedFt3": 22.22222222222222,
+       "unbracedFore": 83,
+       "unbracedSide": 124,
+       "boxes": 296
+      }
+     }
+    ],
+    "ms": 29.835207999999966
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261228,
+   "cachedRoute": true,
+   "boxes": 317,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 263,
+      "cube": 0.5936225749559083,
+      "payload": 0.6960856359004506,
+      "overflow": 0,
+      "airbags": 52,
+      "loadBars": 6,
+      "wideGaps": 65,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 624,
+       "meanTop": 65.01051282051282,
+       "openFloor": 0.13993589743589743,
+       "trappedFt3": 10.212962962962964,
+       "unbracedFore": 81,
+       "unbracedSide": 142,
+       "boxes": 263
+      }
+     },
+     {
+      "stops": 2,
+      "boxes": 54,
+      "cube": 0.15168253968253967,
+      "payload": 0.2051146384479718,
+      "overflow": 0,
+      "airbags": 7,
+      "loadBars": 2,
+      "wideGaps": 14,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 160,
+       "meanTop": 64.503,
+       "openFloor": 0.10925,
+       "trappedFt3": 0,
+       "unbracedFore": 15,
+       "unbracedSide": 18,
+       "boxes": 54
+      }
+     }
+    ],
+    "ms": 58.58495800000037
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 263,
+      "cube": 0.5936225749559083,
+      "payload": 0.6960856359004506,
+      "overflow": 0,
+      "airbags": 52,
+      "loadBars": 6,
+      "wideGaps": 65,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 624,
+       "meanTop": 65.01051282051282,
+       "openFloor": 0.13993589743589743,
+       "trappedFt3": 10.212962962962964,
+       "unbracedFore": 81,
+       "unbracedSide": 142,
+       "boxes": 263
+      }
+     },
+     {
+      "stops": 2,
+      "boxes": 54,
+      "cube": 0.15168253968253967,
+      "payload": 0.2051146384479718,
+      "overflow": 0,
+      "airbags": 7,
+      "loadBars": 2,
+      "wideGaps": 14,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 160,
+       "meanTop": 64.503,
+       "openFloor": 0.10925,
+       "trappedFt3": 0,
+       "unbracedFore": 15,
+       "unbracedSide": 18,
+       "boxes": 54
+      }
+     }
+    ],
+    "ms": 60.514250000000175
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261229,
+   "cachedRoute": true,
+   "boxes": 356,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 356,
+      "cube": 0.5178694885361552,
+      "payload": 0.5303742896335483,
+      "overflow": 4,
+      "airbags": 54,
+      "loadBars": 8,
+      "wideGaps": 119,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 612,
+       "meanTop": 57.911764705882355,
+       "openFloor": 0.11209150326797386,
+       "trappedFt3": 11.930555555555555,
+       "unbracedFore": 147,
+       "unbracedSide": 120,
+       "boxes": 352
+      }
+     }
+    ],
+    "ms": 97.91604199999983
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 356,
+      "cube": 0.550320987654321,
+      "payload": 0.5735057809131878,
+      "overflow": 0,
+      "airbags": 52,
+      "loadBars": 8,
+      "wideGaps": 96,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 586,
+       "meanTop": 64.34703071672355,
+       "openFloor": 0.09303754266211604,
+       "trappedFt3": 15.25,
+       "unbracedFore": 111,
+       "unbracedSide": 132,
+       "boxes": 356
+      }
+     }
+    ],
+    "ms": 199.33454100000017
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261230,
+   "cachedRoute": true,
+   "boxes": 285,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 24,
+      "cube": 0.08973544973544974,
+      "payload": 0.12687634724671762,
+      "overflow": 0,
+      "airbags": 5,
+      "loadBars": 1,
+      "wideGaps": 5,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 120,
+       "meanTop": 50.88,
+       "openFloor": 0.208,
+       "trappedFt3": 0,
+       "unbracedFore": 5,
+       "unbracedSide": 8,
+       "boxes": 24
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 261,
+      "cube": 0.5693827160493827,
+      "payload": 0.7339800117577893,
+      "overflow": 0,
+      "airbags": 42,
+      "loadBars": 7,
+      "wideGaps": 57,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 540,
+       "meanTop": 73.61977859778598,
+       "openFloor": 0.0781549815498155,
+       "trappedFt3": 13.375,
+       "unbracedFore": 90,
+       "unbracedSide": 98,
+       "boxes": 261
+      }
+     }
+    ],
+    "ms": 29.1948339999999
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 24,
+      "cube": 0.08973544973544974,
+      "payload": 0.12687634724671762,
+      "overflow": 0,
+      "airbags": 5,
+      "loadBars": 1,
+      "wideGaps": 5,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 120,
+       "meanTop": 50.88,
+       "openFloor": 0.208,
+       "trappedFt3": 0,
+       "unbracedFore": 5,
+       "unbracedSide": 8,
+       "boxes": 24
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 261,
+      "cube": 0.5693827160493827,
+      "payload": 0.7339800117577893,
+      "overflow": 0,
+      "airbags": 42,
+      "loadBars": 7,
+      "wideGaps": 57,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 540,
+       "meanTop": 73.61977859778598,
+       "openFloor": 0.0781549815498155,
+       "trappedFt3": 13.375,
+       "unbracedFore": 90,
+       "unbracedSide": 98,
+       "boxes": 261
+      }
+     }
+    ],
+    "ms": 25.357167000000118
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20261231,
+   "cachedRoute": true,
+   "boxes": 286,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 286,
+      "cube": 0.48121340388007056,
+      "payload": 0.5257152655300804,
+      "overflow": 0,
+      "airbags": 34,
+      "loadBars": 7,
+      "wideGaps": 84,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 500,
+       "meanTop": 65.79072,
+       "openFloor": 0.0756,
+       "trappedFt3": 8.88888888888889,
+       "unbracedFore": 90,
+       "unbracedSide": 104,
+       "boxes": 286
+      }
+     }
+    ],
+    "ms": 49.91337500000009
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 7,
+      "boxes": 286,
+      "cube": 0.48121340388007056,
+      "payload": 0.5257152655300804,
+      "overflow": 0,
+      "airbags": 34,
+      "loadBars": 7,
+      "wideGaps": 84,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 500,
+       "meanTop": 65.79072,
+       "openFloor": 0.0756,
+       "trappedFt3": 8.88888888888889,
+       "unbracedFore": 90,
+       "unbracedSide": 104,
+       "boxes": 286
+      }
+     }
+    ],
+    "ms": 46.44891599999937
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20270101,
+   "cachedRoute": true,
+   "boxes": 198,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 198,
+      "cube": 0.506673721340388,
+      "payload": 0.6451107191847931,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 7,
+      "wideGaps": 47,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 540,
+       "meanTop": 64.0248888888889,
+       "openFloor": 0.13977777777777778,
+       "trappedFt3": 5.75,
+       "unbracedFore": 45,
+       "unbracedSide": 91,
+       "boxes": 198
+      }
+     }
+    ],
+    "ms": 13.193708000000697
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 8,
+      "boxes": 198,
+      "cube": 0.506673721340388,
+      "payload": 0.6451107191847931,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 7,
+      "wideGaps": 47,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 540,
+       "meanTop": 64.0248888888889,
+       "openFloor": 0.13977777777777778,
+       "trappedFt3": 5.75,
+       "unbracedFore": 45,
+       "unbracedSide": 91,
+       "boxes": 198
+      }
+     }
+    ],
+    "ms": 15.05449999999928
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20270102,
+   "cachedRoute": true,
+   "boxes": 375,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 137,
+      "cube": 0.25880776014109347,
+      "payload": 0.2982363315696648,
+      "overflow": 0,
+      "airbags": 22,
+      "loadBars": 3,
+      "wideGaps": 28,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 280,
+       "meanTop": 64.57843971631206,
+       "openFloor": 0.12085106382978723,
+       "trappedFt3": 3.6481481481481484,
+       "unbracedFore": 50,
+       "unbracedSide": 53,
+       "boxes": 137
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 238,
+      "cube": 0.513679012345679,
+      "payload": 0.593018812463257,
+      "overflow": 0,
+      "airbags": 40,
+      "loadBars": 5,
+      "wideGaps": 53,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 484,
+       "meanTop": 73.70469135802469,
+       "openFloor": 0.07390946502057613,
+       "trappedFt3": 5.347222222222222,
+       "unbracedFore": 79,
+       "unbracedSide": 93,
+       "boxes": 238
+      }
+     }
+    ],
+    "ms": 31.34333400000105
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 74,
+      "cube": 0.15226807760141092,
+      "payload": 0.174358220654517,
+      "overflow": 0,
+      "airbags": 11,
+      "loadBars": 1,
+      "wideGaps": 13,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 174,
+       "meanTop": 60.28727272727273,
+       "openFloor": 0.14704545454545453,
+       "trappedFt3": 0,
+       "unbracedFore": 20,
+       "unbracedSide": 24,
+       "boxes": 74
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 301,
+      "cube": 0.6202186948853615,
+      "payload": 0.7168969233784048,
+      "overflow": 0,
+      "airbags": 37,
+      "loadBars": 6,
+      "wideGaps": 67,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 622,
+       "meanTop": 68.30237942122187,
+       "openFloor": 0.11929260450160771,
+       "trappedFt3": 16.458333333333332,
+       "unbracedFore": 101,
+       "unbracedSide": 107,
+       "boxes": 301
+      }
+     }
+    ],
+    "ms": 32.83337500000016
+   }
+  },
+  {
+   "set": "cached",
+   "seed": 20270103,
+   "cachedRoute": true,
+   "boxes": 233,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 233,
+      "cube": 0.42261022927689595,
+      "payload": 0.456848912404468,
+      "overflow": 0,
+      "airbags": 48,
+      "loadBars": 7,
+      "wideGaps": 64,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 472,
+       "meanTop": 61.349152542372885,
+       "openFloor": 0.09008474576271186,
+       "trappedFt3": 11.712962962962964,
+       "unbracedFore": 92,
+       "unbracedSide": 110,
+       "boxes": 233
+      }
+     }
+    ],
+    "ms": 26.203999999999724
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 9,
+      "boxes": 233,
+      "cube": 0.42261022927689595,
+      "payload": 0.456848912404468,
+      "overflow": 0,
+      "airbags": 48,
+      "loadBars": 7,
+      "wideGaps": 64,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 472,
+       "meanTop": 61.349152542372885,
+       "openFloor": 0.09008474576271186,
+       "trappedFt3": 11.712962962962964,
+       "unbracedFore": 92,
+       "unbracedSide": 110,
+       "boxes": 233
+      }
+     }
+    ],
+    "ms": 26.580708999999842
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2666,
+   "cachedRoute": false,
+   "boxes": 357,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 210,
+      "cube": 0.5763597883597884,
+      "payload": 0.7828875171467763,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 49,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 540,
+       "meanTop": 73.8230258302583,
+       "openFloor": 0.07904059040590405,
+       "trappedFt3": 5.277777777777778,
+       "unbracedFore": 57,
+       "unbracedSide": 83,
+       "boxes": 210
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 147,
+      "cube": 0.5386172839506173,
+      "payload": 0.7473104056437389,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 4,
+      "wideGaps": 31,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 458,
+       "meanTop": 81.06278260869566,
+       "openFloor": 0.08504347826086957,
+       "trappedFt3": 7.875,
+       "unbracedFore": 29,
+       "unbracedSide": 62,
+       "boxes": 147
+      }
+     }
+    ],
+    "ms": 20.98291699999936
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 168,
+      "cube": 0.48680776014109345,
+      "payload": 0.6777434842249657,
+      "overflow": 0,
+      "airbags": 31,
+      "loadBars": 3,
+      "wideGaps": 49,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 478,
+       "meanTop": 69.60401673640168,
+       "openFloor": 0.1291213389121339,
+       "trappedFt3": 8.583333333333334,
+       "unbracedFore": 56,
+       "unbracedSide": 62,
+       "boxes": 168
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 189,
+      "cube": 0.6281693121693122,
+      "payload": 0.8524544385655493,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 5,
+      "wideGaps": 44,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 532,
+       "meanTop": 81.38307116104869,
+       "openFloor": 0.08644194756554308,
+       "trappedFt3": 7.875,
+       "unbracedFore": 39,
+       "unbracedSide": 82,
+       "boxes": 189
+      }
+     }
+    ],
+    "ms": 21.89354099999946
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 907,
+   "cachedRoute": false,
+   "boxes": 337,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 120,
+      "cube": 0.38342857142857145,
+      "payload": 0.5317607289829511,
+      "overflow": 0,
+      "airbags": 21,
+      "loadBars": 3,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 354,
+       "meanTop": 73.99118644067796,
+       "openFloor": 0.05864406779661017,
+       "trappedFt3": 6.041666666666667,
+       "unbracedFore": 41,
+       "unbracedSide": 56,
+       "boxes": 120
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 217,
+      "cube": 0.5828641975308642,
+      "payload": 0.8216588281403094,
+      "overflow": 0,
+      "airbags": 44,
+      "loadBars": 5,
+      "wideGaps": 45,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 518,
+       "meanTop": 76.82841698841699,
+       "openFloor": 0.0827027027027027,
+       "trappedFt3": 8.046296296296296,
+       "unbracedFore": 64,
+       "unbracedSide": 89,
+       "boxes": 217
+      }
+     }
+    ],
+    "ms": 18.847750000000815
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 89,
+      "cube": 0.32954497354497353,
+      "payload": 0.4825935724083871,
+      "overflow": 0,
+      "airbags": 13,
+      "loadBars": 2,
+      "wideGaps": 16,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 280,
+       "meanTop": 80.9931914893617,
+       "openFloor": 0.05163120567375887,
+       "trappedFt3": 3.8194444444444446,
+       "unbracedFore": 23,
+       "unbracedSide": 35,
+       "boxes": 89
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 248,
+      "cube": 0.6367477954144621,
+      "payload": 0.8708259847148736,
+      "overflow": 0,
+      "airbags": 45,
+      "loadBars": 6,
+      "wideGaps": 59,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 600,
+       "meanTop": 72.43466666666667,
+       "openFloor": 0.10406666666666667,
+       "trappedFt3": 7.898148148148148,
+       "unbracedFore": 73,
+       "unbracedSide": 103,
+       "boxes": 248
+      }
+     }
+    ],
+    "ms": 22.562417000000096
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2761,
+   "cachedRoute": false,
+   "boxes": 352,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 131,
+      "cube": 0.4031040564373898,
+      "payload": 0.5675778953556733,
+      "overflow": 0,
+      "airbags": 25,
+      "loadBars": 4,
+      "wideGaps": 22,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 360,
+       "meanTop": 77.58762430939227,
+       "openFloor": 0.0867403314917127,
+       "trappedFt3": 5.583333333333333,
+       "unbracedFore": 32,
+       "unbracedSide": 39,
+       "boxes": 131
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 221,
+      "cube": 0.5488888888888889,
+      "payload": 0.7345336076817556,
+      "overflow": 0,
+      "airbags": 37,
+      "loadBars": 6,
+      "wideGaps": 38,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 482,
+       "meanTop": 78.77421487603306,
+       "openFloor": 0.06,
+       "trappedFt3": 4.041666666666667,
+       "unbracedFore": 64,
+       "unbracedSide": 90,
+       "boxes": 221
+      }
+     }
+    ],
+    "ms": 20.589083000000755
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 102,
+      "cube": 0.3414532627865961,
+      "payload": 0.48837448559670793,
+      "overflow": 0,
+      "airbags": 25,
+      "loadBars": 3,
+      "wideGaps": 21,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 360,
+       "meanTop": 64.644,
+       "openFloor": 0.1847777777777778,
+       "trappedFt3": 2.2777777777777777,
+       "unbracedFore": 27,
+       "unbracedSide": 46,
+       "boxes": 102
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 250,
+      "cube": 0.6105396825396825,
+      "payload": 0.8137370174407208,
+      "overflow": 0,
+      "airbags": 41,
+      "loadBars": 6,
+      "wideGaps": 65,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 592,
+       "meanTop": 70.6604054054054,
+       "openFloor": 0.11945945945945946,
+       "trappedFt3": 16.77314814814815,
+       "unbracedFore": 88,
+       "unbracedSide": 97,
+       "boxes": 250
+      }
+     }
+    ],
+    "ms": 28.09912499999973
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2658,
+   "cachedRoute": false,
+   "boxes": 284,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 145,
+      "cube": 0.3771358024691358,
+      "payload": 0.5129727611209094,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 4,
+      "wideGaps": 33,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 384,
+       "meanTop": 67.27375,
+       "openFloor": 0.12229166666666667,
+       "trappedFt3": 10,
+       "unbracedFore": 53,
+       "unbracedSide": 59,
+       "boxes": 145
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 139,
+      "cube": 0.5171287477954145,
+      "payload": 0.767259455222418,
+      "overflow": 0,
+      "airbags": 31,
+      "loadBars": 3,
+      "wideGaps": 12,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 464,
+       "meanTop": 76.88824034334763,
+       "openFloor": 0.12145922746781115,
+       "trappedFt3": 4.527777777777778,
+       "unbracedFore": 28,
+       "unbracedSide": 57,
+       "boxes": 139
+      }
+     }
+    ],
+    "ms": 11.211750000000393
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 145,
+      "cube": 0.3771358024691358,
+      "payload": 0.5129727611209094,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 4,
+      "wideGaps": 33,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 384,
+       "meanTop": 67.27375,
+       "openFloor": 0.12229166666666667,
+       "trappedFt3": 10,
+       "unbracedFore": 53,
+       "unbracedSide": 59,
+       "boxes": 145
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 139,
+      "cube": 0.5171287477954145,
+      "payload": 0.767259455222418,
+      "overflow": 0,
+      "airbags": 31,
+      "loadBars": 3,
+      "wideGaps": 12,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 464,
+       "meanTop": 76.88824034334763,
+       "openFloor": 0.12145922746781115,
+       "trappedFt3": 4.527777777777778,
+       "unbracedFore": 28,
+       "unbracedSide": 57,
+       "boxes": 139
+      }
+     }
+    ],
+    "ms": 13.894625000000815
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2115,
+   "cachedRoute": false,
+   "boxes": 344,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 153,
+      "cube": 0.5765855379188712,
+      "payload": 0.8440868116794041,
+      "overflow": 0,
+      "airbags": 19,
+      "loadBars": 4,
+      "wideGaps": 24,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 508,
+       "meanTop": 77.24188976377953,
+       "openFloor": 0.11614173228346457,
+       "trappedFt3": 0.46296296296296297,
+       "unbracedFore": 39,
+       "unbracedSide": 65,
+       "boxes": 153
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 191,
+      "cube": 0.3781657848324515,
+      "payload": 0.4329952968841858,
+      "overflow": 0,
+      "airbags": 25,
+      "loadBars": 2,
+      "wideGaps": 71,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 454,
+       "meanTop": 56.85180616740088,
+       "openFloor": 0.20079295154185023,
+       "trappedFt3": 4.648148148148148,
+       "unbracedFore": 74,
+       "unbracedSide": 77,
+       "boxes": 191
+      }
+     }
+    ],
+    "ms": 51.13849999999911
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 5,
+      "boxes": 212,
+      "cube": 0.6416719576719577,
+      "payload": 0.8988634136782286,
+      "overflow": 0,
+      "airbags": 39,
+      "loadBars": 5,
+      "wideGaps": 26,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 584,
+       "meanTop": 74.85246575342465,
+       "openFloor": 0.09315068493150686,
+       "trappedFt3": 3.1527777777777777,
+       "unbracedFore": 38,
+       "unbracedSide": 80,
+       "boxes": 212
+      }
+     },
+     {
+      "stops": 2,
+      "boxes": 132,
+      "cube": 0.31307936507936507,
+      "payload": 0.3782186948853615,
+      "overflow": 0,
+      "airbags": 16,
+      "loadBars": 2,
+      "wideGaps": 44,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 454,
+       "meanTop": 47.87263157894737,
+       "openFloor": 0.3291228070175439,
+       "trappedFt3": 2.314814814814815,
+       "unbracedFore": 40,
+       "unbracedSide": 54,
+       "boxes": 132
+      }
+     }
+    ],
+    "ms": 41.1220830000002
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2268,
+   "cachedRoute": false,
+   "boxes": 384,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 199,
+      "cube": 0.46905820105820106,
+      "payload": 0.565549676660788,
+      "overflow": 0,
+      "airbags": 35,
+      "loadBars": 4,
+      "wideGaps": 39,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 464,
+       "meanTop": 70.62300429184549,
+       "openFloor": 0.13064377682403433,
+       "trappedFt3": 14.481481481481481,
+       "unbracedFore": 63,
+       "unbracedSide": 84,
+       "boxes": 199
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 185,
+      "cube": 0.5480141093474427,
+      "payload": 0.7103468547912994,
+      "overflow": 0,
+      "airbags": 25,
+      "loadBars": 3,
+      "wideGaps": 44,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 488,
+       "meanTop": 76.67262295081967,
+       "openFloor": 0.0718032786885246,
+       "trappedFt3": 7.486111111111111,
+       "unbracedFore": 52,
+       "unbracedSide": 64,
+       "boxes": 185
+      }
+     }
+    ],
+    "ms": 34.37195800000154
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 128,
+      "cube": 0.37924514991181657,
+      "payload": 0.4814128943758574,
+      "overflow": 0,
+      "airbags": 13,
+      "loadBars": 2,
+      "wideGaps": 31,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 328,
+       "meanTop": 79.8259393939394,
+       "openFloor": 0.08072727272727273,
+       "trappedFt3": 2.3425925925925926,
+       "unbracedFore": 32,
+       "unbracedSide": 54,
+       "boxes": 128
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 256,
+      "cube": 0.6378271604938271,
+      "payload": 0.7944836370762302,
+      "overflow": 0,
+      "airbags": 44,
+      "loadBars": 5,
+      "wideGaps": 62,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 624,
+       "meanTop": 69.83730769230769,
+       "openFloor": 0.11076923076923077,
+       "trappedFt3": 10.458333333333334,
+       "unbracedFore": 78,
+       "unbracedSide": 104,
+       "boxes": 256
+      }
+     }
+    ],
+    "ms": 31.735916999999972
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1134,
+   "cachedRoute": false,
+   "boxes": 339,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 5,
+      "boxes": 181,
+      "cube": 0.43219753086419754,
+      "payload": 0.5645747599451303,
+      "overflow": 0,
+      "airbags": 32,
+      "loadBars": 5,
+      "wideGaps": 39,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 452,
+       "meanTop": 65.28672566371681,
+       "openFloor": 0.17849557522123893,
+       "trappedFt3": 5.953703703703703,
+       "unbracedFore": 50,
+       "unbracedSide": 79,
+       "boxes": 181
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 158,
+      "cube": 0.5069982363315697,
+      "payload": 0.7011561826376642,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 5,
+      "wideGaps": 25,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 476,
+       "meanTop": 72.79226890756303,
+       "openFloor": 0.12260504201680672,
+       "trappedFt3": 8.851851851851851,
+       "unbracedFore": 31,
+       "unbracedSide": 62,
+       "boxes": 158
+      }
+     }
+    ],
+    "ms": 20.21770800000013
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 5,
+      "boxes": 181,
+      "cube": 0.43219753086419754,
+      "payload": 0.5645747599451303,
+      "overflow": 0,
+      "airbags": 32,
+      "loadBars": 5,
+      "wideGaps": 39,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 452,
+       "meanTop": 65.28672566371681,
+       "openFloor": 0.17849557522123893,
+       "trappedFt3": 5.953703703703703,
+       "unbracedFore": 50,
+       "unbracedSide": 79,
+       "boxes": 181
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 158,
+      "cube": 0.5069982363315697,
+      "payload": 0.7011561826376642,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 5,
+      "wideGaps": 25,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 476,
+       "meanTop": 72.79226890756303,
+       "openFloor": 0.12260504201680672,
+       "trappedFt3": 8.851851851851851,
+       "unbracedFore": 31,
+       "unbracedSide": 62,
+       "boxes": 158
+      }
+     }
+    ],
+    "ms": 20.720374999999876
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1464,
+   "cachedRoute": false,
+   "boxes": 334,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 142,
+      "cube": 0.39478659611992944,
+      "payload": 0.5754801097393692,
+      "overflow": 0,
+      "airbags": 27,
+      "loadBars": 3,
+      "wideGaps": 22,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 376,
+       "meanTop": 71.44297872340425,
+       "openFloor": 0.1023404255319149,
+       "trappedFt3": 0.07407407407407407,
+       "unbracedFore": 27,
+       "unbracedSide": 54,
+       "boxes": 142
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 192,
+      "cube": 0.5299188712522046,
+      "payload": 0.6855428179502256,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 5,
+      "wideGaps": 37,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 498,
+       "meanTop": 72.55421686746988,
+       "openFloor": 0.12281124497991967,
+       "trappedFt3": 4.416666666666667,
+       "unbracedFore": 39,
+       "unbracedSide": 86,
+       "boxes": 192
+      }
+     }
+    ],
+    "ms": 19.22991700000057
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 91,
+      "cube": 0.30737918871252207,
+      "payload": 0.4682588673329414,
+      "overflow": 0,
+      "airbags": 15,
+      "loadBars": 2,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 280,
+       "meanTop": 75.73531914893617,
+       "openFloor": 0.0902127659574468,
+       "trappedFt3": 0.9444444444444444,
+       "unbracedFore": 27,
+       "unbracedSide": 43,
+       "boxes": 91
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 243,
+      "cube": 0.617326278659612,
+      "payload": 0.7927640603566531,
+      "overflow": 0,
+      "airbags": 47,
+      "loadBars": 6,
+      "wideGaps": 51,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 594,
+       "meanTop": 70.87313131313131,
+       "openFloor": 0.10020202020202021,
+       "trappedFt3": 5.541666666666667,
+       "unbracedFore": 64,
+       "unbracedSide": 110,
+       "boxes": 243
+      }
+     }
+    ],
+    "ms": 24.83704200000011
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1215,
+   "cachedRoute": false,
+   "boxes": 396,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 5,
+      "boxes": 166,
+      "cube": 0.43312874779541444,
+      "payload": 0.5715216539290612,
+      "overflow": 0,
+      "airbags": 32,
+      "loadBars": 5,
+      "wideGaps": 28,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 416,
+       "meanTop": 72.08631578947369,
+       "openFloor": 0.10488038277511962,
+       "trappedFt3": 0.4166666666666667,
+       "unbracedFore": 42,
+       "unbracedSide": 66,
+       "boxes": 166
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 230,
+      "cube": 0.5472804232804233,
+      "payload": 0.6876886145404664,
+      "overflow": 0,
+      "airbags": 27,
+      "loadBars": 5,
+      "wideGaps": 64,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 506,
+       "meanTop": 73.96679841897233,
+       "openFloor": 0.08861660079051384,
+       "trappedFt3": 11.00925925925926,
+       "unbracedFore": 77,
+       "unbracedSide": 83,
+       "boxes": 230
+      }
+     }
+    ],
+    "ms": 30.58050000000003
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 168,
+      "cube": 0.35553439153439154,
+      "payload": 0.40702038016852843,
+      "overflow": 0,
+      "airbags": 22,
+      "loadBars": 3,
+      "wideGaps": 60,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 396,
+       "meanTop": 62.478391959799,
+       "openFloor": 0.14693467336683416,
+       "trappedFt3": 6.199074074074074,
+       "unbracedFore": 65,
+       "unbracedSide": 77,
+       "boxes": 168
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 228,
+      "cube": 0.6248747795414462,
+      "payload": 0.8521898883009996,
+      "overflow": 0,
+      "airbags": 36,
+      "loadBars": 7,
+      "wideGaps": 46,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 570,
+       "meanTop": 74.78610526315789,
+       "openFloor": 0.09305263157894737,
+       "trappedFt3": 6.458333333333333,
+       "unbracedFore": 57,
+       "unbracedSide": 94,
+       "boxes": 228
+      }
+     }
+    ],
+    "ms": 42.52295799999956
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1290,
+   "cachedRoute": false,
+   "boxes": 334,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 168,
+      "cube": 0.44153086419753085,
+      "payload": 0.5441602978640014,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 4,
+      "wideGaps": 73,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 608,
+       "meanTop": 49.94342105263158,
+       "openFloor": 0.30032894736842103,
+       "trappedFt3": 18.74074074074074,
+       "unbracedFore": 56,
+       "unbracedSide": 84,
+       "boxes": 168
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 166,
+      "cube": 0.49993650793650796,
+      "payload": 0.6828385263570447,
+      "overflow": 0,
+      "airbags": 25,
+      "loadBars": 5,
+      "wideGaps": 26,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 476,
+       "meanTop": 73.13004184100419,
+       "openFloor": 0.12317991631799163,
+       "trappedFt3": 17.425925925925927,
+       "unbracedFore": 37,
+       "unbracedSide": 63,
+       "boxes": 166
+      }
+     }
+    ],
+    "ms": 23.117958000000726
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 168,
+      "cube": 0.44153086419753085,
+      "payload": 0.5441602978640014,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 4,
+      "wideGaps": 73,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 608,
+       "meanTop": 49.94342105263158,
+       "openFloor": 0.30032894736842103,
+       "trappedFt3": 18.74074074074074,
+       "unbracedFore": 56,
+       "unbracedSide": 84,
+       "boxes": 168
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 166,
+      "cube": 0.49993650793650796,
+      "payload": 0.6828385263570447,
+      "overflow": 0,
+      "airbags": 25,
+      "loadBars": 5,
+      "wideGaps": 26,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 476,
+       "meanTop": 73.13004184100419,
+       "openFloor": 0.12317991631799163,
+       "trappedFt3": 17.425925925925927,
+       "unbracedFore": 37,
+       "unbracedSide": 63,
+       "boxes": 166
+      }
+     }
+    ],
+    "ms": 24.825000000000728
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 338,
+   "cachedRoute": false,
+   "boxes": 323,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 170,
+      "cube": 0.4746596119929453,
+      "payload": 0.6722222222222225,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 3,
+      "wideGaps": 26,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 432,
+       "meanTop": 75.66875576036867,
+       "openFloor": 0.09824884792626729,
+       "trappedFt3": 1.5185185185185186,
+       "unbracedFore": 44,
+       "unbracedSide": 69,
+       "boxes": 170
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 153,
+      "cube": 0.43403880070546735,
+      "payload": 0.546154223006075,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 3,
+      "wideGaps": 41,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 400,
+       "meanTop": 74.1904,
+       "openFloor": 0.1108,
+       "trappedFt3": 8.342592592592593,
+       "unbracedFore": 59,
+       "unbracedSide": 63,
+       "boxes": 153
+      }
+     }
+    ],
+    "ms": 16.49554100000023
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 170,
+      "cube": 0.4746596119929453,
+      "payload": 0.6722222222222225,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 3,
+      "wideGaps": 26,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 432,
+       "meanTop": 75.66875576036867,
+       "openFloor": 0.09824884792626729,
+       "trappedFt3": 1.5185185185185186,
+       "unbracedFore": 44,
+       "unbracedSide": 69,
+       "boxes": 170
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 153,
+      "cube": 0.43403880070546735,
+      "payload": 0.546154223006075,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 3,
+      "wideGaps": 41,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 400,
+       "meanTop": 74.1904,
+       "openFloor": 0.1108,
+       "trappedFt3": 8.342592592592593,
+       "unbracedFore": 59,
+       "unbracedSide": 63,
+       "boxes": 153
+      }
+     }
+    ],
+    "ms": 18.823624999999993
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1822,
+   "cachedRoute": false,
+   "boxes": 323,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 141,
+      "cube": 0.45812345679012345,
+      "payload": 0.6597589653145208,
+      "overflow": 0,
+      "airbags": 23,
+      "loadBars": 4,
+      "wideGaps": 29,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 440,
+       "meanTop": 71.62570135746607,
+       "openFloor": 0.11330316742081448,
+       "trappedFt3": 0.8981481481481481,
+       "unbracedFore": 39,
+       "unbracedSide": 60,
+       "boxes": 141
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 182,
+      "cube": 0.4241410934744268,
+      "payload": 0.5553840877914954,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 37,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 408,
+       "meanTop": 72.16351219512195,
+       "openFloor": 0.10146341463414635,
+       "trappedFt3": 9.88888888888889,
+       "unbracedFore": 53,
+       "unbracedSide": 74,
+       "boxes": 182
+      }
+     }
+    ],
+    "ms": 20.218666999999186
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 141,
+      "cube": 0.45812345679012345,
+      "payload": 0.6597589653145208,
+      "overflow": 0,
+      "airbags": 23,
+      "loadBars": 4,
+      "wideGaps": 29,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 440,
+       "meanTop": 71.62570135746607,
+       "openFloor": 0.11330316742081448,
+       "trappedFt3": 0.8981481481481481,
+       "unbracedFore": 39,
+       "unbracedSide": 60,
+       "boxes": 141
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 182,
+      "cube": 0.4241410934744268,
+      "payload": 0.5553840877914954,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 4,
+      "wideGaps": 37,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 408,
+       "meanTop": 72.16351219512195,
+       "openFloor": 0.10146341463414635,
+       "trappedFt3": 9.88888888888889,
+       "unbracedFore": 53,
+       "unbracedSide": 74,
+       "boxes": 182
+      }
+     }
+    ],
+    "ms": 21.950791999999637
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1304,
+   "cachedRoute": false,
+   "boxes": 347,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 100,
+      "cube": 0.36628571428571427,
+      "payload": 0.5314177934548303,
+      "overflow": 0,
+      "airbags": 11,
+      "loadBars": 3,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 352,
+       "meanTop": 70.8490909090909,
+       "openFloor": 0.19170454545454546,
+       "trappedFt3": 0.9722222222222222,
+       "unbracedFore": 23,
+       "unbracedSide": 39,
+       "boxes": 100
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 247,
+      "cube": 0.5584338624338624,
+      "payload": 0.683107975700568,
+      "overflow": 0,
+      "airbags": 38,
+      "loadBars": 7,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 490,
+       "meanTop": 79.43105691056911,
+       "openFloor": 0.08113821138211381,
+       "trappedFt3": 19.12962962962963,
+       "unbracedFore": 55,
+       "unbracedSide": 73,
+       "boxes": 247
+      }
+     }
+    ],
+    "ms": 21.3212910000002
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 100,
+      "cube": 0.36628571428571427,
+      "payload": 0.5314177934548303,
+      "overflow": 0,
+      "airbags": 11,
+      "loadBars": 3,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 352,
+       "meanTop": 70.8490909090909,
+       "openFloor": 0.19170454545454546,
+       "trappedFt3": 0.9722222222222222,
+       "unbracedFore": 23,
+       "unbracedSide": 39,
+       "boxes": 100
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 247,
+      "cube": 0.5584338624338624,
+      "payload": 0.683107975700568,
+      "overflow": 0,
+      "airbags": 38,
+      "loadBars": 7,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 490,
+       "meanTop": 79.43105691056911,
+       "openFloor": 0.08113821138211381,
+       "trappedFt3": 19.12962962962963,
+       "unbracedFore": 55,
+       "unbracedSide": 73,
+       "boxes": 247
+      }
+     }
+    ],
+    "ms": 20.32050000000072
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1006,
+   "cachedRoute": false,
+   "boxes": 325,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 101,
+      "cube": 0.36360493827160495,
+      "payload": 0.4934058397021361,
+      "overflow": 0,
+      "airbags": 15,
+      "loadBars": 2,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 320,
+       "meanTop": 78.5127950310559,
+       "openFloor": 0.10683229813664596,
+       "trappedFt3": 6.1157407407407405,
+       "unbracedFore": 17,
+       "unbracedSide": 46,
+       "boxes": 101
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 224,
+      "cube": 0.5526137566137567,
+      "payload": 0.7183862433862438,
+      "overflow": 0,
+      "airbags": 36,
+      "loadBars": 5,
+      "wideGaps": 53,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 75.51905138339922,
+       "openFloor": 0.054624505928853755,
+       "trappedFt3": 0.6157407407407407,
+       "unbracedFore": 61,
+       "unbracedSide": 83,
+       "boxes": 224
+      }
+     }
+    ],
+    "ms": 30.404249999999593
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 101,
+      "cube": 0.36360493827160495,
+      "payload": 0.4934058397021361,
+      "overflow": 0,
+      "airbags": 15,
+      "loadBars": 2,
+      "wideGaps": 18,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 320,
+       "meanTop": 78.5127950310559,
+       "openFloor": 0.10683229813664596,
+       "trappedFt3": 6.1157407407407405,
+       "unbracedFore": 17,
+       "unbracedSide": 46,
+       "boxes": 101
+      }
+     },
+     {
+      "stops": 5,
+      "boxes": 224,
+      "cube": 0.5526137566137567,
+      "payload": 0.7183862433862438,
+      "overflow": 0,
+      "airbags": 36,
+      "loadBars": 5,
+      "wideGaps": 53,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 75.51905138339922,
+       "openFloor": 0.054624505928853755,
+       "trappedFt3": 0.6157407407407407,
+       "unbracedFore": 61,
+       "unbracedSide": 83,
+       "boxes": 224
+      }
+     }
+    ],
+    "ms": 31.515792000000147
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2166,
+   "cachedRoute": false,
+   "boxes": 330,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 163,
+      "cube": 0.41714285714285715,
+      "payload": 0.5728493043307857,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 3,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 400,
+       "meanTop": 71.0352,
+       "openFloor": 0.1461,
+       "trappedFt3": 1.8333333333333333,
+       "unbracedFore": 47,
+       "unbracedSide": 66,
+       "boxes": 163
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 167,
+      "cube": 0.5083950617283951,
+      "payload": 0.636071918479326,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 4,
+      "wideGaps": 62,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 558,
+       "meanTop": 62.09003584229391,
+       "openFloor": 0.2253763440860215,
+       "trappedFt3": 3.185185185185185,
+       "unbracedFore": 65,
+       "unbracedSide": 66,
+       "boxes": 167
+      }
+     }
+    ],
+    "ms": 19.80199999999968
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 163,
+      "cube": 0.41714285714285715,
+      "payload": 0.5728493043307857,
+      "overflow": 0,
+      "airbags": 29,
+      "loadBars": 3,
+      "wideGaps": 32,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 400,
+       "meanTop": 71.0352,
+       "openFloor": 0.1461,
+       "trappedFt3": 1.8333333333333333,
+       "unbracedFore": 47,
+       "unbracedSide": 66,
+       "boxes": 163
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 167,
+      "cube": 0.5083950617283951,
+      "payload": 0.636071918479326,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 4,
+      "wideGaps": 62,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 558,
+       "meanTop": 62.09003584229391,
+       "openFloor": 0.2253763440860215,
+       "trappedFt3": 3.185185185185185,
+       "unbracedFore": 65,
+       "unbracedSide": 66,
+       "boxes": 167
+      }
+     }
+    ],
+    "ms": 28.21637499999997
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 644,
+   "cachedRoute": false,
+   "boxes": 323,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 151,
+      "cube": 0.4218271604938272,
+      "payload": 0.5575445816186554,
+      "overflow": 0,
+      "airbags": 27,
+      "loadBars": 4,
+      "wideGaps": 47,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 414,
+       "meanTop": 70.77865384615384,
+       "openFloor": 0.10096153846153846,
+       "trappedFt3": 8.449074074074074,
+       "unbracedFore": 47,
+       "unbracedSide": 72,
+       "boxes": 151
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 172,
+      "cube": 0.4918589065255732,
+      "payload": 0.6461836174799137,
+      "overflow": 0,
+      "airbags": 28,
+      "loadBars": 5,
+      "wideGaps": 50,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 552,
+       "meanTop": 61.750469314079425,
+       "openFloor": 0.215956678700361,
+       "trappedFt3": 10.36111111111111,
+       "unbracedFore": 37,
+       "unbracedSide": 86,
+       "boxes": 172
+      }
+     }
+    ],
+    "ms": 20.8525410000002
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 114,
+      "cube": 0.30644091710758375,
+      "payload": 0.403106016068979,
+      "overflow": 0,
+      "airbags": 22,
+      "loadBars": 3,
+      "wideGaps": 29,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 320,
+       "meanTop": 66.65018633540373,
+       "openFloor": 0.13316770186335403,
+       "trappedFt3": 6.648148148148148,
+       "unbracedFore": 33,
+       "unbracedSide": 56,
+       "boxes": 114
+      }
+     },
+     {
+      "stops": 7,
+      "boxes": 209,
+      "cube": 0.6072451499118166,
+      "payload": 0.8006221830295905,
+      "overflow": 0,
+      "airbags": 44,
+      "loadBars": 6,
+      "wideGaps": 47,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 572,
+       "meanTop": 72.80573426573426,
+       "openFloor": 0.08559440559440559,
+       "trappedFt3": 18.97685185185185,
+       "unbracedFore": 53,
+       "unbracedSide": 103,
+       "boxes": 209
+      }
+     }
+    ],
+    "ms": 25.240208000000166
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1428,
+   "cachedRoute": false,
+   "boxes": 335,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 151,
+      "cube": 0.4208747795414462,
+      "payload": 0.5325102880658436,
+      "overflow": 0,
+      "airbags": 40,
+      "loadBars": 4,
+      "wideGaps": 29,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 440,
+       "meanTop": 65.80363636363636,
+       "openFloor": 0.11672727272727272,
+       "trappedFt3": 18.36111111111111,
+       "unbracedFore": 49,
+       "unbracedSide": 67,
+       "boxes": 151
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 184,
+      "cube": 0.5084867724867724,
+      "payload": 0.6647364295512446,
+      "overflow": 0,
+      "airbags": 27,
+      "loadBars": 3,
+      "wideGaps": 39,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 70.35462450592885,
+       "openFloor": 0.12561264822134388,
+       "trappedFt3": 15.25,
+       "unbracedFore": 63,
+       "unbracedSide": 65,
+       "boxes": 184
+      }
+     }
+    ],
+    "ms": 24.240332999999737
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 151,
+      "cube": 0.4208747795414462,
+      "payload": 0.5325102880658436,
+      "overflow": 0,
+      "airbags": 40,
+      "loadBars": 4,
+      "wideGaps": 29,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 440,
+       "meanTop": 65.80363636363636,
+       "openFloor": 0.11672727272727272,
+       "trappedFt3": 18.36111111111111,
+       "unbracedFore": 49,
+       "unbracedSide": 67,
+       "boxes": 151
+      }
+     },
+     {
+      "stops": 3,
+      "boxes": 184,
+      "cube": 0.5084867724867724,
+      "payload": 0.6647364295512446,
+      "overflow": 0,
+      "airbags": 27,
+      "loadBars": 3,
+      "wideGaps": 39,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 70.35462450592885,
+       "openFloor": 0.12561264822134388,
+       "trappedFt3": 15.25,
+       "unbracedFore": 63,
+       "unbracedSide": 65,
+       "boxes": 184
+      }
+     }
+    ],
+    "ms": 31.957416999999623
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1896,
+   "cachedRoute": false,
+   "boxes": 323,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 138,
+      "cube": 0.3869417989417989,
+      "payload": 0.5020086223789927,
+      "overflow": 0,
+      "airbags": 22,
+      "loadBars": 3,
+      "wideGaps": 40,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 404,
+       "meanTop": 66.60571428571428,
+       "openFloor": 0.14532019704433496,
+       "trappedFt3": 7.6342592592592595,
+       "unbracedFore": 44,
+       "unbracedSide": 46,
+       "boxes": 138
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 185,
+      "cube": 0.49789770723104054,
+      "payload": 0.6929551244366058,
+      "overflow": 0,
+      "airbags": 35,
+      "loadBars": 4,
+      "wideGaps": 30,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 438,
+       "meanTop": 78.68472727272727,
+       "openFloor": 0.09245454545454546,
+       "trappedFt3": 3.8055555555555554,
+       "unbracedFore": 41,
+       "unbracedSide": 71,
+       "boxes": 185
+      }
+     }
+    ],
+    "ms": 19.675708999999188
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 1,
+      "boxes": 50,
+      "cube": 0.23745326278659612,
+      "payload": 0.3539339604154418,
+      "overflow": 0,
+      "airbags": 8,
+      "loadBars": 1,
+      "wideGaps": 8,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 200,
+       "meanTop": 80.7816,
+       "openFloor": 0.063,
+       "trappedFt3": 0,
+       "unbracedFore": 12,
+       "unbracedSide": 25,
+       "boxes": 50
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 273,
+      "cube": 0.6473862433862434,
+      "payload": 0.8410297864001566,
+      "overflow": 0,
+      "airbags": 45,
+      "loadBars": 6,
+      "wideGaps": 51,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 584,
+       "meanTop": 75.5813698630137,
+       "openFloor": 0.09150684931506849,
+       "trappedFt3": 5.287037037037037,
+       "unbracedFore": 67,
+       "unbracedSide": 106,
+       "boxes": 273
+      }
+     }
+    ],
+    "ms": 25.753125000000182
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 1295,
+   "cachedRoute": false,
+   "boxes": 358,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 4,
+      "boxes": 233,
+      "cube": 0.567379188712522,
+      "payload": 0.7208259847148741,
+      "overflow": 0,
+      "airbags": 24,
+      "loadBars": 4,
+      "wideGaps": 31,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 504,
+       "meanTop": 77.45328063241107,
+       "openFloor": 0.09573122529644269,
+       "trappedFt3": 3.888888888888889,
+       "unbracedFore": 44,
+       "unbracedSide": 84,
+       "boxes": 233
+      }
+     },
+     {
+      "stops": 2,
+      "boxes": 125,
+      "cube": 0.34252557319223986,
+      "payload": 0.47285910248873203,
+      "overflow": 0,
+      "airbags": 23,
+      "loadBars": 2,
+      "wideGaps": 14,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 320,
+       "meanTop": 73.8111801242236,
+       "openFloor": 0.08074534161490683,
+       "trappedFt3": 0.6851851851851852,
+       "unbracedFore": 27,
+       "unbracedSide": 43,
+       "boxes": 125
+      }
+     }
+    ],
+    "ms": 20.492874999999913
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 2,
+      "boxes": 168,
+      "cube": 0.30055026455026457,
+      "payload": 0.3711346266901821,
+      "overflow": 0,
+      "airbags": 14,
+      "loadBars": 2,
+      "wideGaps": 30,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 280,
+       "meanTop": 73.18457142857143,
+       "openFloor": 0.08528571428571428,
+       "trappedFt3": 2.4444444444444446,
+       "unbracedFore": 46,
+       "unbracedSide": 49,
+       "boxes": 168
+      }
+     },
+     {
+      "stops": 4,
+      "boxes": 190,
+      "cube": 0.6093544973544973,
+      "payload": 0.8225504605134232,
+      "overflow": 0,
+      "airbags": 32,
+      "loadBars": 4,
+      "wideGaps": 46,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 520,
+       "meanTop": 80.028,
+       "openFloor": 0.09976923076923076,
+       "trappedFt3": 8.916666666666666,
+       "unbracedFore": 66,
+       "unbracedSide": 65,
+       "boxes": 190
+      }
+     }
+    ],
+    "ms": 29.07787499999995
+   }
+  },
+  {
+   "set": "heavy",
+   "seed": 2557,
+   "cachedRoute": false,
+   "boxes": 326,
+   "v3": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 110,
+      "cube": 0.31554144620811286,
+      "payload": 0.42712130119537545,
+      "overflow": 0,
+      "airbags": 19,
+      "loadBars": 3,
+      "wideGaps": 33,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 320,
+       "meanTop": 67.98310559006211,
+       "openFloor": 0.1639751552795031,
+       "trappedFt3": 0.5277777777777778,
+       "unbracedFore": 38,
+       "unbracedSide": 54,
+       "boxes": 110
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 216,
+      "cube": 0.5961904761904762,
+      "payload": 0.7654174015285123,
+      "overflow": 0,
+      "airbags": 26,
+      "loadBars": 6,
+      "wideGaps": 48,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 544,
+       "meanTop": 75.12191176470589,
+       "openFloor": 0.08948529411764707,
+       "trappedFt3": 17.449074074074073,
+       "unbracedFore": 71,
+       "unbracedSide": 79,
+       "boxes": 216
+      }
+     }
+    ],
+    "ms": 51.45104100000026
+   },
+   "v4": {
+    "trucks": [
+     {
+      "stops": 3,
+      "boxes": 95,
+      "cube": 0.26798589065255735,
+      "payload": 0.30335586909660983,
+      "overflow": 0,
+      "airbags": 18,
+      "loadBars": 3,
+      "wideGaps": 27,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 264,
+       "meanTop": 70.01654135338346,
+       "openFloor": 0.14466165413533835,
+       "trappedFt3": 0,
+       "unbracedFore": 23,
+       "unbracedSide": 43,
+       "boxes": 95
+      }
+     },
+     {
+      "stops": 6,
+      "boxes": 231,
+      "cube": 0.6437460317460317,
+      "payload": 0.8891828336272781,
+      "overflow": 0,
+      "airbags": 37,
+      "loadBars": 6,
+      "wideGaps": 43,
+      "cogInBand": true,
+      "q": {
+       "loadLength": 560,
+       "meanTop": 78.51657142857142,
+       "openFloor": 0.07071428571428572,
+       "trappedFt3": 9.768518518518519,
+       "unbracedFore": 66,
+       "unbracedSide": 90,
+       "boxes": 231
+      }
+     }
+    ],
+    "ms": 23.789165999999568
+   }
+  }
+ ],
+ "oneTrailer": [
+  {
+   "lo": 0.55,
+   "hi": 0.6,
+   "days": [
+    {
+     "seed": 11,
+     "v3": {
+      "fits": true,
+      "cube": 0.5512663139329806,
+      "ms": 138.53404199999932
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5512663139329806,
+      "ms": 74.63329100000101
+     }
+    },
+    {
+     "seed": 13,
+     "v3": {
+      "fits": true,
+      "cube": 0.5749206349206349,
+      "ms": 44.753083000001425
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5749206349206349,
+      "ms": 26.59937499999978
+     }
+    },
+    {
+     "seed": 15,
+     "v3": {
+      "fits": true,
+      "cube": 0.5638377425044092,
+      "ms": 31.456915999999183
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5638377425044092,
+      "ms": 17.702375000000757
+     }
+    },
+    {
+     "seed": 20,
+     "v3": {
+      "fits": true,
+      "cube": 0.5908500881834216,
+      "ms": 62.20100000000093
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5908500881834216,
+      "ms": 26.959500000000844
+     }
+    },
+    {
+     "seed": 23,
+     "v3": {
+      "fits": false,
+      "cube": 0.5395978835978836,
+      "ms": 260.10912499999904
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5546384479717813,
+      "ms": 217.0126250000012
+     }
+    },
+    {
+     "seed": 24,
+     "v3": {
+      "fits": false,
+      "cube": 0.5317671957671958,
+      "ms": 233.2844580000001
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5599858906525573,
+      "ms": 190.23099999999977
+     }
+    },
+    {
+     "seed": 29,
+     "v3": {
+      "fits": true,
+      "cube": 0.5898977072310405,
+      "ms": 86.38304100000096
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5898977072310405,
+      "ms": 36.19883300000038
+     }
+    },
+    {
+     "seed": 32,
+     "v3": {
+      "fits": true,
+      "cube": 0.5596613756613756,
+      "ms": 78.74366699999882
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5596613756613756,
+      "ms": 32.999165999999605
+     }
+    },
+    {
+     "seed": 34,
+     "v3": {
+      "fits": true,
+      "cube": 0.5934462081128747,
+      "ms": 68.15058300000055
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5934462081128747,
+      "ms": 28.108291999998983
+     }
+    },
+    {
+     "seed": 42,
+     "v3": {
+      "fits": true,
+      "cube": 0.5599223985890652,
+      "ms": 93.402333
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5599223985890652,
+      "ms": 39.58741700000064
+     }
+    },
+    {
+     "seed": 43,
+     "v3": {
+      "fits": true,
+      "cube": 0.5636966490299824,
+      "ms": 51.017667000000074
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5636966490299824,
+      "ms": 25.711374999998952
+     }
+    },
+    {
+     "seed": 44,
+     "v3": {
+      "fits": false,
+      "cube": 0.5443809523809524,
+      "ms": 322.80533300000025
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5584902998236332,
+      "ms": 131.4971659999992
+     }
+    },
+    {
+     "seed": 45,
+     "v3": {
+      "fits": true,
+      "cube": 0.588705467372134,
+      "ms": 26.632665999999517
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.588705467372134,
+      "ms": 12.353499999999258
+     }
+    },
+    {
+     "seed": 48,
+     "v3": {
+      "fits": true,
+      "cube": 0.5818271604938272,
+      "ms": 183.8484580000004
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5818271604938272,
+      "ms": 129.73333300000013
+     }
+    },
+    {
+     "seed": 53,
+     "v3": {
+      "fits": true,
+      "cube": 0.5917742504409171,
+      "ms": 139.76437500000065
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5917742504409171,
+      "ms": 53.65508399999999
+     }
+    },
+    {
+     "seed": 54,
+     "v3": {
+      "fits": true,
+      "cube": 0.5667372134038801,
+      "ms": 142.45741699999962
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5667372134038801,
+      "ms": 52.0167079999992
+     }
+    },
+    {
+     "seed": 56,
+     "v3": {
+      "fits": true,
+      "cube": 0.5703562610229277,
+      "ms": 88.06700000000092
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5703562610229277,
+      "ms": 31.711707999998907
+     }
+    },
+    {
+     "seed": 81,
+     "v3": {
+      "fits": true,
+      "cube": 0.5509347442680776,
+      "ms": 72.77829100000054
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5509347442680776,
+      "ms": 27.529749999999694
+     }
+    },
+    {
+     "seed": 85,
+     "v3": {
+      "fits": false,
+      "cube": 0.5410934744268078,
+      "ms": 359.01479199999994
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5601410934744268,
+      "ms": 482.15033399999993
+     }
+    },
+    {
+     "seed": 100,
+     "v3": {
+      "fits": true,
+      "cube": 0.5540105820105821,
+      "ms": 265.4402090000003
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5540105820105821,
+      "ms": 122.246083
+     }
+    },
+    {
+     "seed": 101,
+     "v3": {
+      "fits": false,
+      "cube": 0.5588007054673721,
+      "ms": 371.94845800000076
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5729100529100529,
+      "ms": 165.51870899999994
+     }
+    },
+    {
+     "seed": 105,
+     "v3": {
+      "fits": true,
+      "cube": 0.550652557319224,
+      "ms": 60.52520800000093
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.550652557319224,
+      "ms": 19.350291999999172
+     }
+    },
+    {
+     "seed": 123,
+     "v3": {
+      "fits": false,
+      "cube": 0.5321834215167548,
+      "ms": 327.58658300000025
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5625185185185185,
+      "ms": 306.8891249999997
+     }
+    },
+    {
+     "seed": 145,
+     "v3": {
+      "fits": true,
+      "cube": 0.5908430335097001,
+      "ms": 87.3157910000009
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5908430335097001,
+      "ms": 36.19908399999986
+     }
+    },
+    {
+     "seed": 159,
+     "v3": {
+      "fits": true,
+      "cube": 0.5986666666666667,
+      "ms": 30.851666000000478
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.5986666666666667,
+      "ms": 15.227125000001251
+     }
+    }
+   ]
+  },
+  {
+   "lo": 0.6,
+   "hi": 0.65,
+   "days": [
+    {
+     "seed": 1,
+     "v3": {
+      "fits": false,
+      "cube": 0.5766560846560846,
+      "ms": 338.92695900000035
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.5961834215167549,
+      "ms": 324.5437499999989
+     }
+    },
+    {
+     "seed": 7,
+     "v3": {
+      "fits": true,
+      "cube": 0.6273791887125221,
+      "ms": 304.2050829999989
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6273791887125221,
+      "ms": 89.0263329999998
+     }
+    },
+    {
+     "seed": 14,
+     "v3": {
+      "fits": true,
+      "cube": 0.6438447971781305,
+      "ms": 99.45320899999933
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6438447971781305,
+      "ms": 32.93162499999926
+     }
+    },
+    {
+     "seed": 22,
+     "v3": {
+      "fits": true,
+      "cube": 0.6211569664902998,
+      "ms": 18.762166000000434
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6211569664902998,
+      "ms": 9.570542000001296
+     }
+    },
+    {
+     "seed": 28,
+     "v3": {
+      "fits": false,
+      "cube": 0.5408465608465608,
+      "ms": 330.50204100000155
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6239223985890653,
+      "ms": 162.97720800000025
+     }
+    },
+    {
+     "seed": 55,
+     "v3": {
+      "fits": true,
+      "cube": 0.6131005291005291,
+      "ms": 67.03966700000092
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6131005291005291,
+      "ms": 26.98766699999942
+     }
+    },
+    {
+     "seed": 67,
+     "v3": {
+      "fits": true,
+      "cube": 0.6402962962962963,
+      "ms": 117.3200420000012
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6402962962962963,
+      "ms": 49.42975000000115
+     }
+    },
+    {
+     "seed": 72,
+     "v3": {
+      "fits": false,
+      "cube": 0.6192098765432099,
+      "ms": 294.09500000000116
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6333192239858907,
+      "ms": 111.68558299999859
+     }
+    },
+    {
+     "seed": 83,
+     "v3": {
+      "fits": false,
+      "cube": 0.5897636684303351,
+      "ms": 351.1154579999984
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6139753086419754,
+      "ms": 251.66708300000028
+     }
+    },
+    {
+     "seed": 90,
+     "v3": {
+      "fits": true,
+      "cube": 0.6454038800705467,
+      "ms": 57.29491699999926
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6454038800705467,
+      "ms": 20.223291000002064
+     }
+    },
+    {
+     "seed": 92,
+     "v3": {
+      "fits": false,
+      "cube": 0.5824832451499118,
+      "ms": 251.81037500000093
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6258271604938271,
+      "ms": 294.5452919999989
+     }
+    },
+    {
+     "seed": 94,
+     "v3": {
+      "fits": true,
+      "cube": 0.6275273368606702,
+      "ms": 37.66679199999999
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6275273368606702,
+      "ms": 17.27441700000054
+     }
+    },
+    {
+     "seed": 110,
+     "v3": {
+      "fits": false,
+      "cube": 0.5529805996472663,
+      "ms": 214.1196659999987
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6235273368606702,
+      "ms": 179.06154100000276
+     }
+    },
+    {
+     "seed": 117,
+     "v3": {
+      "fits": true,
+      "cube": 0.6138342151675485,
+      "ms": 86.35983399999895
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6138342151675485,
+      "ms": 35.23962500000198
+     }
+    },
+    {
+     "seed": 121,
+     "v3": {
+      "fits": true,
+      "cube": 0.6206137566137566,
+      "ms": 69.42120799999975
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6206137566137566,
+      "ms": 28.08495799999946
+     }
+    },
+    {
+     "seed": 122,
+     "v3": {
+      "fits": true,
+      "cube": 0.6070828924162257,
+      "ms": 113.22687500000029
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6070828924162257,
+      "ms": 38.9888749999991
+     }
+    },
+    {
+     "seed": 126,
+     "v3": {
+      "fits": true,
+      "cube": 0.6058059964726631,
+      "ms": 200.74966700000004
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6058059964726631,
+      "ms": 152.99520899999698
+     }
+    },
+    {
+     "seed": 132,
+     "v3": {
+      "fits": true,
+      "cube": 0.6005502645502645,
+      "ms": 264.03470899999957
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6005502645502645,
+      "ms": 108.33225000000311
+     }
+    },
+    {
+     "seed": 137,
+     "v3": {
+      "fits": true,
+      "cube": 0.6322751322751323,
+      "ms": 111.33899999999994
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6322751322751323,
+      "ms": 38.61383399999977
+     }
+    },
+    {
+     "seed": 152,
+     "v3": {
+      "fits": true,
+      "cube": 0.6323174603174603,
+      "ms": 85.28904200000034
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6323174603174603,
+      "ms": 36.351666999999
+     }
+    },
+    {
+     "seed": 157,
+     "v3": {
+      "fits": true,
+      "cube": 0.6388077601410935,
+      "ms": 85.71562500000073
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6388077601410935,
+      "ms": 31.643667000000278
+     }
+    },
+    {
+     "seed": 169,
+     "v3": {
+      "fits": true,
+      "cube": 0.6140246913580247,
+      "ms": 77.88125000000218
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6140246913580247,
+      "ms": 30.989999999997963
+     }
+    },
+    {
+     "seed": 177,
+     "v3": {
+      "fits": true,
+      "cube": 0.6469065255731923,
+      "ms": 122.96925000000192
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6469065255731923,
+      "ms": 48.602875000000495
+     }
+    },
+    {
+     "seed": 184,
+     "v3": {
+      "fits": false,
+      "cube": 0.5461516754850089,
+      "ms": 279.1339169999992
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.602589065255732,
+      "ms": 177.42233300000225
+     }
+    },
+    {
+     "seed": 195,
+     "v3": {
+      "fits": true,
+      "cube": 0.6108359788359788,
+      "ms": 42.731833999998344
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6108359788359788,
+      "ms": 22.556499999998778
+     }
+    }
+   ]
+  },
+  {
+   "lo": 0.65,
+   "hi": 0.7,
+   "days": [
+    {
+     "seed": 35,
+     "v3": {
+      "fits": true,
+      "cube": 0.6541375661375661,
+      "ms": 204.8987920000036
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6541375661375661,
+      "ms": 60.961999999999534
+     }
+    },
+    {
+     "seed": 38,
+     "v3": {
+      "fits": false,
+      "cube": 0.5527477954144621,
+      "ms": 319.1307909999996
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6374038800705467,
+      "ms": 349.0632919999989
+     }
+    },
+    {
+     "seed": 50,
+     "v3": {
+      "fits": true,
+      "cube": 0.6627865961199294,
+      "ms": 76.17670899999939
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6627865961199294,
+      "ms": 26.532541000000492
+     }
+    },
+    {
+     "seed": 62,
+     "v3": {
+      "fits": false,
+      "cube": 0.6452980599647267,
+      "ms": 303.09783400000015
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6568112874779541,
+      "ms": 120.88429199999882
+     }
+    },
+    {
+     "seed": 73,
+     "v3": {
+      "fits": false,
+      "cube": 0.6662574955908289,
+      "ms": 264.676958
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6803668430335097,
+      "ms": 162.13224999999875
+     }
+    },
+    {
+     "seed": 88,
+     "v3": {
+      "fits": false,
+      "cube": 0.6308359788359789,
+      "ms": 272.31095800000185
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6449453262786596,
+      "ms": 350.88620900000024
+     }
+    },
+    {
+     "seed": 91,
+     "v3": {
+      "fits": true,
+      "cube": 0.6561834215167549,
+      "ms": 76.76129200000287
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6561834215167549,
+      "ms": 26.386249999999563
+     }
+    },
+    {
+     "seed": 102,
+     "v3": {
+      "fits": true,
+      "cube": 0.6565149911816579,
+      "ms": 45.53087500000038
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6565149911816579,
+      "ms": 25.850875000000087
+     }
+    },
+    {
+     "seed": 104,
+     "v3": {
+      "fits": false,
+      "cube": 0.6404797178130511,
+      "ms": 234.19124999999985
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6679929453262786,
+      "ms": 440.5538329999981
+     }
+    },
+    {
+     "seed": 106,
+     "v3": {
+      "fits": true,
+      "cube": 0.6578059964726631,
+      "ms": 155.34304200000042
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6578059964726631,
+      "ms": 70.37566700000025
+     }
+    },
+    {
+     "seed": 111,
+     "v3": {
+      "fits": false,
+      "cube": 0.5806137566137566,
+      "ms": 241.3062089999985
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6084938271604938,
+      "ms": 448.3197079999991
+     }
+    },
+    {
+     "seed": 118,
+     "v3": {
+      "fits": false,
+      "cube": 0.5872874779541446,
+      "ms": 352.203042000001
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6296155202821869,
+      "ms": 419.39391700000124
+     }
+    },
+    {
+     "seed": 130,
+     "v3": {
+      "fits": false,
+      "cube": 0.5822433862433862,
+      "ms": 222.71195899999657
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6440141093474426,
+      "ms": 471.4790839999987
+     }
+    },
+    {
+     "seed": 155,
+     "v3": {
+      "fits": true,
+      "cube": 0.6933615520282187,
+      "ms": 297.3038749999978
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6933615520282187,
+      "ms": 95.8183339999996
+     }
+    },
+    {
+     "seed": 163,
+     "v3": {
+      "fits": false,
+      "cube": 0.6731710758377425,
+      "ms": 230.9185000000034
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6985044091710758,
+      "ms": 87.453125
+     }
+    },
+    {
+     "seed": 174,
+     "v3": {
+      "fits": false,
+      "cube": 0.6299118165784833,
+      "ms": 225.49016699999993
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6553086419753087,
+      "ms": 194.5279159999991
+     }
+    },
+    {
+     "seed": 176,
+     "v3": {
+      "fits": false,
+      "cube": 0.6524656084656084,
+      "ms": 257.7382089999992
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6570088183421516,
+      "ms": 131.61208299999998
+     }
+    },
+    {
+     "seed": 186,
+     "v3": {
+      "fits": false,
+      "cube": 0.5743915343915343,
+      "ms": 206.9954579999976
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.659047619047619,
+      "ms": 122.257916999999
+     }
+    },
+    {
+     "seed": 187,
+     "v3": {
+      "fits": false,
+      "cube": 0.569015873015873,
+      "ms": 293.29916700000103
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6677813051146384,
+      "ms": 261.5709999999999
+     }
+    },
+    {
+     "seed": 191,
+     "v3": {
+      "fits": false,
+      "cube": 0.658984126984127,
+      "ms": 245.83895800000028
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6730934744268078,
+      "ms": 130.52879199999734
+     }
+    },
+    {
+     "seed": 193,
+     "v3": {
+      "fits": false,
+      "cube": 0.6217354497354497,
+      "ms": 374.2250419999982
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6922821869488536,
+      "ms": 195.50141700000313
+     }
+    },
+    {
+     "seed": 197,
+     "v3": {
+      "fits": false,
+      "cube": 0.6796331569664903,
+      "ms": 263.08608300000196
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.691626102292769,
+      "ms": 392.026249999999
+     }
+    },
+    {
+     "seed": 203,
+     "v3": {
+      "fits": true,
+      "cube": 0.6737777777777778,
+      "ms": 122.69404200000281
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6737777777777778,
+      "ms": 37.28483299999789
+     }
+    },
+    {
+     "seed": 206,
+     "v3": {
+      "fits": true,
+      "cube": 0.6537495590828925,
+      "ms": 102.57279099999869
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.6537495590828925,
+      "ms": 41.549667000002955
+     }
+    },
+    {
+     "seed": 212,
+     "v3": {
+      "fits": false,
+      "cube": 0.6227231040564374,
+      "ms": 368.88729199999943
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6509417989417989,
+      "ms": 384.4190000000017
+     }
+    }
+   ]
+  },
+  {
+   "lo": 0.7,
+   "hi": 0.75,
+   "days": [
+    {
+     "seed": 16,
+     "v3": {
+      "fits": false,
+      "cube": 0.6846490299823633,
+      "ms": 369.0611659999995
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6902927689594356,
+      "ms": 569.4057500000017
+     }
+    },
+    {
+     "seed": 74,
+     "v3": {
+      "fits": true,
+      "cube": 0.7120352733686067,
+      "ms": 108.44737499999974
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.7120352733686067,
+      "ms": 38.33508300000176
+     }
+    },
+    {
+     "seed": 76,
+     "v3": {
+      "fits": false,
+      "cube": 0.6953015873015873,
+      "ms": 300.5373749999999
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7070405643738977,
+      "ms": 366.55025000000387
+     }
+    },
+    {
+     "seed": 97,
+     "v3": {
+      "fits": false,
+      "cube": 0.7036613756613757,
+      "ms": 309.1417500000025
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7036613756613757,
+      "ms": 467.2712090000059
+     }
+    },
+    {
+     "seed": 119,
+     "v3": {
+      "fits": false,
+      "cube": 0.6384902998236331,
+      "ms": 306.7688330000019
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6690088183421516,
+      "ms": 526.7412079999995
+     }
+    },
+    {
+     "seed": 127,
+     "v3": {
+      "fits": false,
+      "cube": 0.6878589065255732,
+      "ms": 274.27762500000244
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7287760141093474,
+      "ms": 441.10879099999875
+     }
+    },
+    {
+     "seed": 141,
+     "v3": {
+      "fits": false,
+      "cube": 0.6592592592592592,
+      "ms": 252.32387500000186
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7172275132275132,
+      "ms": 563.0617500000008
+     }
+    },
+    {
+     "seed": 148,
+     "v3": {
+      "fits": false,
+      "cube": 0.6554920634920635,
+      "ms": 273.72841699999844
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6708783068783069,
+      "ms": 404.7230830000044
+     }
+    },
+    {
+     "seed": 149,
+     "v3": {
+      "fits": false,
+      "cube": 0.6680846560846561,
+      "ms": 220.05999999999767
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.7245220458553792,
+      "ms": 269.05583299999853
+     }
+    },
+    {
+     "seed": 223,
+     "v3": {
+      "fits": false,
+      "cube": 0.6025185185185186,
+      "ms": 233.89737500000047
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6357601410934745,
+      "ms": 399.68991700000333
+     }
+    },
+    {
+     "seed": 235,
+     "v3": {
+      "fits": false,
+      "cube": 0.6970793650793651,
+      "ms": 287.6795409999977
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7111887125220459,
+      "ms": 371.1907499999943
+     }
+    },
+    {
+     "seed": 236,
+     "v3": {
+      "fits": false,
+      "cube": 0.6824550264550264,
+      "ms": 316.2054999999964
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7146666666666667,
+      "ms": 486.54716599999665
+     }
+    },
+    {
+     "seed": 241,
+     "v3": {
+      "fits": false,
+      "cube": 0.6708148148148149,
+      "ms": 281.74908300000243
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.7020811287477954,
+      "ms": 284.11845800000447
+     }
+    },
+    {
+     "seed": 271,
+     "v3": {
+      "fits": false,
+      "cube": 0.6466455026455027,
+      "ms": 338.815499999997
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6891992945326278,
+      "ms": 445.58645799999795
+     }
+    },
+    {
+     "seed": 278,
+     "v3": {
+      "fits": false,
+      "cube": 0.6757742504409171,
+      "ms": 303.8535419999971
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.7061093474426807,
+      "ms": 476.7742920000019
+     }
+    },
+    {
+     "seed": 296,
+     "v3": {
+      "fits": false,
+      "cube": 0.6672874779541447,
+      "ms": 330.2442500000034
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7127477954144621,
+      "ms": 525.7677919999987
+     }
+    },
+    {
+     "seed": 299,
+     "v3": {
+      "fits": false,
+      "cube": 0.6253544973544973,
+      "ms": 270.6964999999982
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6253544973544973,
+      "ms": 351.64800000000105
+     }
+    },
+    {
+     "seed": 305,
+     "v3": {
+      "fits": false,
+      "cube": 0.6655379188712522,
+      "ms": 324.39283299999806
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6945467372134039,
+      "ms": 441.57424999999785
+     }
+    },
+    {
+     "seed": 308,
+     "v3": {
+      "fits": false,
+      "cube": 0.5981869488536156,
+      "ms": 190.92458299999998
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6745467372134039,
+      "ms": 447.0966250000056
+     }
+    },
+    {
+     "seed": 357,
+     "v3": {
+      "fits": false,
+      "cube": 0.5908641975308642,
+      "ms": 248.47675000000163
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6927619047619048,
+      "ms": 422.00187500000175
+     }
+    },
+    {
+     "seed": 367,
+     "v3": {
+      "fits": false,
+      "cube": 0.6563809523809524,
+      "ms": 341.39808300000004
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.7168888888888889,
+      "ms": 466.518541999998
+     }
+    },
+    {
+     "seed": 383,
+     "v3": {
+      "fits": false,
+      "cube": 0.6828994708994709,
+      "ms": 289.5540419999961
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6828994708994709,
+      "ms": 434.484666999997
+     }
+    },
+    {
+     "seed": 410,
+     "v3": {
+      "fits": false,
+      "cube": 0.6130229276895943,
+      "ms": 191.763165999997
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6967477954144621,
+      "ms": 418.2592080000031
+     }
+    },
+    {
+     "seed": 452,
+     "v3": {
+      "fits": false,
+      "cube": 0.6412698412698413,
+      "ms": 339.838499999998
+     },
+     "v4": {
+      "fits": false,
+      "cube": 0.6680776014109348,
+      "ms": 359.0922920000012
+     }
+    },
+    {
+     "seed": 474,
+     "v3": {
+      "fits": false,
+      "cube": 0.654299823633157,
+      "ms": 275.3319169999959
+     },
+     "v4": {
+      "fits": true,
+      "cube": 0.7179329805996473,
+      "ms": 342.036208000005
+     }
+    }
+   ]
+  }
+ ]
+}

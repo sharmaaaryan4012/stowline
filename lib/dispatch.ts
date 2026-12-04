@@ -5,11 +5,12 @@ import type { Day, RoutePlan } from "./types";
 
 /**
  * How full a truck is planned, before packing. Carton volume is not trailer space: the packer has
- * to keep every stop reachable from the door, stack only on firm support and leave room for
- * dunnage, so it reliably loads about two thirds of the cube. Dispatch plans each truck to that,
- * and to 95% of the payload.
+ * to keep every stop reachable from the door, stack only on firm support, keep delicate cartons on
+ * top and leave room for dunnage. Packer v4 fits a day whose cartons fill up to about 65% of the
+ * trailer in one trailer on 49 of 50 sampled days (docs/packing-v4.md), so dispatch plans each
+ * truck to that, and to 95% of the payload.
  */
-export const PLAN_CUBE_SHARE = 0.6;
+export const PLAN_CUBE_SHARE = 0.65;
 export const PLAN_PAYLOAD_SHARE = 0.95;
 export const MAX_TRUCKS = 2;
 
