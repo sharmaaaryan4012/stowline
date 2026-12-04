@@ -138,17 +138,6 @@ input[type="range"] {
   }
 }
 
-/* Planner layout under 1024 px: one view fills the space between the header and the bottom dock. */
-:root {
-  --dock: 0px;
-}
-@media (max-width: 1023.98px) {
-  .compact-fill {
-    height: calc(100dvh - 57px - env(safe-area-inset-top) - var(--dock) - 24px);
-    min-height: 220px;
-  }
-}
-
 /* .tap: a 44 px hit area on touch screens without changing how the control looks. */
 @media (pointer: coarse) {
   .tap {

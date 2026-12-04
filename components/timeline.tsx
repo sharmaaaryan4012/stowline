@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-
-import { cartonLabel, type Model } from "@/lib/model";
+import type { Model } from "@/lib/model";
 
 const SPEEDS = [1, 4, 16];
 
@@ -31,7 +29,6 @@ export function Timeline({
   onSpeed,
   onTogglePlay,
   onGoTo,
-  tabs,
 }: {
   model: Model | null;
   step: number;
@@ -41,57 +38,25 @@ export function Timeline({
   onSpeed: (s: number) => void;
   onTogglePlay: () => void;
   onGoTo: (n: number) => void;
-  /** View tabs, shown in the dock on narrow phones. */
-  tabs?: ReactNode;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  // Under 1024 px the timeline is a fixed dock: publish its height so the views fit above it.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const root = document.documentElement;
-    const update = () => root.style.setProperty("--dock", getComputedStyle(el).position === "fixed" ? `${el.offsetHeight}px` : "0px");
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    window.addEventListener("resize", update);
-    update();
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", update);
-      root.style.setProperty("--dock", "0px");
-    };
-  }, []);
-
   const disabled = !model;
-  const current = model && step > 0 ? model.plan.placements[step - 1] : null;
-  const box = current ? model!.boxById.get(current.boxId) : null;
   const base = "flex h-11 w-11 items-center justify-center rounded-sm border disabled:opacity-40 xl:h-10 xl:w-10";
   const btn = `${base} border-rule text-ink hover:bg-paper-2`;
 
   const nextSpeed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
   const status = (
-    <p className="min-w-0 truncate font-mono text-[11px] text-ink-2" aria-live="polite">
-      {model ? (
-        <>
-          <span className="text-ink">
-            {String(step).padStart(3, "0")} / {String(total).padStart(3, "0")}
-          </span>
-          {box && current ? ` · ${box.id} ${cartonLabel(box).toLowerCase()} · stop ${(model.stopIndex.get(current.stopId) ?? 0) + 1}` : " · empty trailer"}
-        </>
-      ) : (
-        "Planning the day"
-      )}
+    <p className="hidden shrink-0 font-mono text-xs text-ink-2 sm:block" aria-live="off">
+      <span className="text-ink">{step}</span> / {total}
     </p>
   );
 
   return (
     <div
-      ref={ref}
-      className="dock fixed inset-x-0 bottom-0 z-30 shrink-0 border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:static lg:border lg:p-0"
+      className="border-x border-b border-rule bg-paper"
       role="group"
       aria-label="Load timeline"
     >
-      <div className="mx-auto flex max-w-[1760px] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 sm:px-4 lg:px-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-2 sm:px-3">
         <div className="flex items-center gap-1 lg:gap-1.5">
           <button type="button" className={btn} onClick={() => onGoTo(0)} disabled={disabled || step === 0} aria-label="Go to empty trailer" aria-keyshortcuts="Home">
             <Glyph kind="start" />
@@ -155,9 +120,8 @@ export function Timeline({
           ))}
         </div>
 
-        <div className="order-last w-full min-w-0">{status}</div>
+        {status}
       </div>
-      {tabs}
     </div>
   );
 }

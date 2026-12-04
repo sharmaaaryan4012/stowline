@@ -1,25 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 import { MAX_SEED } from "@/lib/rng";
 import { AUTHOR, REPO_URL } from "@/lib/site";
-
-import { VIEWS, type View } from "./view-tabs";
 
 export function Header({
   seed,
   onNewDay,
   onGoToDay,
-  onPickView,
-  tabs,
 }: {
   seed: number;
   onNewDay: () => void;
   onGoToDay: (seed: number) => void;
-  onPickView: (v: View) => void;
-  tabs?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(String(seed));
@@ -76,7 +70,7 @@ export function Header({
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]">
+    <header className="border-b border-rule bg-paper pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-14 max-w-[1760px] items-center gap-4 px-3 sm:px-4">
         <Link href="/" className="flex h-11 shrink-0 items-center gap-2 text-ink no-underline" aria-label="Stowline home">
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
@@ -88,20 +82,19 @@ export function Header({
           <span className="text-[15px] font-semibold tracking-tight">Stowline</span>
         </Link>
         <p className="hidden truncate text-sm text-ink-3 lg:block">Route-aware trailer loading</p>
-        {tabs}
 
-        <div className="ml-auto hidden items-center gap-3 xl:flex">
+        <div className="ml-auto hidden items-center gap-3 lg:flex">
           {dayForm}
-          <button type="button" onClick={copy} className="h-9 rounded-sm border border-rule px-3 text-sm hover:bg-paper-2" aria-live="polite">
+          <button type="button" onClick={copy} className="h-11 rounded-sm border border-rule px-3 text-sm hover:bg-paper-2 xl:h-9" aria-live="polite">
             {copied === "ok" ? "Link copied" : copied === "fail" ? "Copy failed" : "Copy link"}
           </button>
-          <button type="button" onClick={onNewDay} className="h-9 rounded-sm bg-accent px-3 text-sm font-medium text-paper hover:bg-accent-2">
+          <button type="button" onClick={onNewDay} className="h-11 rounded-sm border border-rule px-3 text-sm hover:bg-paper-2 xl:h-9">
             New day
           </button>
         </div>
 
-        <div className="ml-auto flex items-center gap-2 xl:hidden">
-          <button type="button" onClick={onNewDay} className="h-11 rounded-sm bg-accent px-3 text-sm font-medium text-paper">
+        <div className="ml-auto flex items-center gap-2 lg:hidden">
+          <button type="button" onClick={onNewDay} className="h-11 rounded-sm border border-rule px-3 text-sm">
             New day
           </button>
           <button
@@ -129,26 +122,8 @@ export function Header({
       ) : null}
 
       {open ? (
-        <div id="mobile-menu" className="border-t border-rule bg-paper px-3 pb-4 pt-2 xl:hidden">
-          <nav aria-label="Views">
-            <ul className="divide-y divide-rule border-b border-rule">
-              {VIEWS.map((v) => (
-                <li key={v.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(false);
-                      onPickView(v.id);
-                    }}
-                    className="flex h-12 w-full items-center text-left text-[15px] text-ink"
-                  >
-                    {v.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+        <div id="mobile-menu" className="border-t border-rule bg-paper px-3 pb-4 pt-2 lg:hidden">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             {dayForm}
             <button type="button" onClick={copy} className="h-11 rounded-sm border border-rule px-3 text-sm">
               {copied === "ok" ? "Link copied" : copied === "fail" ? "Copy failed" : "Copy link"}

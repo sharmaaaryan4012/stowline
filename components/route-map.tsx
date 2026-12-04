@@ -89,19 +89,21 @@ export const RouteMap = memo(function RouteMap({
     });
     map.current = m;
 
-    // One-finger panning when the map fills the screen; two-finger (cooperative) when the page scrolls.
-    const mq = window.matchMedia("(min-width: 1024px)");
+    // Touch screens: the page scrolls past the map, so the map pans with two fingers (cooperative).
+    // Mouse and trackpad: the map is the page's hero, so drag and scroll act on it directly.
+    const mq = window.matchMedia("(pointer: coarse)");
     const setGestures = () => (mq.matches ? m.cooperativeGestures.enable() : m.cooperativeGestures.disable());
     setGestures();
     mq.addEventListener("change", setGestures);
 
-    // The map lives in a tab under 1024 px: resize and re-fit when its panel appears or changes size.
-    let lastW = container.current.clientWidth;
+    // Resize and re-fit whenever the map's box changes size (rotation, window resize).
+    let last = "";
     const ro = new ResizeObserver(([entry]) => {
-      const w = entry.contentRect.width;
+      const size = `${Math.round(entry.contentRect.width)}x${Math.round(entry.contentRect.height)}`;
+      if (size === last) return;
+      last = size;
       m.resize();
-      if (lastW === 0 && w > 0) m.fire("stowline:refit");
-      lastW = w;
+      if (entry.contentRect.width > 0) m.fire("stowline:refit");
     });
     ro.observe(container.current);
 

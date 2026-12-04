@@ -177,9 +177,9 @@ function useMedia(query: string): boolean {
 }
 
 /**
- * OrbitControls sets touch-action: none, which traps page scrolling. When the page scrolls
- * (two-column tablets), allow vertical panning so a vertical swipe scrolls the page and a
- * horizontal drag still orbits. When the trailer fills the screen, keep every gesture.
+ * OrbitControls sets touch-action: none, which traps page scrolling. On touch screens the Load page
+ * scrolls past the trailer, so allow vertical panning: a vertical swipe scrolls the page and a
+ * horizontal drag or a pinch still moves the camera. With a mouse, keep every gesture.
  */
 function TouchPolicy({ fills }: { fills: boolean }) {
   // OrbitControls listens on the element R3F connects events to (the canvas wrapper), not the canvas itself.
@@ -206,7 +206,6 @@ export const TrailerView = memo(function TrailerView({
   xray: boolean;
 }) {
   const coarse = useMedia("(pointer: coarse)");
-  const scrollingLayout = useMedia("(min-width: 1024px) and (max-width: 1279.98px)");
   const t = model.plan.trailer;
   const focus = selectedStop ?? (xray ? activeStop : null);
   const focusIndex = focus ? (model.stopIndex.get(focus) ?? 0) + 1 : null;
@@ -246,14 +245,12 @@ export const TrailerView = memo(function TrailerView({
         })}
         {step >= model.plan.placements.length && model.plan.placements.length ? <Securement model={model} L={t.length} W={t.width} /> : null}
         <OrbitControls makeDefault target={[0, 3.5, 0]} enablePan={false} minDistance={12} maxDistance={160} maxPolarAngle={Math.PI / 2 - 0.05} />
-        <TouchPolicy fills={!(coarse && scrollingLayout)} />
+        <TouchPolicy fills={!coarse} />
       </Canvas>
 
       <p className="pointer-events-none absolute left-2 top-2 bg-paper/90 px-2 py-1 font-mono text-[11px] text-ink-2">
-        {focusIndex ? `Showing stop ${focusIndex}` : "All stops"} · door at right · {coarse ? "drag to turn, pinch to zoom" : "drag to orbit, scroll to zoom"}
-      </p>
-      <p className="pointer-events-none absolute bottom-2 left-2 right-2 bg-paper/90 px-2 py-1 font-mono text-[10.5px] text-ink-3 sm:right-auto">
-        Light band = fragile · light cross = high value · pale blocks = airbags · dark bars = load bar · near wall cut away
+        {focusIndex ? `Stop ${focusIndex} only · ` : ""}
+        {coarse ? "Swipe sideways to turn, pinch to zoom" : "Drag to turn, scroll to zoom"}
       </p>
     </div>
   );
