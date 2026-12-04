@@ -106,7 +106,7 @@ const StaticFloor = memo(function StaticFloor({
                 <rect x={lane.labelX} y={lane.labelY - 9} width={10} height={10} fill={color} />
                 <text x={lane.labelX + 16} y={lane.labelY} fontSize={f - 1} fontFamily={MONO} fill="var(--ink-2)">
                   {lane.label}
-                  {lane.overflow ? `  ·  ${lane.overflow} held for trailer 2` : ""}
+                  {lane.overflow ? `  ·  ${lane.overflow} left at the dock` : ""}
                 </text>
               </>
             )}

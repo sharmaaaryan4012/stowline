@@ -34,13 +34,19 @@ export interface Day {
 
 export type RouteSource = "ors" | "cache" | "approximate";
 
-export interface RoutePlan {
+/** One truck's road route. */
+export interface TruckRoute {
   /** stop ids in delivery order (depot excluded) */
   order: string[];
   /** [lng, lat] pairs from depot through every stop and back */
   geometry: Array<[number, number]>;
   distanceKm: number;
   durationMin: number | null;
+}
+
+/** The day's dispatch: one route per truck (one or two trucks). */
+export interface RoutePlan {
+  trucks: TruckRoute[];
   source: RouteSource;
   note: string | null;
 }

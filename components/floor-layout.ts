@@ -97,8 +97,8 @@ export function computeFloorLayout(model: Model, orientation: Orientation): Floo
       const y = top + i * (laneH + gap);
       return {
         stopId: s.id,
-        index: i,
-        label: `${i + 1}  ${s.label}`,
+        index: model.stopIndex.get(s.id) ?? i,
+        label: `${(model.stopIndex.get(s.id) ?? i) + 1}  ${s.label}`,
         x: left,
         y,
         w: right - left,
@@ -172,8 +172,8 @@ export function computeFloorLayout(model: Model, orientation: Orientation): Floo
     const x = left + i * (laneW + gap);
     return {
       stopId: s.id,
-      index: i,
-      label: String(i + 1),
+      index: model.stopIndex.get(s.id) ?? i,
+      label: String((model.stopIndex.get(s.id) ?? i) + 1),
       x,
       y: top,
       w: laneW,

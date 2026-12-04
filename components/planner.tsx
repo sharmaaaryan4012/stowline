@@ -4,9 +4,10 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { generateDay } from "@/lib/generate";
-import { buildModel, type Model } from "@/lib/model";
+import { approximateDispatch } from "@/lib/dispatch";
+import { buildModel, type DayModel } from "@/lib/model";
+import { TRUCK_COLORS } from "@/lib/palette";
 import { randomSeed } from "@/lib/rng";
-import { approximateRoute } from "@/lib/route/fallback";
 import type { RoutePlan } from "@/lib/types";
 
 import { FloorView } from "./floor-view";
@@ -45,9 +46,12 @@ const VIEW_ANCHOR: Record<View, string> = { trailer: "trailer", floor: "floor", 
 /** Milliseconds one box takes to travel from its lane into the trailer at 1x. */
 const STEP_MS = 900;
 
-export function Planner({ initialSeed, initialStep }: { initialSeed: number; initialStep: number | null }) {
+export function Planner({ initialSeed, initialStep, initialTruck = 0 }: { initialSeed: number; initialStep: number | null; initialTruck?: number }) {
   const [seed, setSeed] = useState(initialSeed);
-  const [model, setModel] = useState<Model | null>(null);
+  const [dayModel, setDayModel] = useState<DayModel | null>(null);
+  const [truck, setTruck] = useState(initialTruck);
+  const pendingTruck = useRef<number>(initialTruck);
+  const model = dayModel ? (dayModel.trucks[truck] ?? dayModel.trucks[0]) : null;
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(4);
@@ -66,17 +70,20 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
     const finish = (route: RoutePlan) => {
       if (cancelled) return;
       const m = buildModel(day, route);
-      const n = m.plan.placements.length;
+      const tk = Math.min(pendingTruck.current, m.trucks.length - 1);
+      pendingTruck.current = 0;
+      const n = m.trucks[tk].plan.placements.length;
       const wanted = pendingStep.current;
       pendingStep.current = null;
-      setModel(m);
+      setDayModel(m);
+      setTruck(tk);
       setStep(wanted == null ? n : Math.min(Math.max(0, wanted), n));
       setT(0);
     };
     fetch(`/api/route?day=${seed}`)
       .then((r) => (r.ok ? (r.json() as Promise<RoutePlan>) : Promise.reject(new Error(String(r.status)))))
       .then(finish)
-      .catch(() => finish(approximateRoute(day.depot, day.stops, "Approximate route (routing service unavailable)")));
+      .catch(() => finish(approximateDispatch(day, "Approximate route (routing service unavailable)")));
     return () => {
       cancelled = true;
     };
@@ -122,10 +129,12 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
       const url = new URL(window.location.href);
       url.searchParams.set("day", String(seed));
       url.searchParams.set("step", String(step));
+      if (truck > 0) url.searchParams.set("truck", String(truck + 1));
+      else url.searchParams.delete("truck");
       window.history.replaceState(null, "", `${url.pathname}?${url.searchParams.toString()}`);
     }, 250);
     return () => window.clearTimeout(id);
-  }, [seed, step, playing, model]);
+  }, [seed, step, playing, model, truck]);
 
   const goTo = useCallback(
     (n: number) => {
@@ -148,14 +157,33 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
 
   const loadDay = useCallback((next: number) => {
     setPlaying(false);
-    setModel(null);
+    setDayModel(null);
     setSelectedStop(null);
     setT(0);
     pendingStep.current = null;
     setSeed(next);
   }, []);
 
-  const onSelectStop = useCallback((id: string | null) => setSelectedStop((cur) => (cur === id ? null : id)), []);
+  const pickTruck = useCallback(
+    (t: number) => {
+      if (!dayModel || t === truck || !dayModel.trucks[t]) return;
+      setPlaying(false);
+      setT(0);
+      setTruck(t);
+      setStep(dayModel.trucks[t].plan.placements.length);
+    },
+    [dayModel, truck],
+  );
+
+  const onSelectStop = useCallback(
+    (id: string | null) => {
+      // Selecting a stop on the other truck brings that truck into view.
+      const t = id && dayModel ? dayModel.truckOf.get(id) : undefined;
+      if (t != null && t !== truck) pickTruck(t);
+      setSelectedStop((cur) => (cur === id ? null : id));
+    },
+    [dayModel, truck, pickTruck],
+  );
 
   const pickView = useCallback((v: View) => {
     setView(v);
@@ -208,8 +236,20 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
 
   const toggleBtn = (on: boolean) =>
     `tap h-7 rounded-sm border px-2 font-mono text-[10.5px] uppercase tracking-[0.06em] ${on ? "border-ink bg-ink text-paper" : "border-rule bg-paper text-ink-2 hover:bg-paper-3"}`;
+  const truckTabs =
+    dayModel && dayModel.trucks.length > 1 ? (
+      <div role="group" aria-label="Truck" className="flex gap-1.5">
+        {dayModel.trucks.map((m) => (
+          <button key={m.truck} type="button" aria-pressed={truck === m.truck} onClick={() => pickTruck(m.truck)} className={`${toggleBtn(truck === m.truck)} inline-flex items-center gap-1.5`}>
+            <span className="h-0.5 w-3" style={{ background: truck === m.truck ? "currentColor" : TRUCK_COLORS[m.truck] }} aria-hidden="true" />
+            Trailer {m.truck + 1}
+          </button>
+        ))}
+      </div>
+    ) : null;
   const trailerActions = (
-    <div className="flex gap-1.5">
+    <div className="flex flex-wrap justify-end gap-1.5">
+      {truckTabs}
       <button type="button" aria-pressed={!roof} onClick={() => setRoof((v) => !v)} className={toggleBtn(!roof)}>
         Hide roof
       </button>
@@ -265,6 +305,7 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
             <Panel
               id="floor"
               title="Warehouse floor"
+              actions={truckTabs}
               className={`${show("floor")} min-h-0 flex-1 lg:h-[440px] lg:flex-none xl:h-auto xl:min-h-0 xl:flex-1`}
               bodyClassName="relative h-full"
             >
@@ -304,7 +345,7 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
           >
             <Panel id="route" title="Route" className="flex min-h-0 flex-col max-sm:flex-[1.1] sm:w-[320px] sm:shrink-0 lg:w-auto lg:max-h-[460px] xl:max-h-none xl:flex-1" bodyClassName="flex flex-col">
               {model ? (
-                <StopList model={model} selectedStop={selectedStop} onSelect={onSelectStop} />
+                <StopList day={dayModel!} truck={truck} selectedStop={selectedStop} onSelect={onSelectStop} onPickTruck={pickTruck} />
               ) : (
                 <div className="space-y-2 p-3">
                   {Array.from({ length: 7 }, (_, i) => (
@@ -315,7 +356,7 @@ export function Planner({ initialSeed, initialStep }: { initialSeed: number; ini
             </Panel>
             <Panel title="Map" className="min-h-0 min-w-0 flex-1 lg:h-[320px] lg:flex-none xl:h-[300px] xl:flex-none" bodyClassName="relative h-full">
               {model ? (
-                <RouteMap model={model} selectedStop={selectedStop} onSelect={onSelectStop} />
+                <RouteMap model={dayModel!} truck={truck} selectedStop={selectedStop} onSelect={onSelectStop} />
               ) : (
                 <Skeleton className="h-full w-full" label="Planning route" />
               )}

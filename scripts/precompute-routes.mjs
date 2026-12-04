@@ -7,7 +7,7 @@
 //    Default range: today's date seed plus the next 30 days.
 //    Set BASE_URL if the dev server is not on http://localhost:3000.
 //
-// Each uncached day costs one optimization call and one directions call. Check
+// Each uncached day costs one optimization call and one directions call per truck. Check
 // the current free-plan quotas on your HeiGIT dashboard; the script waits 2 s
 // between days to stay under the per-minute limits.
 
@@ -20,7 +20,9 @@ function dateSeed(d) {
 
 const args = process.argv.slice(2).map(Number);
 let seeds;
-if (args.length === 2 && args.every(Number.isInteger)) {
+if (args.length > 2 && args.every(Number.isInteger)) {
+  seeds = args;
+} else if (args.length === 2 && args.every(Number.isInteger)) {
   seeds = Array.from({ length: args[1] - args[0] + 1 }, (_, i) => args[0] + i);
 } else {
   const now = Date.now();
@@ -30,7 +32,8 @@ if (args.length === 2 && args.every(Number.isInteger)) {
 for (const seed of seeds) {
   const res = await fetch(`${base}/api/route?day=${seed}`);
   const body = await res.json();
-  console.log(seed, res.status, body.source, body.key, body.distanceKm, "km");
+  const trucks = (body.trucks ?? []).map((t) => `${t.order.length} stops ${t.distanceKm} km`).join(" | ");
+  console.log(seed, res.status, body.source, body.key, trucks);
   if (body.source === "approximate") {
     console.error("Got an approximate route: is ORS_API_KEY set and ROUTE_CACHE_WRITE=1 on the dev server?");
     process.exitCode = 1;

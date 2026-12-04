@@ -1,6 +1,7 @@
 /**
  * Packer v1 (contiguous stop zones) against v2 (multi-drop accessibility), on the 34 days with
  * cached openrouteservice routes plus a heavy-day set. Writes bench/results.json.
+ * (Kept as the record of the v2 change; v3 is measured by bench/compare-v3.test.ts.)
  *
  *   npx vitest run -c bench/vitest.config.mts
  */
@@ -9,7 +10,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { it } from "vitest";
 
 import { generateDay } from "../lib/generate";
-import { packTrailer } from "../lib/packing/pack";
+import { packTrailer } from "./pack-v2";
 import { TRAILER_53 } from "../lib/packing/trailer";
 import { approximateOrder, stopSetKey } from "../lib/route/fallback";
 import type { Day } from "../lib/types";

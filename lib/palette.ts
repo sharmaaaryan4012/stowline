@@ -20,3 +20,6 @@ export const stopColor = (routeIndex: number) => STOP_COLORS[((routeIndex % STOP
 export const INK = "#23272b";
 export const PAPER = "#f1eee7";
 export const ACCENT = "#a8501e";
+
+/** Route line colours for truck 1 and truck 2. */
+export const TRUCK_COLORS = [INK, ACCENT];

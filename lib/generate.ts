@@ -4,7 +4,7 @@ import { mulberry32, randInt, randRange, shuffle, type Rng } from "./rng";
 import type { Box, Day, Order } from "./types";
 
 /** Relative frequency of each carton size in an order line. */
-const CARTON_WEIGHTS: Record<CartonCode, number> = { S: 22, M: 26, L: 20, XL: 12, FLAT: 8, TALL: 12, PLT: 0 };
+const CARTON_WEIGHTS: Record<CartonCode, number> = { S: 20, M: 24, L: 22, XL: 14, FLAT: 8, TALL: 12, PLT: 0 };
 
 function weightedCarton(rng: Rng): CartonCode {
   const codes = CARTON_CODES.filter((c) => CARTON_WEIGHTS[c] > 0);
@@ -42,7 +42,7 @@ export function generateDay(seed: number): Day {
   const rng = mulberry32(seed);
   const stopCount = randInt(rng, 6, 10);
   const stops = shuffle(rng, LOCATION_POOL).slice(0, stopCount);
-  const orderCount = randInt(rng, 40, 80);
+  const orderCount = randInt(rng, 40, 76);
 
   const orders: Order[] = [];
   const boxes: Box[] = [];
@@ -54,7 +54,7 @@ export function generateDay(seed: number): Day {
     const orderId = `O${String(i + 1).padStart(3, "0")}`;
     const order: Order = { id: orderId, stopId: stop.id, boxIds: [] };
 
-    const palletOrder = rng() < 0.18;
+    const palletOrder = rng() < 0.2;
     const count = palletOrder ? randInt(rng, 1, 3) : randInt(rng, 1, 10);
     for (let b = 0; b < count; b++) {
       const code: CartonCode = palletOrder ? "PLT" : weightedCarton(rng);

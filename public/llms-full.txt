@@ -1,24 +1,25 @@
 # Stowline: full description
 
-> Stowline is a free, route-aware trailer loading planner at https://stowline.saaryan.com/. Route first, then load: it plans the delivery stop order and a truck-legal road route, then packs a 53 ft dry van so every stop's freight is at the door when the truck gets there. Designed and built by Aaryan Sharma (https://www.saaryan.com). Source: https://github.com/sharmaaaryan4012/stowline
+> Stowline is a free, route-aware trailer loading planner at https://stowline.saaryan.com/. Route first, then load: it decides whether the day needs one truck or two, plans each truck's stop order and a truck-legal road route, then packs each 53 ft dry van in stable walls so every stop's freight is at the door when the truck gets there. Designed and built by Aaryan Sharma (https://www.saaryan.com). Source: https://github.com/sharmaaaryan4012/stowline
 
 ## What you see
-- Route: the depot (a distribution centre in Maplewood, Minnesota), numbered stops in delivery order, total road distance and driving time, and each stop's orders, boxes and weight.
-- Map: MapLibre GL with the OpenFreeMap basemap, the depot, numbered stops and the road route. Selecting a stop highlights its freight everywhere else.
-- Trailer: a 3D cut-away 53 ft dry van. Boxes appear in load order, coloured by stop. Fragile cartons carry a light band, high-value cartons a light cross. Buttons hide the roof or x-ray to the stop being loaded.
+- Route: the depot (a distribution centre in Maplewood, Minnesota), numbered stops in delivery order grouped by truck, each truck's road distance, driving time and cube used, and each stop's orders, boxes and weight.
+- Map: MapLibre GL with the OpenFreeMap basemap, the depot, numbered stops and one road route per truck, each in its own colour. Selecting a stop highlights its freight everywhere else.
+- Trailer: a 3D cut-away 53 ft dry van. Boxes appear in load order, coloured by stop. Fragile cartons carry a light band, high-value cartons a light cross. Buttons hide the roof or x-ray to the stop being loaded. Once loaded, airbags show as light blocks in the gaps and the load bar as a dark bar across the open face. On two-truck days, Trailer 1 / Trailer 2 tabs switch the trailer, floor, sequence and figures.
 - Warehouse floor: one staging lane per stop. A lift carries each box from its lane to the dock door and a placement robot sets it in the trailer.
-- Load plan: cube used, payload used, centre of gravity, kingpin and tandem split, boxes loaded, and any overflow for a second trailer.
+- Load plan: cube used, payload used, centre of gravity, kingpin and tandem split, boxes loaded, anything left at the dock, and how the load is secured.
 - Load sequence: every box in the order it is loaded. Play, pause, step, scrub or click any step; all views follow.
 
 ## How a day is built
 1. A seed (default: today's date in US Central time, for example 20261203) feeds a mulberry32 random number generator. The same seed always gives the same day.
 2. 6 to 10 stops are drawn from a pool of 32 commercial locations around the Twin Cities. Labels are generic ("Customer 07 · Eagan") and name no real business.
-3. 40 to 80 orders are spread across the stops. Each order is 1 to 10 cartons from a fixed catalog, or 1 to 3 standard 48 x 40 in pallets. About 8% of cartons are fragile and about 5% high value.
+3. 40 to 76 orders are spread across the stops. Each order is 1 to 10 cartons from a fixed catalog, or (about 20% of orders) 1 to 3 standard 48 x 40 in pallets. About 39% of days need a second truck. About 8% of cartons are fragile and about 5% high value.
 
 ## Routing
-- The server rebuilds the stop set from the seed and asks openrouteservice (api.heigit.org) for the stop order (VROOM optimization, driving-hgv) and the road geometry (directions, driving-hgv, GeoJSON) with restrictions of 22 m length, 2.6 m width, 4.11 m height and 36.3 t weight.
-- Results are cached by a hash of the stop set, in memory and in saved files shipped with the site, so most days make no live request.
-- If routing is unavailable the app uses nearest neighbour plus 2-opt over straight-line distances, draws straight segments and labels the route as approximate. It does not guess a driving time.
+- A truck is planned to 60% of the trailer's cube and 95% of its payload. A day over either gets two trucks.
+- The server rebuilds the day from the seed and asks openrouteservice (api.heigit.org) for each truck's stops and order (VROOM optimization, driving-hgv, one or two vehicles with cube and weight capacities) and each truck's road geometry (directions, driving-hgv, GeoJSON) with restrictions of 22 m length, 2.6 m width, 4.11 m height and 36.3 t weight.
+- Results are cached by a hash of the stops and their freight, in memory and in saved files shipped with the site, so most days make no live request.
+- If routing is unavailable the app splits the stops between trucks by sweep angle from the depot under the same capacities, then uses nearest neighbour plus 2-opt over straight-line distances, draws straight segments and labels the route as approximate. It does not guess a driving time.
 
 ## Trailer and cartons
 - 53 ft dry van interior: 630 in long, 100 in wide, 108 in usable height (rear door opening). Payload 45,000 lb (about 20,412 kg). Kingpin taken as 36 in behind the nose wall and the tandem centre 480 in behind the kingpin; these are approximations for balance reporting.
@@ -31,19 +32,27 @@
 - Pallet 48 x 40 x 50 in, 250 to 650 kg, up to 900 kg on top.
 
 ## Packing rules
-- Multi-drop accessibility: the last stop is loaded first at the nose. At every stop, with earlier stops' freight already off, no carton for a later stop sits on top of a carton for this stop or between it and the door. Stops may share part of the length, so the boundary between two stops can be a staircase rather than a straight wall.
+- Multi-drop accessibility: the last stop is loaded first at the nose. At every stop, with earlier stops' freight already off, no carton for a later stop sits on top of a carton for this stop or between it and the door. An earlier stop's cartons may sit on top of a later stop's, never the reverse, so stops share walls instead of ending in a straight wall.
 - Load sequence: every carton is reachable from the door when it is placed (nothing already loaded is in front of it or above it) and rests on the floor or on cartons already loaded.
-- Extreme-point placement over the whole trailer, nose to door, floor up, full width and 108 in height. Rotation is yaw only (this side up). Within a stop, sturdy cartons go before fragile or high-value ones.
-- The packer prefers the spot that extends the load least toward the door, then the lowest, then nearest the left wall. It packs several orderings (by weight, volume, footprint, height and longest side, then seeded shuffles of the best one) and keeps the plan that loads the most cube, then the most weight, then the best balance. A fixed budget of geometry checks keeps it deterministic and under about 200 ms.
-- A stacked carton needs at least 75% of its base resting on cartons directly below.
+- Wall building: walls across the full 100 in width, floor to the 108 in ceiling, each tight against the nose or the previous wall. A wall's depth comes from the next carton in hand; slots are filled lowest first, then nose-most, then left-most, each with the carton that fills it best. Rotation is yaw only (this side up). Fragile and high-value cartons go on top with nothing above.
+- A stack taller than three times its base must be braced by a neighbour or the sidewall within 3 in. It packs several orderings (by weight, volume, footprint, height and longest side, then seeded shuffles of the best one) and keeps the plan that loads the most cube, then the most weight, then the best balance. A fixed budget of geometry checks keeps it deterministic and under about 200 ms.
+- A stacked carton needs at least 75% of its base resting on cartons directly below, and no part of it may hang over bare floor.
 - Nothing is stacked on fragile or high-value cartons.
 - A carton's weight is shared by contact area among the cartons under it and passed down every column; no carton may carry more than its limit.
-- The payload limit is enforced. Freight that does not fit by space or weight is listed as overflow for a second trailer, and the plan reports which limit bound first: cube or payload.
+- The payload limit is enforced. Freight that still does not fit is listed as left at the dock, and the plan reports which limit bound first: cube or payload.
 - The longitudinal centre of gravity should sit between 40% and 60% of the length. If it is too far forward and there is free floor, the whole load is set back toward the door and the space at the nose is flagged for bracing.
 
+## Securement
+- Dunnage airbags fill gaps of 3 to 18 in between cartons and between cartons and the sidewalls or toward the nose. Wider gaps are reported as needing void fill or blocking.
+- A load bar goes across the open face of the load, and the driver moves it up to the new face after each stop.
+- FMCSA cargo securement rules (49 CFR 393.100 to 393.136) require cargo to be contained, immobilized or secured so it cannot shift in a way that hurts the vehicle's stability. In a closed van that can be met by cargo touching the walls or other cargo, and by dunnage bags and shoring bars (393.102(c), 393.106(b)). No cargo net is drawn.
+
+## Results
+Over 32 days with cached routes (8,882 boxes), 48 trucks left 13 boxes at the dock, against 179 for the previous packer in one trailer; on the 20 heaviest of 3,000 generated days, none against 1,024. Details: https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v3.md
+
 ## Limits
-- The packer is a greedy heuristic, not an optimal solver.
-- No lateral (left to right) balance check, no load securement, no hazardous materials rules, no legal axle-weight check.
+- The packer is a greedy heuristic, not an optimal solver. It reliably fills about 60% to 66% of one trailer's cube. At most two trucks per day.
+- No lateral (left to right) balance check, no hazardous materials rules, no legal axle-weight check.
 - Orders and locations are generated; this is a demonstration, not a tool for loading or dispatching real vehicles.
 
 ## Built with

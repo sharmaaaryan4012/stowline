@@ -17,7 +17,7 @@ export function Panel({
 }) {
   return (
     <section id={id} aria-label={title} className={`scroll-mt-16 flex flex-col border border-rule bg-paper ${className}`}>
-      <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-rule bg-paper-2 px-3">
+      <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b border-rule bg-paper-2 px-3 py-1">
         <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-2">{title}</h2>
         {actions}
       </div>

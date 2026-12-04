@@ -78,7 +78,7 @@ export const StepList = memo(function StepList({
       })}
       {plan.overflow.length ? (
         <div className="border-b border-rule bg-paper-2 px-3 py-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-warn">Overflow for trailer 2</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-warn">Left at the dock</p>
           <ul className="mt-1 space-y-0.5">
             {plan.overflow.map((o) => {
               const box = model.boxById.get(o.boxId)!;

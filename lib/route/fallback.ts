@@ -1,5 +1,5 @@
 import type { Place } from "../data/locations";
-import type { RoutePlan } from "../types";
+import type { RoutePlan, TruckRoute } from "../types";
 
 const R_KM = 6371;
 
@@ -52,17 +52,20 @@ export function approximateOrder(depot: Place, stops: readonly Place[]): Place[]
   return nodes.slice(1, -1);
 }
 
-/** Road distance is roughly 1.3x straight-line in a metro; we do not guess a duration. */
-export function approximateRoute(depot: Place, stops: readonly Place[], note: string): RoutePlan {
+/** One truck's approximate tour: nearest neighbour plus 2-opt, straight segments, no duration guessed. */
+export function approximateTruck(depot: Place, stops: readonly Place[]): TruckRoute {
   const order = approximateOrder(depot, stops);
   return {
     order: order.map((s) => s.id),
     geometry: [depot, ...order, depot].map((p) => [p.lng, p.lat] as [number, number]),
     distanceKm: Math.round(tourKm(depot, order) * 10) / 10,
     durationMin: null,
-    source: "approximate",
-    note,
   };
+}
+
+/** Approximate plan for one or more trucks, each with its own stops. */
+export function approximateRoute(depot: Place, groups: readonly (readonly Place[])[], note: string): RoutePlan {
+  return { trucks: groups.map((g) => approximateTruck(depot, g)), source: "approximate", note };
 }
 
 /** Stable key for a depot + stop set, used for the route cache file name. */

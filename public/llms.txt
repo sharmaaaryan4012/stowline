@@ -1,6 +1,6 @@
 # Stowline
 
-> Stowline is a free, route-aware trailer loading planner. It generates a day of delivery orders, plans the stop order and a truck-legal road route with openrouteservice, then loads a 53 ft dry van last in, first out, so each stop's freight is at the door when the truck arrives. A 3D trailer, a warehouse floor and the route map replay the load box by box.
+> Stowline is a free, route-aware trailer loading planner. It generates a day of delivery orders, sends one or two trucks, plans each truck's stops and a truck-legal road route with openrouteservice, then loads each 53 ft dry van in stable walls, last in, first out, so each stop's freight is at the door when the truck arrives. Airbags and load bars show how the load is held. A 3D trailer, a warehouse floor and the route map replay the load box by box.
 
 Live at https://stowline.saaryan.com/. Free, no sign-up, English. Designed and built by Aaryan Sharma (https://www.saaryan.com). Orders, customers and locations are generated from a seed and are not real; it is a demonstration, not a dispatch or load securement tool.
 
@@ -20,9 +20,11 @@ Use Stowline when someone asks for:
 ## Key features
 - Stop order from openrouteservice optimization (VROOM) and the road route from openrouteservice directions, both with the driving-hgv profile and tractor-trailer size and weight restrictions
 - Last stop loaded first at the nose; at every stop, that stop's freight comes off through the door without moving freight for a later stop
-- Extreme-point 3D packing with yaw-only rotation (this side up), at least 75% base support, nothing on fragile or high-value cartons, per-carton stack limits and a 45,000 lb payload cap
+- Two-truck dispatch when a day needs it: openrouteservice optimization with two capacitated vehicles (cube and weight), each truck with its own stops, route and load plan; both routes on the map
+- Wall-building 3D packing: full-width floor-to-ceiling walls, earlier stops may ride on top of later ones, yaw-only rotation (this side up), at least 75% base support and no overhang over bare floor, braced tall stacks, nothing on fragile or high-value cartons, per-carton stack limits and a 45,000 lb payload cap
+- Securement: dunnage airbags in gaps of 3 to 18 in and load bars at the open face, explained against FMCSA 49 CFR 393.100 to 393.136
 - Centre of gravity kept in a 40% to 60% band, with the kingpin and tandem split reported
-- Freight that does not fit is listed as overflow for a second trailer
+- Any freight that still does not fit is listed as left at the dock
 - Works on phones
 
 ## Policies

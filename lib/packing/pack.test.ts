@@ -209,7 +209,7 @@ describe("packTrailer: payload and overflow", () => {
     expect(plan.weightUtil).toBeLessThanOrEqual(1);
   });
 
-  it("reports boxes that do not fit as space overflow for a second trailer", () => {
+  it("reports boxes that do not fit as space overflow left at the dock", () => {
     // 53 ft floor takes 26 pallets in two rows of 48 x 40 (13 x 48 = 624 in). Light pallets cannot double-stack (50 + 50 < 108 but stack limit 0).
     const pallets = many(40, "A", "PLT", { weight: 200, maxStackKg: 0 });
     const plan = packTrailer(pallets, ["A"]);
@@ -254,5 +254,82 @@ describe("packTrailer: rotation, balance and determinism", () => {
     const day = generateDay(7);
     const route = day.stops.map((s) => s.id);
     expect(packTrailer(day.boxes, route)).toEqual(packTrailer(day.boxes, route));
+  });
+});
+
+describe("packTrailer: stable walls", () => {
+  const days = [20261203, 20261210, 20261217, 42].map((s) => generateDay(s));
+
+  it("never hangs a box over bare floor", () => {
+    for (const day of days) {
+      const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
+      const bad: string[] = [];
+      for (const p of plan.placements) {
+        if (p.z <= EPS) continue;
+        // Every inch-square under the box has freight somewhere below it.
+        for (let x = p.x + 0.5; x < p.x + p.l; x += 2)
+          for (let y = p.y + 0.5; y < p.y + p.w; y += 2)
+            if (!plan.placements.some((o) => o !== p && o.z + o.h <= p.z + EPS && x > o.x && x < o.x + o.l && y > o.y && y < o.y + o.w)) bad.push(`${p.boxId} over bare floor at ${x},${y}`);
+      }
+      expect(bad.slice(0, 3)).toEqual([]);
+    }
+  });
+
+  it("braces tall narrow stacks against a neighbour or a sidewall", () => {
+    for (const day of days) {
+      const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
+      const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
+      const base = (p: Placement): number => (p.restsOn.length ? Math.max(...p.restsOn.map((id) => base(byId.get(id)!))) : Math.min(p.l, p.w));
+      const bad: string[] = [];
+      for (const p of plan.placements) {
+        if (p.z <= EPS || p.z + p.h <= 3 * Math.min(base(p), Math.max(p.l, p.w))) continue;
+        // Braced at placement time: something already loaded beside it, or the sidewall, within 3 in.
+        const before = plan.placements.filter((o) => o.step < p.step);
+        const beside = (side: "l" | "r") =>
+          (side === "l" ? p.y <= 3 : plan.trailer.width - (p.y + p.w) <= 3) ||
+          before.some(
+            (o) =>
+              overlap(p.x, p.x + p.l, o.x, o.x + o.l) > EPS &&
+              overlap(p.z, p.z + p.h, o.z, o.z + o.h) > EPS &&
+              (side === "l" ? o.y + o.w <= p.y + EPS && p.y - (o.y + o.w) <= 3 : o.y >= p.y + p.w - EPS && o.y - (p.y + p.w) <= 3),
+          );
+        if (!beside("l") && !beside("r")) bad.push(p.boxId);
+      }
+      expect(bad).toEqual([]);
+    }
+  });
+
+  it("lets an earlier stop ride on a later stop's freight, never the reverse", () => {
+    // B is delivered second, so it loads first; A's cartons may go on top of B's pallets.
+    const route = ["A", "B"];
+    const boxes = [...many(2, "B", "PLT", { weight: 300 }), ...many(40, "A", "M")];
+    const plan = packTrailer(boxes, route);
+    assertAccessible(plan, route);
+    const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
+    const aOnB = plan.placements.some((p) => p.stopId === "A" && p.restsOn.some((id) => byId.get(id)!.stopId === "B"));
+    const bOnA = plan.placements.some((p) => p.stopId === "B" && p.restsOn.some((id) => byId.get(id)!.stopId === "A"));
+    expect(aOnB).toBe(true);
+    expect(bOnA).toBe(false);
+  });
+});
+
+describe("packTrailer: securement", () => {
+  it("puts airbags only in free space and a load bar at the open face", () => {
+    const day = generateDay(20261210);
+    const route = day.stops.map((s) => s.id);
+    const plan = packTrailer(day.boxes, route);
+    const { airbags, loadBars } = plan.securement;
+    for (const a of airbags) {
+      expect(a.w).toBeGreaterThan(0);
+      for (const p of plan.placements) {
+        const v = overlap(a.x, a.x + a.l, p.x, p.x + p.l) * overlap(a.y, a.y + a.w, p.y, p.y + p.w) * overlap(a.z, a.z + a.h, p.z, p.z + p.h);
+        expect(v, `airbag overlaps ${p.boxId}`).toBeLessThanOrEqual(EPS);
+      }
+      expect(a.y + a.w).toBeLessThanOrEqual(plan.trailer.width + EPS);
+    }
+    const door = loadBars.find((b) => b.afterStopId === null)!;
+    expect(door.x).toBeCloseTo(Math.max(...plan.placements.map((p) => p.x + p.l)));
+    // Each later bar sits at the face left after that stop, nearer the nose than the one before.
+    for (let i = 1; i < loadBars.length; i++) expect(loadBars[i].x).toBeLessThan(loadBars[i - 1].x);
   });
 });

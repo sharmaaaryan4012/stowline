@@ -15,12 +15,15 @@ describe("approximate route", () => {
     expect(tourKm(DEPOT, approximateOrder(DEPOT, stops))).toBeLessThanOrEqual(tourKm(DEPOT, stops) + 1e-9);
   });
 
-  it("starts and ends the line at the depot and is labelled approximate", () => {
-    const r = approximateRoute(DEPOT, stops, "note");
-    expect(r.geometry[0]).toEqual([DEPOT.lng, DEPOT.lat]);
-    expect(r.geometry[r.geometry.length - 1]).toEqual([DEPOT.lng, DEPOT.lat]);
+  it("starts and ends each truck's line at the depot and is labelled approximate", () => {
+    const r = approximateRoute(DEPOT, [stops.slice(0, 4), stops.slice(4)], "note");
+    expect(r.trucks).toHaveLength(2);
+    for (const t of r.trucks) {
+      expect(t.geometry[0]).toEqual([DEPOT.lng, DEPOT.lat]);
+      expect(t.geometry[t.geometry.length - 1]).toEqual([DEPOT.lng, DEPOT.lat]);
+      expect(t.durationMin).toBeNull();
+    }
     expect(r.source).toBe("approximate");
-    expect(r.durationMin).toBeNull();
   });
 
   it("keys a stop set independent of order", () => {

@@ -5,8 +5,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import maplibregl from "maplibre-gl";
 import { memo, useEffect, useRef, useState } from "react";
 
-import type { Model } from "@/lib/model";
-import { ACCENT, INK, stopColor } from "@/lib/palette";
+import type { DayModel } from "@/lib/model";
+import { ACCENT, INK, TRUCK_COLORS, stopColor } from "@/lib/palette";
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
@@ -55,10 +55,13 @@ function markerEl(text: string, bg: string, selected: boolean, label: string, on
 
 export const RouteMap = memo(function RouteMap({
   model,
+  truck,
   selectedStop,
   onSelect,
 }: {
-  model: Model;
+  model: DayModel;
+  /** the truck in focus: its route is drawn on top and the other is faded */
+  truck: number;
   selectedStop: string | null;
   onSelect: (id: string | null) => void;
 }) {
@@ -112,30 +115,38 @@ export const RouteMap = memo(function RouteMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Route line and bounds for this day.
+  // One route line per truck, in the truck's colour, and bounds for the whole day.
   useEffect(() => {
     const m = map.current;
     if (!m || !ready) return;
-    const data: GeoJSON.Feature<GeoJSON.LineString> = {
-      type: "Feature",
-      properties: {},
-      geometry: { type: "LineString", coordinates: model.route.geometry },
-    };
-    const src = m.getSource("route") as maplibregl.GeoJSONSource | undefined;
-    if (src) src.setData(data);
-    else {
-      m.addSource("route", { type: "geojson", data });
-      m.addLayer({
-        id: "route-line",
-        type: "line",
-        source: "route",
-        layout: { "line-join": "round", "line-cap": "round" },
-        paint: { "line-color": INK, "line-width": 2.5, "line-opacity": 0.85 },
-      });
+    const dash = model.routing.source === "approximate" ? [2, 2] : [1, 0];
+    for (let ti = 0; ti < 2; ti++) {
+      const r = model.trucks[ti]?.route;
+      const data: GeoJSON.Feature<GeoJSON.LineString> = {
+        type: "Feature",
+        properties: {},
+        geometry: { type: "LineString", coordinates: r ? r.geometry : [] },
+      };
+      const id = `route-${ti}`;
+      const src = m.getSource(id) as maplibregl.GeoJSONSource | undefined;
+      if (src) src.setData(data);
+      else {
+        m.addSource(id, { type: "geojson", data });
+        m.addLayer({
+          id: `${id}-line`,
+          type: "line",
+          source: id,
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: { "line-color": TRUCK_COLORS[ti], "line-width": 2.5, "line-opacity": 0.85 },
+        });
+      }
+      m.setPaintProperty(`${id}-line`, "line-dasharray", dash);
+      m.setPaintProperty(`${id}-line`, "line-opacity", model.trucks.length > 1 && ti !== truck ? 0.35 : 0.85);
     }
-    m.setPaintProperty("route-line", "line-dasharray", model.route.source === "approximate" ? [2, 2] : [1, 0]);
+    // The truck in focus is drawn on top.
+    if (model.trucks.length > 1) m.moveLayer(`route-${truck}-line`);
     const b = new maplibregl.LngLatBounds();
-    for (const c of model.route.geometry) b.extend(c);
+    for (const t of model.trucks) for (const c of t.route.geometry) b.extend(c);
     b.extend([model.day.depot.lng, model.day.depot.lat]);
     const fit = () => m.getContainer().clientWidth > 0 && m.fitBounds(b, { padding: 36, duration: 0, maxZoom: 11 });
     fit();
@@ -143,7 +154,7 @@ export const RouteMap = memo(function RouteMap({
     return () => {
       m.off("stowline:refit", fit);
     };
-  }, [model, ready]);
+  }, [model, ready, truck]);
 
   // Markers (rebuilt when selection changes; there are at most 11).
   useEffect(() => {
@@ -154,7 +165,9 @@ export const RouteMap = memo(function RouteMap({
     const d = model.day.depot;
     markers.current.push(new maplibregl.Marker({ element: markerEl("DC", INK, false, d.label) }).setLngLat([d.lng, d.lat]).addTo(m));
     model.stops.forEach((s, i) => {
-      const el = markerEl(String(i + 1), stopColor(i), selectedStop === s.id, `Stop ${i + 1}: ${s.label}`, () => onSelect(s.id));
+      const t = model.truckOf.get(s.id) ?? 0;
+      const label = model.trucks.length > 1 ? `Stop ${i + 1} (truck ${t + 1}): ${s.label}` : `Stop ${i + 1}: ${s.label}`;
+      const el = markerEl(String(i + 1), stopColor(i), selectedStop === s.id, label, () => onSelect(s.id));
       markers.current.push(new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat]).addTo(m));
     });
   }, [model, ready, selectedStop, onSelect]);

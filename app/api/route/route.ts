@@ -13,6 +13,6 @@ export async function GET(request: NextRequest) {
   const seed = parseSeed(request.nextUrl.searchParams.get("day"));
   if (seed == null) return NextResponse.json({ error: "day must be a whole number from 1 to 999999999" }, { status: 400 });
   const day = generateDay(seed);
-  const plan = await planRoute(day.depot, day.stops);
+  const plan = await planRoute(day);
   return NextResponse.json(plan, { headers: { "Cache-Control": "public, max-age=300" } });
 }

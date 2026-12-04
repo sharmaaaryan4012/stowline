@@ -52,6 +52,34 @@ function BoxMesh({ p, color, opacity, current, fragile, highValue, L, W }: {
   );
 }
 
+/** Dunnage airbags (soft pale blocks) and the load bar across the open face, shown once the load is on. */
+function Securement({ model, L, W }: { model: Model; L: number; W: number }) {
+  const { airbags, loadBars } = model.plan.securement;
+  const door = loadBars.find((b) => b.afterStopId === null);
+  return (
+    <group>
+      {airbags.map((a, i) => (
+        <mesh
+          key={i}
+          geometry={unitBox}
+          position={[(a.x + a.l / 2) * S - (L * S) / 2, (a.z + a.h / 2) * S, (a.y + a.w / 2) * S - (W * S) / 2]}
+          scale={[Math.max(0.05, a.l * S - 0.04), a.h * S - 0.04, Math.max(0.05, a.w * S - 0.04)]}
+        >
+          {/* Bags on the open near side would hide the load, so they are drawn fainter. */}
+          <meshStandardMaterial color="#e6dfcf" transparent opacity={a.y + a.w >= W - 0.5 ? 0.18 : 0.5} depthWrite={false} roughness={1} />
+        </mesh>
+      ))}
+      {door
+        ? door.heights.map((h, i) => (
+            <mesh key={i} geometry={unitBox} position={[(door.x + 1) * S - (L * S) / 2, h * S, 0]} scale={[2 * S, 2 * S, W * S - 0.02]}>
+              <meshStandardMaterial color={INK} roughness={0.6} metalness={0.2} />
+            </mesh>
+          ))
+        : null}
+    </group>
+  );
+}
+
 function Shell({ L, W, H, roof }: { L: number; W: number; H: number; roof: boolean }) {
   const l = L * S;
   const w = W * S;
@@ -216,6 +244,7 @@ export const TrailerView = memo(function TrailerView({
             />
           );
         })}
+        {step >= model.plan.placements.length && model.plan.placements.length ? <Securement model={model} L={t.length} W={t.width} /> : null}
         <OrbitControls makeDefault target={[0, 3.5, 0]} enablePan={false} minDistance={12} maxDistance={160} maxPolarAngle={Math.PI / 2 - 0.05} />
         <TouchPolicy fills={!(coarse && scrollingLayout)} />
       </Canvas>
@@ -224,7 +253,7 @@ export const TrailerView = memo(function TrailerView({
         {focusIndex ? `Showing stop ${focusIndex}` : "All stops"} · door at right · {coarse ? "drag to turn, pinch to zoom" : "drag to orbit, scroll to zoom"}
       </p>
       <p className="pointer-events-none absolute bottom-2 left-2 right-2 bg-paper/90 px-2 py-1 font-mono text-[10.5px] text-ink-3 sm:right-auto">
-        Light band = fragile · light cross = high value · near wall cut away
+        Light band = fragile · light cross = high value · pale blocks = airbags · dark bars = load bar · near wall cut away
       </p>
     </div>
   );

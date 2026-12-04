@@ -25,9 +25,10 @@ const jsonLd = {
   codeRepository: REPO_URL,
   featureList: [
     "Seeded daily orders, shareable by URL",
-    "Stop order and truck route from openrouteservice (driving-hgv)",
-    "Multi-drop load order: each stop unloads without moving later freight",
-    "Support, stack-load, payload and centre of gravity checks",
+    "One or two trucks per day, each with its own stops and openrouteservice route (driving-hgv)",
+    "Wall-built multi-drop load: each stop unloads without moving later freight",
+    "Support, braced stacks, stack-load, payload and centre of gravity checks",
+    "Airbags and load bars placed for every load",
     "3D trailer, warehouse floor and route map on one timeline",
   ],
   author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
@@ -39,10 +40,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   const seed = parseSeed(params.day) ?? dateSeed(new Date());
   const rawStep = Array.isArray(params.step) ? params.step[0] : params.step;
   const step = rawStep && /^\d{1,4}$/.test(rawStep) ? Number(rawStep) : null;
+  const rawTruck = Array.isArray(params.truck) ? params.truck[0] : params.truck;
+  const truck = rawTruck === "2" ? 1 : 0;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Planner initialSeed={seed} initialStep={step} />
+      <Planner initialSeed={seed} initialStep={step} initialTruck={truck} />
       <SiteFooter />
     </>
   );
