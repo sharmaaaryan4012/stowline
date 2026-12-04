@@ -1,6 +1,6 @@
 # Stowline | Route-Aware Trailer Loading
 
-**Stowline** plans a delivery day the way a distribution centre has to: route first, then load. It generates a day of orders, decides whether the day needs one 53 ft dry van or two, gets each truck's stops and a truck-legal road route from openrouteservice, then packs each van in stable floor-to-ceiling walls so that at every stop, that stop's freight comes off through the door without moving anything for a later stop. Airbags and load bars show how the load is held in place. A warehouse floor view, a 3D trailer and the route map all play the same load sequence, box by box.
+**Stowline** plans a delivery day the way a distribution centre has to: route first, then load. It generates a day of orders, decides whether the day needs one 53 ft dry van or two, gets each truck's stops and a truck-legal road route from openrouteservice, then packs each van in stable floor-to-ceiling walls so that at every stop, that stop's freight comes off through the door without moving anything for a later stop. Airbags and load bars show how the load is held in place. The planner walks through it in four steps: Route, Cargo, Load (a 3D trailer or warehouse floor playing the load box by box) and Explain (the outcome, the rules and why each box went where it did).
 
 **[Preview](#preview)** · **[How it works](#how-it-works)** · **[Architecture](#architecture)** · **[Packing rules](#packing-rules)** · **[Local Development](#local-development)**
 
@@ -16,17 +16,32 @@ Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), s
 
 ## Preview
 
+Four steps, in the order the problem is solved: plan the route, check the cargo, load the trailer, explain the load.
+
 <table>
   <tr>
-    <td colspan="2"><img src="docs/screens/desktop-1440x900-ors.png" alt="Stowline on a desktop on a two-truck day: stops grouped by truck and both road routes on the map at left, trailer 2 fully loaded in walls with its load bar in the centre, the warehouse floor below it, load plan figures, how the load is secured and the load sequence at right" /></td>
+    <td align="center"><strong>1 Route</strong></td>
+    <td align="center"><strong>2 Cargo</strong></td>
   </tr>
   <tr>
-    <td align="center"><strong>Mid-load, step 120 of 188</strong></td>
+    <td width="50%"><img src="docs/screens/flow/desktop-1440x900-route.png" alt="Route step: a large road map of the day's stops with the delivery order beside it, and distance, drive time, stops and orders above" /></td>
+    <td width="50%"><img src="docs/screens/flow/desktop-1440x900-cargo.png" alt="Cargo step: space and weight gauges against one trailer, the verdict that the day fits in one truck, and the carton catalog drawn to scale with today's counts" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>3 Load</strong></td>
+    <td align="center"><strong>4 Explain</strong></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screens/flow/desktop-1440x900-load.png" alt="Load step: the 3D trailer at box 120 with playback controls under it, a card naming the current box, its stop and why it went there, and the legend" /></td>
+    <td width="50%"><img src="docs/screens/flow/desktop-1440x900-explain.png" alt="Explain step: outcome table (space, payload, centre of gravity, axle split, boxes loaded, limit) and the packing rules, each with a drawing and a link into the 3D view" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Two-truck day</strong></td>
     <td align="center"><strong>On a phone</strong></td>
   </tr>
   <tr>
-    <td width="60%"><img src="docs/screens/desktop-1440x900-mid-load.png" alt="The same day paused at step 120: stops 7 to 4 are loaded from the nose, the floor view shows the remaining boxes in their staging lanes" /></td>
-    <td width="40%" align="center"><img src="docs/screens/phone-390x844.png" alt="Stowline on a phone: trailer 2 of a two-truck day fills the screen above the playback dock and the Trailer, Floor, Load and Route tabs" width="300" /></td>
+    <td width="50%"><img src="docs/screens/flow/desktop-1440x900-two-trucks-route.png" alt="Route step on a two-truck day: both road routes on the map and the stops grouped by truck" /></td>
+    <td width="50%" align="center"><img src="docs/screens/flow/phone-390x844-load.png" alt="Load step on a phone: the 3D trailer, playback controls, and the current box card below" width="300" /></td>
   </tr>
 </table>
 
@@ -35,14 +50,14 @@ Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), s
 ## Key Features
 
 - **Route first**: stop order from openrouteservice's optimization endpoint (VROOM) with the `driving-hgv` profile, and the road polyline from openrouteservice directions with the tractor-trailer's length, width, height and weight as restrictions.
-- **One or two trucks**: when a day's freight is more than one van can carry at a practical fill (65% of the cube or 95% of the payload), openrouteservice optimization gets two vehicles with cube and weight capacities, so each truck has its own stops, road route and load plan. Without a routing key the stops are split by sweep angle from the depot under the same capacities. Trailer 1 / Trailer 2 tabs switch the 3D view, floor, sequence and figures; both routes show on the map in their own colours.
+- **One or two trucks**: when a day's freight is more than one van can carry at a practical fill (65% of the cube or 95% of the payload), openrouteservice optimization gets two vehicles with cube and weight capacities, so each truck has its own stops, road route and load plan. Without a routing key the stops are split by sweep angle from the depot under the same capacities. Truck 1 / Truck 2 tabs on the Load and Explain steps switch the 3D view, floor, sequence and figures; both routes show on the map in their own colours.
 - **Stable walls, no stop walls**: freight is loaded in walls across the full 100 in width, floor to ceiling, each tight against the nose or the wall before it. The last stop is loaded first, and at every stop no freight for a later stop sits on top of that stop's freight or between it and the door; an earlier stop's cartons may ride on top of a later stop's, so stops share walls instead of ending in one.
 - **Securement**: dunnage airbags in every gap of 3 to 18 in, a load bar across the open face that the driver moves up after each stop, and a plain-words note on how that meets the FMCSA cargo securement rules (49 CFR 393.100 to 393.136).
 - **Real constraints**: at least 75% base support, nothing stacked on fragile or high-value cartons, a stack-load limit per carton size passed down through every box underneath, the 45,000 lb payload limit, and a longitudinal centre of gravity kept in a 40% to 60% band.
-- **One timeline, three views**: the warehouse floor (SVG, a lift carries each box from its staging lane to the dock and a placement robot sets it), the 3D trailer (three.js) and the step list all follow the same step index. Play, pause, step, scrub, or click any box in the sequence.
-- **Map**: MapLibre GL with an OpenFreeMap basemap, the depot, numbered stops and the road route. Selecting a stop highlights its freight on the floor and in the trailer.
-- **Built for every screen**: on phones and small tablets one view fills the screen (Trailer, Floor, Load, Route) above a thumb-reach playback dock; two columns on 1024 px tablets; three columns from 1280 px. The 3D view frames the whole trailer for any screen shape, takes one-finger orbit and pinch zoom, and lets the page scroll where it needs to. Keyboard: Space plays or pauses, arrow keys step, Home and End jump.
-- **Nothing hidden**: boxes that still do not fit are listed as left at the dock, and the Load plan panel says which limit bound first, cube or payload.
+- **Four guided steps**: Route (the map is the hero, with the delivery order beside it), Cargo (carton catalog drawn to scale, space and weight against one trailer, and the one-or-two-truck decision with its reason), Load (3D trailer or warehouse floor on one timeline, a card for the current box with the rule that put it there, and a legend), Explain (outcome, the rules in plain language with links into the 3D view, securement, and a searchable load sequence). The URL keeps the day, step, box and truck, so any view can be shared.
+- **Map**: MapLibre GL with an OpenFreeMap basemap, the depot, numbered stops and the road route. Selecting a stop highlights its freight in the trailer.
+- **Built for every screen**: checked on 13 device sizes from a 320 px phone to a 1920 px desktop, with no sideways scrolling and 44 px touch targets. The 3D view frames the whole trailer for any screen shape. With a keyboard, Space plays or pauses, arrow keys step, Home and End jump; each playback button shows its shortcut on hover.
+- **Nothing hidden**: boxes that still do not fit are listed as left at the dock, and the Explain step says which limit bound first, space or payload.
 - **Never breaks without a key**: with no routing key, or if openrouteservice fails, the app falls back to nearest neighbour plus 2-opt over straight-line distances and says so on screen.
 
 ---
@@ -159,15 +174,17 @@ stowline/
 │   ├── not-found.tsx            # Custom 404
 │   └── sitemap.ts, robots.ts
 ├── components/
-│   ├── planner.tsx              # Shared timeline state for every view
+│   ├── planner.tsx              # Flow shell: day, timeline and URL state
+│   ├── steps/                   # route-, cargo-, load- and explain-step.tsx
 │   ├── floor-view.tsx           # Warehouse floor, lift and placement robot (SVG)
 │   ├── trailer-view.tsx         # 3D trailer (three.js)
 │   ├── route-map.tsx            # MapLibre map
-│   └── timeline.tsx, step-list.tsx, stop-list.tsx, stats-panel.tsx
+│   └── flow-ui.tsx, legend.tsx, carton-iso.tsx, timeline.tsx, stop-list.tsx
 ├── lib/
 │   ├── rng.ts                   # mulberry32 and seed parsing
 │   ├── generate.ts              # One day of stops, orders and boxes
 │   ├── dispatch.ts              # One truck or two, capacity split, cache key
+│   ├── flow.ts, reasons.ts      # Step URLs; why each box went where it did
 │   ├── data/                    # Carton catalog, depot and location pool
 │   ├── packing/                 # Packer, securement, trailer spec, tests
 │   └── route/                   # openrouteservice client, cache, fallback, tests

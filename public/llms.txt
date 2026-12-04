@@ -1,6 +1,6 @@
 # Stowline
 
-> Stowline is a free, route-aware trailer loading planner. It generates a day of delivery orders, sends one or two trucks, plans each truck's stops and a truck-legal road route with openrouteservice, then loads each 53 ft dry van in stable walls, last in, first out, so each stop's freight is at the door when the truck arrives. Airbags and load bars show how the load is held. A 3D trailer, a warehouse floor and the route map replay the load box by box.
+> Stowline is a free, route-aware trailer loading planner. It generates a day of delivery orders, sends one or two trucks, plans each truck's stops and a truck-legal road route with openrouteservice, then loads each 53 ft dry van in stable walls, last in, first out, so each stop's freight is at the door when the truck arrives. Airbags and load bars show how the load is held. It walks through four steps: Route, Cargo, Load (a 3D trailer replaying the load box by box) and Explain (the outcome and why each box went where it did).
 
 Live at https://stowline.saaryan.com/. Free, no sign-up, English. Designed and built by Aaryan Sharma (https://www.saaryan.com). Orders, customers and locations are generated from a seed and are not real; it is a demonstration, not a dispatch or load securement tool.
 

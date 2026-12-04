@@ -3,12 +3,11 @@
 > Stowline is a free, route-aware trailer loading planner at https://stowline.saaryan.com/. Route first, then load: it decides whether the day needs one truck or two, plans each truck's stop order and a truck-legal road route, then packs each 53 ft dry van in stable walls so every stop's freight is at the door when the truck gets there. Designed and built by Aaryan Sharma (https://www.saaryan.com). Source: https://github.com/sharmaaaryan4012/stowline
 
 ## What you see
-- Route: the depot (a distribution centre in Maplewood, Minnesota), numbered stops in delivery order grouped by truck, each truck's road distance, driving time and cube used, and each stop's orders, boxes and weight.
-- Map: MapLibre GL with the OpenFreeMap basemap, the depot, numbered stops and one road route per truck, each in its own colour. Selecting a stop highlights its freight everywhere else.
-- Trailer: a 3D cut-away 53 ft dry van. Boxes appear in load order, coloured by stop. Fragile cartons carry a light band, high-value cartons a light cross. Buttons hide the roof or x-ray to the stop being loaded. Once loaded, airbags show as light blocks in the gaps and the load bar as a dark bar across the open face. On two-truck days, Trailer 1 / Trailer 2 tabs switch the trailer, floor, sequence and figures.
-- Warehouse floor: one staging lane per stop. A lift carries each box from its lane to the dock door and a placement robot sets it in the trailer.
-- Load plan: cube used, payload used, centre of gravity, kingpin and tandem split, boxes loaded, anything left at the dock, and how the load is secured.
-- Load sequence: every box in the order it is loaded. Play, pause, step, scrub or click any step; all views follow.
+Four steps, with a step bar always on screen. The URL keeps the day, step, box and truck (?day=20261203&step=route|cargo|load|explain&t=120&truck=2).
+1. Route: a large map (MapLibre GL, OpenFreeMap basemap) with the depot (a distribution centre in Maplewood, Minnesota), numbered stops and one road route per truck, each in its own colour. Beside it, the stops in delivery order grouped by truck, with each stop's boxes and weight. Above it: distance, drive time, stops, orders and the routing source.
+2. Cargo: the day's cartons against one 53 ft trailer: space and weight gauges with the planned limits (65% of space, 95% of payload), the decision (fits in 1 truck, or needs 2 trucks and why), the carton catalog drawn to scale with today's counts and weights, and a per-stop breakdown with fragile and high-value counts.
+3. Load: a 3D cut-away 53 ft dry van (or the warehouse floor, where a lift and a placement robot move each box from its staging lane) playing the load box by box, with play, step and scrub controls. A card names the current box, its stop, weight and size, and the rule that put it there. A legend explains the stop colours, the fragile band, the high-value cross, airbags, the load bar and the cut-away wall. On two-truck days, Truck 1 / Truck 2 tabs switch trucks.
+4. Explain: the outcome (space used, payload, centre of gravity, axle split, boxes loaded, the limiting factor), the packing rules in plain language with links to an example in the 3D view, how the load is secured, and the full load sequence, searchable, with the reason for each box.
 
 ## How a day is built
 1. A seed (default: today's date in US Central time, for example 20261203) feeds a mulberry32 random number generator. The same seed always gives the same day.
