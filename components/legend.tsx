@@ -65,7 +65,7 @@ export function Legend({
                       <span className="flex h-5 w-5 shrink-0 items-center justify-center font-mono text-[10px] text-paper" style={{ background: stopColor(i) }}>
                         {i + 1}
                       </span>
-                      <span className="min-w-0 truncate">{s.label}</span>
+                      <span className="min-w-0 py-1">{s.label}</span>
                     </button>
                   </li>
                 );

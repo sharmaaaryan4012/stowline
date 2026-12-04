@@ -58,10 +58,10 @@ export function Timeline({
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-2 sm:px-3">
         <div className="flex items-center gap-1 lg:gap-1.5">
-          <button type="button" className={btn} onClick={() => onGoTo(0)} disabled={disabled || step === 0} aria-label="Go to empty trailer" aria-keyshortcuts="Home">
+          <button type="button" className={btn} onClick={() => onGoTo(0)} disabled={disabled || step === 0} aria-label="Go to empty trailer" aria-keyshortcuts="Home" data-tip="Empty trailer  (Home)">
             <Glyph kind="start" />
           </button>
-          <button type="button" className={btn} onClick={() => onGoTo(step - 1)} disabled={disabled || step === 0} aria-label="Step back" aria-keyshortcuts="ArrowLeft">
+          <button type="button" className={btn} onClick={() => onGoTo(step - 1)} disabled={disabled || step === 0} aria-label="Step back" aria-keyshortcuts="ArrowLeft" data-tip="Previous box  (Left arrow)">
             <Glyph kind="back" />
           </button>
           <button
@@ -71,13 +71,14 @@ export function Timeline({
             disabled={disabled || total === 0}
             aria-label={playing ? "Pause" : step >= total ? "Replay load from empty" : "Play"}
             aria-keyshortcuts="Space"
+            data-tip={playing ? "Pause  (Space)" : "Play  (Space)"}
           >
             <Glyph kind={playing ? "pause" : "play"} />
           </button>
-          <button type="button" className={btn} onClick={() => onGoTo(step + 1)} disabled={disabled || step >= total} aria-label="Step forward" aria-keyshortcuts="ArrowRight">
+          <button type="button" className={btn} onClick={() => onGoTo(step + 1)} disabled={disabled || step >= total} aria-label="Step forward" aria-keyshortcuts="ArrowRight" data-tip="Next box  (Right arrow)">
             <Glyph kind="fwd" />
           </button>
-          <button type="button" className={btn} onClick={() => onGoTo(total)} disabled={disabled || step >= total} aria-label="Go to fully loaded" aria-keyshortcuts="End">
+          <button type="button" className={btn} onClick={() => onGoTo(total)} disabled={disabled || step >= total} aria-label="Go to fully loaded" aria-keyshortcuts="End" data-tip="Full trailer  (End)">
             <Glyph kind="end" />
           </button>
         </div>

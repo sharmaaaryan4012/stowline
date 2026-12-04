@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 
-import { cartonLabel, ftIn, kg, lb, pct, type DayModel, type Model } from "@/lib/model";
+import { cartonLabel, ftIn, kg, pct, type DayModel, type Model } from "@/lib/model";
 import { stopColor } from "@/lib/palette";
 import { RULE_LABEL, RULES, ruleExamples, type Reason } from "@/lib/reasons";
 
@@ -15,15 +15,15 @@ function Outcomes({ model }: { model: Model }) {
   const t = plan.trailer;
   const overflowKg = plan.overflow.reduce((s, o) => s + (model.boxById.get(o.boxId)?.weight ?? 0), 0);
   const rows: Array<{ label: string; value: string; note: string; warn?: boolean }> = [
-    { label: "Space used", value: pct(plan.volumeUtil), note: `of the ${t.length} x ${t.width} x ${t.height} in interior` },
-    { label: "Payload", value: pct(plan.weightUtil), note: `${kg(plan.totalWeightKg)} · ${lb(plan.totalWeightKg)}` },
+    { label: "Space used", value: pct(plan.volumeUtil), note: "of the 53 ft trailer's interior" },
+    { label: "Payload", value: pct(plan.weightUtil), note: `${kg(plan.totalWeightKg)} of ${kg(t.maxPayloadKg)} legal payload` },
     {
       label: "Centre of gravity",
       value: ftIn(plan.cogX),
-      note: `from the nose, ${pct(plan.cogFraction)} of the length, ${plan.cogInBand ? "inside" : "outside"} the 40 to 60% band`,
+      note: `from the nose (${pct(plan.cogFraction)} of the length); safe range 40 to 60%`,
       warn: !plan.cogInBand,
     },
-    { label: "Axle split", value: `${pct(1 - plan.tandemShare)} / ${pct(plan.tandemShare)}`, note: "of the cargo weight on the kingpin / trailer tandems" },
+    { label: "Axle split", value: `${pct(1 - plan.tandemShare)} / ${pct(plan.tandemShare)}`, note: "cargo weight on the front / rear axles" },
     {
       label: "Boxes loaded",
       value: `${plan.placements.length} / ${plan.placements.length + plan.overflow.length}`,
@@ -31,11 +31,11 @@ function Outcomes({ model }: { model: Model }) {
       warn: plan.overflow.length > 0,
     },
     {
-      label: "Binding limit",
-      value: plan.binding === "payload" ? "Payload" : plan.binding === "space" ? "Space" : "None",
+      label: "Limited by",
+      value: plan.binding === "payload" ? "Payload" : plan.binding === "space" ? "Space" : "Nothing",
       note:
         plan.binding === "payload"
-          ? "weight ran out before space"
+          ? "weight ran out before space did"
           : plan.binding === "space"
             ? "no reachable slot was left"
             : model.truckCount > 1
@@ -97,7 +97,7 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
         const box = model.boxById.get(p.boxId)!;
         const si = model.stopIndex.get(p.stopId) ?? 0;
         const tag = box.fragile ? "fragile" : box.highValue ? "high value" : "";
-        const where = `${ftIn(p.x)} from nose, ${p.z > 0 ? `${p.z} in up` : "floor"}`;
+        const where = `${ftIn(p.x)} from nose, ${p.z > 0 ? `${p.z} in up` : "on floor"}`;
         const r = reasons[i];
         return { i, p, box, si, tag, where, r, hay: `${i + 1} ${box.id} ${cartonLabel(box)} ${tag} stop ${si + 1} ${RULE_LABEL[r.rule]} ${r.text}`.toLowerCase() };
       }),
@@ -123,7 +123,7 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
         </p>
       </div>
       <div className="mt-3 border-t border-rule">
-        <div className="hidden grid-cols-[48px_150px_64px_150px_minmax(0,1fr)] gap-x-3 border-b border-rule py-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3 md:grid" aria-hidden="true">
+        <div className="hidden grid-cols-[48px_190px_56px_150px_minmax(0,1fr)] gap-x-3 border-b border-rule py-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3 md:grid" aria-hidden="true">
           <span>#</span>
           <span>Box</span>
           <span>Stop</span>
@@ -136,14 +136,15 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
               <button
                 type="button"
                 onClick={() => onOpen(i + 1)}
-                className="grid w-full grid-cols-[40px_minmax(0,1fr)] gap-x-3 py-2 text-left hover:bg-paper-2 md:grid-cols-[48px_150px_64px_150px_minmax(0,1fr)]"
+                className="grid w-full grid-cols-[40px_minmax(0,1fr)] gap-x-3 py-2 text-left hover:bg-paper-2 md:grid-cols-[48px_190px_56px_150px_minmax(0,1fr)]"
                 aria-label={`Box ${i + 1}, ${box.id}: open it in the 3D trailer`}
               >
                 <span className="font-mono text-xs text-ink-3">{String(i + 1).padStart(3, "0")}</span>
                 <span className="min-w-0 text-sm">
-                  {box.id} <span className="text-ink-2">{cartonLabel(box).replace(" carton", "")}</span>
+                  {cartonLabel(box)}
+                  {tag ? <span className="text-ink-2">, {tag}</span> : null}
                   <span className="block font-mono text-[11px] text-ink-3">
-                    {box.weight} kg{tag ? ` · ${tag}` : ""}
+                    {Math.round(box.weight)} kg · {box.id}
                   </span>
                 </span>
                 <span className="col-start-2 flex items-center gap-1.5 font-mono text-xs text-ink-2 md:col-start-auto md:items-start">
@@ -153,7 +154,7 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
                 </span>
                 <span className="hidden font-mono text-xs text-ink-2 md:block">{where}</span>
                 <span className="col-start-2 min-w-0 text-sm text-ink-2 md:col-start-auto">
-                  <span className="mr-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink">{RULE_LABEL[r.rule]}</span>
+                  <span className="font-medium text-ink">{RULE_LABEL[r.rule]}.</span>{" "}
                   {r.text}
                 </span>
               </button>
@@ -170,7 +171,7 @@ function SequenceTable({ model, reasons, onOpen }: { model: Model; reasons: Reas
                 const si = model.stopIndex.get(o.stopId) ?? 0;
                 return (
                   <li key={o.boxId} className="font-mono text-[11px] text-ink-2">
-                    {box.id} · stop {si + 1} · {box.weight} kg · {o.reason === "payload" ? "over payload" : "no room"}
+                    {cartonLabel(box)} for stop {si + 1}, {Math.round(box.weight)} kg: {o.reason === "payload" ? "over payload" : "no room"}
                   </li>
                 );
               })}

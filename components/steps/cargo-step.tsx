@@ -84,7 +84,7 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
     <div className="mx-auto max-w-[1100px] pb-8">
       <StepHead
         title="Cargo"
-        lead={day && data ? `${day.day.boxes.length} cartons in ${day.day.orders.length} orders, ${kg(data.weight)}. Checked against a 53 ft dry van before packing.` : "Counting the day's cartons"}
+        lead={day && data ? `${day.day.boxes.length} cartons, ${kg(data.weight)}, checked against a 53 ft dry van before packing.` : "Counting the day's cartons"}
         onBack={onBack}
         next="Pack the trailer"
         onNext={day ? onNext : undefined}
@@ -100,8 +100,8 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
           <Section title="Does it fit?">
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="space-y-4">
-                <Gauge label="Space" value={data.cubeShare} plan={PLAN_CUBE_SHARE} detail={`${cuFt(data.cube)} of cartons in ${cuFt(TRAILER_CUBE)}`} />
-                <Gauge label="Weight" value={data.kgShare} plan={PLAN_PAYLOAD_SHARE} detail={`${kg(data.weight)} of ${kg(T.maxPayloadKg)} legal payload`} />
+                <Gauge label="Space" value={data.cubeShare} plan={PLAN_CUBE_SHARE} detail={`${Math.round(data.cube / 1728).toLocaleString("en-US")} of ${cuFt(TRAILER_CUBE)}`} />
+                <Gauge label="Weight" value={data.kgShare} plan={PLAN_PAYLOAD_SHARE} detail={`${kg(data.weight)} of ${kg(T.maxPayloadKg)}`} />
               </div>
               <div className="border border-rule bg-paper-2 p-4" role="status">
                 <p className="text-lg font-semibold">{verdict}</p>
@@ -114,7 +114,7 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
                       return (
                         <li key={m.truck} className="flex items-center gap-2">
                           <span className="h-0.5 w-4 shrink-0" style={{ background: TRUCK_COLORS[m.truck] }} aria-hidden="true" />
-                          Truck {m.truck + 1}: {m.stops.length} stops · {pct(c / TRAILER_CUBE)} space · {pct(w / T.maxPayloadKg)} weight
+                          Truck {m.truck + 1}: {m.stops.length} stops, {pct(c / TRAILER_CUBE)} of space, {pct(w / T.maxPayloadKg)} of weight
                         </li>
                       );
                     })}
@@ -175,7 +175,7 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
                     {s.i + 1}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate">{s.stop.label}</span>
+                    <span className="block">{s.stop.label}</span>
                     <span className="block font-mono text-[11px] text-ink-3">
                       {trucks > 1 ? `truck ${s.truck + 1} · ` : ""}
                       {s.boxes} boxes · {kg(s.kg)}

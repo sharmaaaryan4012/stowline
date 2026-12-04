@@ -26,6 +26,8 @@ function BoxCaption({ model, step, reasons }: { model: Model; step: number; reas
   const r = p ? reasons[step - 1] : null;
   const si = p ? (model.stopIndex.get(p.stopId) ?? 0) : 0;
   const stop = p ? model.stops.find((s) => s.id === p.stopId) : null;
+  // Stop labels read "Customer 19 · White Bear Lake": show the town first, the customer under it.
+  const [customer, place] = stop?.label.includes(" · ") ? stop.label.split(" · ") : ["", stop?.label ?? ""];
   return (
     <section aria-label="Current box" className="border border-rule p-3" aria-live="polite">
       <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">
@@ -34,19 +36,33 @@ function BoxCaption({ model, step, reasons }: { model: Model; step: number; reas
       {p && box && r ? (
         <>
           <p className="mt-1 text-[15px] font-medium leading-snug">
-            {box.id} · {cartonLabel(box)}
-            {box.fragile ? " · fragile" : box.highValue ? " · high value" : ""}
+            {cartonLabel(box)}
+            {box.fragile ? ", fragile" : box.highValue ? ", high value" : ""}
           </p>
-          <p className="mt-1 flex items-center gap-2 text-sm text-ink-2">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center font-mono text-[10px] text-paper" style={{ background: stopColor(si) }} aria-hidden="true">
-              {si + 1}
-            </span>
-            <span className="min-w-0 truncate">
-              Stop {si + 1} · {stop?.label} · {box.weight} kg
-            </span>
+          <dl className="mt-2 grid grid-cols-[64px_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-sm">
+            <dt className="text-ink-3">Stop</dt>
+            <dd className="flex min-w-0 items-start gap-2">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center font-mono text-[10px] text-paper" style={{ background: stopColor(si) }} aria-hidden="true">
+                {si + 1}
+              </span>
+              <span className="min-w-0">
+                {place}
+                {customer ? <span className="block text-xs text-ink-3">{customer}</span> : null}
+              </span>
+            </dd>
+            <dt className="text-ink-3">Weight</dt>
+            <dd>{Math.round(box.weight)} kg</dd>
+            <dt className="text-ink-3">Size</dt>
+            <dd>
+              {box.l} x {box.w} x {box.h} in
+            </dd>
+            <dt className="text-ink-3">Label</dt>
+            <dd className="font-mono text-xs leading-5 text-ink-2">{box.id}</dd>
+          </dl>
+          <p className="mt-3 border-t border-rule pt-3 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">Why here</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink">
+            <span className="font-medium">{RULE_LABEL[r.rule]}.</span> {r.text}
           </p>
-          <p className="mt-3 inline-block border border-ink px-1.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em]">{RULE_LABEL[r.rule]}</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink">{r.text}</p>
         </>
       ) : (
         <p className="mt-1 text-sm text-ink-2">Empty trailer. Press play, or step forward, to load the first box.</p>
@@ -143,7 +159,6 @@ export function LoadStep({
             )}
           </div>
           <Timeline model={model} step={step} total={total} playing={playing} speed={speed} onSpeed={onSpeed} onTogglePlay={onTogglePlay} onGoTo={onGoTo} />
-          <p className="mt-1.5 hidden font-mono text-[11px] text-ink-3 lg:block">Keys: Space play or pause · arrows step · Home empty · End full</p>
         </div>
 
         <div className="flex min-w-0 flex-col gap-3">

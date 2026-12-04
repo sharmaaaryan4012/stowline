@@ -33,7 +33,7 @@ export function RouteStep({
   const routing = day?.routing;
   const km = day ? day.trucks.reduce((s, m) => s + m.route.distanceKm, 0) : 0;
   const minutes = day && day.trucks.every((m) => m.route.durationMin != null) ? day.trucks.reduce((s, m) => s + (m.route.durationMin ?? 0), 0) : null;
-  const source = routing?.source === "approximate" ? "straight-line estimate" : routing?.source === "cache" ? "openrouteservice, cached" : "openrouteservice";
+  const source = routing?.source === "approximate" ? "estimate" : "openrouteservice";
 
   const lead = !day
     ? "Planning the route"
@@ -47,18 +47,25 @@ export function RouteStep({
     <div className="flex flex-col lg:h-[calc(100dvh-101px-env(safe-area-inset-top))] lg:min-h-[560px]">
       <StepHead title="Route" lead={<span className={routing?.note ? "text-warn" : undefined}>{lead}</span>} next="Next: Cargo" onNext={day ? onNext : undefined} />
 
-      <p className="mb-2 font-mono text-xs text-ink-2" aria-live="polite">
-        {day ? (
-          <>
-            {(Math.round(km * 10) / 10).toLocaleString("en-US")} km
-            {minutes != null ? ` · ${hm(minutes)} driving` : ""} · {day.stops.length} stops · {day.day.orders.length} orders
-            {multi ? ` · 2 trucks` : ""}
-            <span className="text-ink-3"> · {source}</span>
-          </>
-        ) : (
-          <span className="inline-block h-4 w-72 max-w-full align-middle skeleton" />
-        )}
-      </p>
+      {day ? (
+        <dl className="mb-3 flex flex-wrap gap-x-6 gap-y-1">
+          {[
+            ["Distance", `${Math.round(km).toLocaleString("en-US")} km`],
+            ...(minutes != null ? [["Drive time", hm(minutes)]] : []),
+            ["Stops", String(day.stops.length)],
+            ["Orders", String(day.day.orders.length)],
+            ...(multi ? [["Trucks", "2"]] : []),
+            ["Routing", source],
+          ].map(([k, v]) => (
+            <div key={k} className="flex items-baseline gap-1.5">
+              <dt className="text-xs text-ink-3">{k}</dt>
+              <dd className="font-mono text-sm text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <div className="mb-3 h-5 w-72 max-w-full skeleton" />
+      )}
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 pb-3 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="relative h-[58dvh] min-h-[280px] border border-rule lg:h-auto">

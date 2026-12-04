@@ -165,3 +165,26 @@ input[type="range"] {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Hover hint for icon buttons (with a mouse): what the button does and its keyboard shortcut. */
+@media (hover: hover) and (pointer: fine) {
+  [data-tip] {
+    position: relative;
+  }
+  [data-tip]:hover::before,
+  [data-tip]:focus-visible::before {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    white-space: pre;
+    padding: 4px 8px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 400 11px/1.3 var(--font-plex-sans), system-ui, sans-serif;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+}

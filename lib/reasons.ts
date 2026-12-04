@@ -86,26 +86,26 @@ export function explainPlacements(model: Model): Reason[] {
         rule: "stop-order",
         text:
           r === deliveries - 1
-            ? `First box for stop ${stopNo}. It is the last delivery, so its freight goes in first, at the nose.`
-            : `First box for stop ${stopNo}, the ${ordinal(r + 1)} of ${deliveries} deliveries. It goes in after every stop delivered later, so it sits nearer the door and comes off without moving them.`,
+            ? `Stop ${stopNo} is the last delivery, so its freight goes in first, at the nose.`
+            : `Stop ${stopNo} is the ${ordinal(r + 1)} of ${deliveries} deliveries. It goes in after the later stops, so it sits nearer the door and comes off without moving them.`,
       };
 
     if (box.fragile || box.highValue)
       return {
         rule: "delicate-top",
-        text: `${box.fragile ? "Fragile" : "High value"}: loaded after the stop's sturdy cartons, ${p.z > 0 ? `on top at ${p.z} in up,` : "on the floor,"} and nothing is stacked on it.`,
+        text: `${box.fragile ? "Fragile" : "High value"}, so it goes in after the stop's sturdy cartons, ${p.z > 0 ? "on top" : "on the floor"}, and nothing is stacked on it.`,
       };
 
     if (p.z > 0)
       return {
         rule: "stacked",
-        text: `Stacked ${p.z} in up on ${p.restsOn.length === 1 ? p.restsOn[0] : `${p.restsOn.length} boxes`}, with ${pct(p.support)} of its base supported and within what the boxes below can carry.`,
+        text: `Stacked ${p.z} in off the floor. ${p.support >= 0.995 ? "Its whole base is" : `${pct(p.support)} of its base is`} supported and the boxes below can carry its weight.`,
       };
 
     if (p.weight >= heavyKg)
       return {
         rule: "heavy-low",
-        text: `Heavy at ${p.weight} kg, so it goes on the floor, where the weight stays low and it can carry the boxes above.`,
+        text: `Heavy (${Math.round(p.weight)} kg), so it stays on the floor, keeps the weight low and carries the boxes above.`,
       };
 
     const atWall = p.y < 0.5 || p.y + p.w > W - 0.5;

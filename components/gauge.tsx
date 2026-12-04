@@ -20,8 +20,8 @@ export function Gauge({ label, value, plan, detail }: { label: string; value: nu
         {max > 1 ? <div className="absolute -inset-y-1 w-px bg-ink-3" style={{ left: at(1) }} aria-hidden="true" /> : null}
       </div>
       <p className="mt-1 text-xs text-ink-3">
-        {detail} · plan to {pct(plan)}
-        {max > 1 ? " · grey tick = one full trailer" : ""}
+        {detail}. Tick: planned limit, {pct(plan)}
+        {max > 1 ? "; grey tick: one full trailer" : ""}
       </p>
     </div>
   );
