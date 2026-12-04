@@ -2,7 +2,7 @@
 
 import { Edges, OrbitControls } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useSyncExternalStore } from "react";
 import * as THREE from "three";
 
 import type { Model } from "@/lib/model";
@@ -87,30 +87,79 @@ function Shell({ L, W, H, roof }: { L: number; W: number; H: number; roof: boole
   );
 }
 
-/** Pull the camera back on narrow (portrait) canvases so the whole trailer stays in frame. */
-function CameraFit() {
-  const { camera, size, invalidate } = useThree();
+/**
+ * Frame the whole trailer for any canvas shape. Tall canvases look down the length from the door end,
+ * wide short ones look more from the side; the distance is then solved so every corner of the trailer
+ * lands inside the view with a margin.
+ */
+function CameraFit({ L, W, H }: { L: number; W: number; H: number }) {
+  const { camera, size, invalidate, controls } = useThree();
   useEffect(() => {
     const aspect = size.width / Math.max(1, size.height);
-    const k = aspect >= 1.6 ? 1 : Math.min(2.2, 1.6 / aspect);
-    camera.position.set(30 * k, 22 * k, 34 * k);
-    camera.lookAt(0, 3.5, 0);
+    const tall = new THREE.Vector3(44, 30, 18).normalize();
+    const mid = new THREE.Vector3(30, 22, 34).normalize();
+    const wide = new THREE.Vector3(14, 13, 40).normalize();
+    const dir =
+      aspect < 1.4
+        ? tall.clone().lerp(mid, THREE.MathUtils.smoothstep(aspect, 0.7, 1.4)).normalize()
+        : mid.clone().lerp(wide, THREE.MathUtils.smoothstep(aspect, 1.6, 3.2)).normalize();
+    const target = new THREE.Vector3(0, (H * S) / 2 - 1, 0);
+    const l = (L * S) / 2;
+    const w = (W * S) / 2;
+    const h = H * S;
+    const corners: THREE.Vector3[] = [];
+    for (const x of [-l, l]) for (const y of [0, h]) for (const z of [-w, w]) corners.push(new THREE.Vector3(x, y, z));
+
+    let dist = 60;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < 6; i++) {
+      camera.position.copy(target).addScaledVector(dir, dist);
+      camera.lookAt(target);
+      camera.updateMatrixWorld();
+      (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
+      let m = 0;
+      for (const c of corners) {
+        v.copy(c).project(camera);
+        m = Math.max(m, Math.abs(v.x), Math.abs(v.y));
+      }
+      dist *= m / 0.86;
+    }
+    camera.position.copy(target).addScaledVector(dir, dist);
+    camera.lookAt(target);
+    const oc = controls as unknown as { target?: THREE.Vector3; update?: () => void } | null;
+    if (oc?.target) {
+      oc.target.copy(target);
+      oc.update?.();
+    }
     invalidate();
-  }, [camera, size.width, size.height, invalidate]);
+  }, [camera, size.width, size.height, invalidate, controls, L, W, H]);
   return null;
 }
 
-function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`h-11 rounded-sm border px-3 font-mono text-[11px] uppercase tracking-[0.06em] xl:h-8 ${on ? "border-ink bg-ink text-paper" : "border-rule bg-paper text-ink-2 hover:bg-paper-2"}`}
-    >
-      {children}
-    </button>
+function useMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
   );
+}
+
+/**
+ * OrbitControls sets touch-action: none, which traps page scrolling. When the page scrolls
+ * (two-column tablets), allow vertical panning so a vertical swipe scrolls the page and a
+ * horizontal drag still orbits. When the trailer fills the screen, keep every gesture.
+ */
+function TouchPolicy({ fills }: { fills: boolean }) {
+  // OrbitControls listens on the element R3F connects events to (the canvas wrapper), not the canvas itself.
+  const target = useThree((st) => (st.events.connected as HTMLElement | undefined) ?? st.gl.domElement);
+  useEffect(() => {
+    target.style.setProperty("touch-action", fills ? "none" : "pan-y");
+  }, [target, fills]);
+  return null;
 }
 
 export const TrailerView = memo(function TrailerView({
@@ -118,14 +167,18 @@ export const TrailerView = memo(function TrailerView({
   step,
   selectedStop,
   activeStop,
+  roof,
+  xray,
 }: {
   model: Model;
   step: number;
   selectedStop: string | null;
   activeStop: string | null;
+  roof: boolean;
+  xray: boolean;
 }) {
-  const [roof, setRoof] = useState(false);
-  const [xray, setXray] = useState(false);
+  const coarse = useMedia("(pointer: coarse)");
+  const scrollingLayout = useMedia("(min-width: 1024px) and (max-width: 1279.98px)");
   const t = model.plan.trailer;
   const focus = selectedStop ?? (xray ? activeStop : null);
   const focusIndex = focus ? (model.stopIndex.get(focus) ?? 0) + 1 : null;
@@ -134,7 +187,7 @@ export const TrailerView = memo(function TrailerView({
     <div className="relative h-full w-full bg-paper">
       <Canvas
         frameloop="demand"
-        dpr={[1, 2]}
+        dpr={coarse ? [1, 1.5] : [1, 2]}
         camera={{ position: [30, 22, 34], fov: 34, near: 0.5, far: 400 }}
         gl={{ antialias: true, preserveDrawingBuffer: true }}
         aria-label="3D view of the trailer interior"
@@ -143,7 +196,7 @@ export const TrailerView = memo(function TrailerView({
         <ambientLight intensity={1.6} />
         <directionalLight position={[20, 40, 25]} intensity={1.4} />
         <directionalLight position={[-30, 20, -20]} intensity={0.5} />
-        <CameraFit />
+        <CameraFit L={t.length} W={t.width} H={t.height} />
         <Shell L={t.length} W={t.width} H={t.height} roof={roof} />
         {model.plan.placements.slice(0, step).map((p, i) => {
           const box = model.boxById.get(p.boxId)!;
@@ -163,23 +216,14 @@ export const TrailerView = memo(function TrailerView({
             />
           );
         })}
-        <OrbitControls makeDefault target={[0, 3.5, 0]} enablePan={false} minDistance={12} maxDistance={110} maxPolarAngle={Math.PI / 2 - 0.05} />
+        <OrbitControls makeDefault target={[0, 3.5, 0]} enablePan={false} minDistance={12} maxDistance={160} maxPolarAngle={Math.PI / 2 - 0.05} />
+        <TouchPolicy fills={!(coarse && scrollingLayout)} />
       </Canvas>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-2">
-        <p className="pointer-events-auto bg-paper/90 px-2 py-1 font-mono text-[11px] text-ink-2">
-          {focusIndex ? `Showing stop ${focusIndex}` : "All stops"} · door at right · drag to orbit
-        </p>
-        <div className="pointer-events-auto flex gap-1.5">
-          <Toggle on={!roof} onClick={() => setRoof((v) => !v)}>
-            Hide roof
-          </Toggle>
-          <Toggle on={xray} onClick={() => setXray((v) => !v)}>
-            X-ray to current stop
-          </Toggle>
-        </div>
-      </div>
-      <p className="pointer-events-none absolute bottom-2 left-2 bg-paper/90 px-2 py-1 font-mono text-[10.5px] text-ink-3">
+      <p className="pointer-events-none absolute left-2 top-2 bg-paper/90 px-2 py-1 font-mono text-[11px] text-ink-2">
+        {focusIndex ? `Showing stop ${focusIndex}` : "All stops"} · door at right · {coarse ? "drag to turn, pinch to zoom" : "drag to orbit, scroll to zoom"}
+      </p>
+      <p className="pointer-events-none absolute bottom-2 left-2 right-2 bg-paper/90 px-2 py-1 font-mono text-[10.5px] text-ink-3 sm:right-auto">
         Light band = fragile · light cross = high value · near wall cut away
       </p>
     </div>

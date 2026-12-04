@@ -26,7 +26,7 @@ Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), s
   </tr>
   <tr>
     <td width="60%"><img src="docs/screens/desktop-1440x900-mid-load.png" alt="The same day paused at step 120: stops 7 to 4 are loaded from the nose, the floor view shows the remaining boxes in their staging lanes" /></td>
-    <td width="40%" align="center"><img src="docs/screens/phone-390x844.png" alt="Stowline on a phone: the 3D trailer, the playback controls and the staging lanes stacked in one column" width="300" /></td>
+    <td width="40%" align="center"><img src="docs/screens/phone-390x844.png" alt="Stowline on a phone: the 3D trailer fills the screen above the playback dock and the Trailer, Floor, Load and Route tabs" width="300" /></td>
   </tr>
 </table>
 
@@ -39,6 +39,7 @@ Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), s
 - **Real constraints**: at least 75% base support, nothing stacked on fragile or high-value cartons, a stack-load limit per carton size passed down through every box underneath, the 45,000 lb payload limit, and a longitudinal centre of gravity kept in a 40% to 60% band.
 - **One timeline, three views**: the warehouse floor (SVG, a lift carries each box from its staging lane to the dock and a placement robot sets it), the 3D trailer (three.js) and the step list all follow the same step index. Play, pause, step, scrub, or click any box in the sequence.
 - **Map**: MapLibre GL with an OpenFreeMap basemap, the depot, numbered stops and the road route. Selecting a stop highlights its freight on the floor and in the trailer.
+- **Built for every screen**: on phones and small tablets one view fills the screen (Trailer, Floor, Load, Route) above a thumb-reach playback dock; two columns on 1024 px tablets; three columns from 1280 px. The 3D view frames the whole trailer for any screen shape, takes one-finger orbit and pinch zoom, and lets the page scroll where it needs to. Keyboard: Space plays or pauses, arrow keys step, Home and End jump.
 - **Overflow is reported, not hidden**: boxes that do not fit by space or by weight are listed as freight for a second trailer.
 - **Never breaks without a key**: with no routing key, or if openrouteservice fails, the app falls back to nearest neighbour plus 2-opt over straight-line distances and says so on screen.
 

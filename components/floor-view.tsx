@@ -14,7 +14,12 @@ function useOrientation(ref: React.RefObject<HTMLDivElement | null>): Orientatio
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setO(entry.contentRect.width < 640 ? "portrait" : "landscape"));
+    // Pick the drawing that fits the panel's shape: tall panels get the portrait floor, wide ones the landscape floor.
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width === 0) return;
+      setO(height > 0 ? (width / height < 1.15 ? "portrait" : "landscape") : width < 640 ? "portrait" : "landscape");
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, [ref]);
@@ -279,7 +284,7 @@ export const FloorView = memo(function FloorView({
     <div ref={wrap} className="h-full w-full">
       <svg
         viewBox={`0 0 ${layout.vbW} ${layout.vbH}`}
-        className="block h-auto w-full xl:h-full"
+        className="block h-full w-full"
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label="Warehouse floor, top view: staging lanes per stop, dock door, and the trailer filling in load order"

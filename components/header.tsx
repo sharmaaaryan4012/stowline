@@ -1,19 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { MAX_SEED } from "@/lib/rng";
+import { AUTHOR, REPO_URL } from "@/lib/site";
 
-const NAV = [
-  { href: "#trailer", label: "Trailer" },
-  { href: "#floor", label: "Floor" },
-  { href: "#plan", label: "Load plan" },
-  { href: "#sequence", label: "Sequence" },
-  { href: "#route", label: "Route" },
-];
+import { VIEWS, type View } from "./view-tabs";
 
-export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: () => void; onGoToDay: (seed: number) => void }) {
+export function Header({
+  seed,
+  onNewDay,
+  onGoToDay,
+  onPickView,
+  tabs,
+}: {
+  seed: number;
+  onNewDay: () => void;
+  onGoToDay: (seed: number) => void;
+  onPickView: (v: View) => void;
+  tabs?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(String(seed));
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +67,7 @@ export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: 
         onChange={(e) => setDraft(e.target.value.trim())}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? "day-seed-error" : undefined}
-        className="h-11 w-32 rounded-sm border border-rule bg-paper px-2 font-mono text-sm text-ink xl:h-9"
+        className="h-11 w-32 rounded-sm border border-rule bg-paper px-2 font-mono text-base text-ink xl:h-9 xl:text-sm"
       />
       <button type="submit" className="h-11 rounded-sm border border-rule px-3 text-sm text-ink hover:bg-paper-2 xl:h-9">
         Open
@@ -69,7 +76,7 @@ export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: 
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-14 max-w-[1760px] items-center gap-4 px-3 sm:px-4">
         <Link href="/" className="flex h-11 shrink-0 items-center gap-2 text-ink no-underline" aria-label="Stowline home">
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
@@ -81,6 +88,7 @@ export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: 
           <span className="text-[15px] font-semibold tracking-tight">Stowline</span>
         </Link>
         <p className="hidden truncate text-sm text-ink-3 lg:block">Route-aware trailer loading</p>
+        {tabs}
 
         <div className="ml-auto hidden items-center gap-3 xl:flex">
           {dayForm}
@@ -122,13 +130,20 @@ export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: 
 
       {open ? (
         <div id="mobile-menu" className="border-t border-rule bg-paper px-3 pb-4 pt-2 xl:hidden">
-          <nav aria-label="Sections">
+          <nav aria-label="Views">
             <ul className="divide-y divide-rule border-b border-rule">
-              {NAV.map((n) => (
-                <li key={n.href}>
-                  <a href={n.href} onClick={() => setOpen(false)} className="flex h-12 items-center text-[15px] text-ink no-underline">
-                    {n.label}
-                  </a>
+              {VIEWS.map((v) => (
+                <li key={v.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      onPickView(v.id);
+                    }}
+                    className="flex h-12 w-full items-center text-left text-[15px] text-ink"
+                  >
+                    {v.label}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -139,6 +154,28 @@ export function Header({ seed, onNewDay, onGoToDay }: { seed: number; onNewDay: 
               {copied === "ok" ? "Link copied" : copied === "fail" ? "Copy failed" : "Copy link"}
             </button>
           </div>
+          <ul className="mt-3 flex flex-wrap gap-x-1 border-t border-rule pt-2 text-sm">
+            <li>
+              <Link href="/terms" className="inline-flex h-11 items-center px-2 text-ink-2 underline">
+                Terms
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="inline-flex h-11 items-center px-2 text-ink-2 underline">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <a href={REPO_URL} className="inline-flex h-11 items-center px-2 text-ink-2 underline">
+                Source
+              </a>
+            </li>
+            <li>
+              <a href={AUTHOR.url} className="inline-flex h-11 items-center px-2 text-ink-2 underline">
+                saaryan.com
+              </a>
+            </li>
+          </ul>
         </div>
       ) : null}
     </header>

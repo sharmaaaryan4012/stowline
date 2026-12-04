@@ -85,7 +85,26 @@ export const RouteMap = memo(function RouteMap({
       if (!m.isStyleLoaded()) setFailed(true);
     });
     map.current = m;
+
+    // One-finger panning when the map fills the screen; two-finger (cooperative) when the page scrolls.
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const setGestures = () => (mq.matches ? m.cooperativeGestures.enable() : m.cooperativeGestures.disable());
+    setGestures();
+    mq.addEventListener("change", setGestures);
+
+    // The map lives in a tab under 1024 px: resize and re-fit when its panel appears or changes size.
+    let lastW = container.current.clientWidth;
+    const ro = new ResizeObserver(([entry]) => {
+      const w = entry.contentRect.width;
+      m.resize();
+      if (lastW === 0 && w > 0) m.fire("stowline:refit");
+      lastW = w;
+    });
+    ro.observe(container.current);
+
     return () => {
+      mq.removeEventListener("change", setGestures);
+      ro.disconnect();
       m.remove();
       map.current = null;
       setReady(false);
@@ -118,7 +137,12 @@ export const RouteMap = memo(function RouteMap({
     const b = new maplibregl.LngLatBounds();
     for (const c of model.route.geometry) b.extend(c);
     b.extend([model.day.depot.lng, model.day.depot.lat]);
-    m.fitBounds(b, { padding: 36, duration: 0, maxZoom: 11 });
+    const fit = () => m.getContainer().clientWidth > 0 && m.fitBounds(b, { padding: 36, duration: 0, maxZoom: 11 });
+    fit();
+    m.on("stowline:refit", fit);
+    return () => {
+      m.off("stowline:refit", fit);
+    };
   }, [model, ready]);
 
   // Markers (rebuilt when selection changes; there are at most 11).
