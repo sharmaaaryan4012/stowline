@@ -49,24 +49,59 @@ function measuredSupport(p: Placement, all: Placement[]) {
   return area / (p.l * p.w);
 }
 
-describe("packTrailer: LIFO stop zones", () => {
-  it("puts the last stop at the nose and the first stop at the door, in contiguous slices", () => {
+/**
+ * Multi-drop accessibility. At each stop, with every earlier stop's freight already off, every box
+ * for this stop must come straight out through the door: nothing still in the trailer may sit
+ * above it (overlapping its footprint) or between it and the door (overlapping its width x height).
+ */
+function assertAccessible(plan: LoadPlan, route: readonly string[]) {
+  const rank = new Map(route.map((s, i) => [s, i]));
+  const bad: string[] = [];
+  for (const a of plan.placements)
+    for (const o of plan.placements) {
+      if (o === a || rank.get(o.stopId)! <= rank.get(a.stopId)!) continue; // o leaves earlier or with a
+      const ox = overlap(a.x, a.x + a.l, o.x, o.x + o.l) > EPS;
+      const oy = overlap(a.y, a.y + a.w, o.y, o.y + o.w) > EPS;
+      const oz = overlap(a.z, a.z + a.h, o.z, o.z + o.h) > EPS;
+      if (ox && oy && o.z >= a.z + a.h - EPS) bad.push(`${o.boxId} (stop ${o.stopId}) sits on ${a.boxId} (stop ${a.stopId})`);
+      if (oy && oz && o.x >= a.x + a.l - EPS) bad.push(`${o.boxId} (stop ${o.stopId}) blocks ${a.boxId} (stop ${a.stopId}) from the door`);
+    }
+  expect(bad).toEqual([]);
+}
+
+/** Load sequence: when each box goes in, it rests on the floor or on boxes already loaded, and nothing already loaded is in its way. */
+function assertLoadable(plan: LoadPlan) {
+  const ps = plan.placements.slice().sort((a, b) => a.step - b.step);
+  const bad: string[] = [];
+  for (let i = 0; i < ps.length; i++) {
+    const a = ps[i];
+    const before = ps.slice(0, i);
+    if (measuredSupport(a, before) < 0.75 - EPS) bad.push(`${a.boxId} is not supported when it is placed`);
+    for (const o of before) {
+      const ox = overlap(a.x, a.x + a.l, o.x, o.x + o.l) > EPS;
+      const oy = overlap(a.y, a.y + a.w, o.y, o.y + o.w) > EPS;
+      const oz = overlap(a.z, a.z + a.h, o.z, o.z + o.h) > EPS;
+      if (oy && oz && o.x >= a.x + a.l - EPS) bad.push(`${o.boxId} is between ${a.boxId}'s slot and the door`);
+      if (ox && oy && o.z >= a.z + a.h - EPS) bad.push(`${o.boxId} is above ${a.boxId}'s slot`);
+    }
+  }
+  expect(bad).toEqual([]);
+}
+
+describe("packTrailer: multi-drop accessibility", () => {
+  it("lets every stop unload through the door without moving a later stop's freight", () => {
     const route = ["A", "B", "C"];
     const boxes = [...many(30, "A", "M"), ...many(20, "B", "L"), ...many(25, "C", "XL"), ...many(2, "B", "PLT")];
     const plan = packTrailer(boxes, route);
     expect(plan.overflow).toHaveLength(0);
+    expect(plan.binding).toBeNull();
     assertGeometry(plan);
+    assertAccessible(plan, route);
+    assertLoadable(plan);
 
-    // Zones listed in load order: C (last stop) first.
+    // Extents listed in load order, the last stop nearest the nose.
     expect(plan.zones.map((z) => z.stopId)).toEqual(["C", "B", "A"]);
-    for (let i = 1; i < plan.zones.length; i++) expect(plan.zones[i].xStart).toBeCloseTo(plan.zones[i - 1].xEnd);
-
-    // Every box of an earlier stop sits entirely door-side of every box of a later stop.
-    const rank = new Map(route.map((s, i) => [s, i]));
-    for (const a of plan.placements)
-      for (const b of plan.placements) {
-        if (rank.get(a.stopId)! < rank.get(b.stopId)!) expect(a.x).toBeGreaterThanOrEqual(b.x + b.l - EPS);
-      }
+    expect(plan.zones[0].xStart).toBeLessThanOrEqual(plan.zones[2].xStart);
 
     // Load sequence: all of C, then all of B, then all of A.
     const seqStops = plan.placements.map((p) => p.stopId);
@@ -74,15 +109,32 @@ describe("packTrailer: LIFO stop zones", () => {
     expect(seqStops.indexOf("A")).toBeGreaterThan(seqStops.lastIndexOf("B"));
   });
 
-  it("keeps LIFO on a full generated day", () => {
-    const day = generateDay(20261203);
+  it("stays accessible and loadable on full generated days", () => {
+    for (const seed of [20261203, 20261210, 42, 777]) {
+      const day = generateDay(seed);
+      const route = day.stops.map((s) => s.id);
+      const plan = packTrailer(day.boxes, route);
+      assertGeometry(plan);
+      assertAccessible(plan, route);
+      assertLoadable(plan);
+      expect(plan.placements.length + plan.overflow.length).toBe(day.boxes.length);
+    }
+  });
+
+  it("is deterministic for the same day", () => {
+    const day = generateDay(20261215);
     const route = day.stops.map((s) => s.id);
-    const plan = packTrailer(day.boxes, route);
-    assertGeometry(plan);
-    const rank = new Map(route.map((s, i) => [s, i]));
-    for (const a of plan.placements)
-      for (const b of plan.placements) if (rank.get(a.stopId)! < rank.get(b.stopId)!) expect(a.x).toBeGreaterThanOrEqual(b.x + b.l - EPS);
-    expect(plan.placements.length + plan.overflow.length).toBe(day.boxes.length);
+    const a = packTrailer(day.boxes, route);
+    const b = packTrailer(day.boxes, route);
+    expect(b.placements).toEqual(a.placements);
+    expect(b.overflow).toEqual(a.overflow);
+  });
+
+  it("reports payload as the binding constraint when weight runs out first", () => {
+    const boxes = many(40, "A", "PLT", { weight: 650 });
+    const plan = packTrailer(boxes, ["A"]);
+    expect(plan.overflow.length).toBeGreaterThan(0);
+    expect(plan.binding).toBe("payload");
   });
 });
 

@@ -31,13 +31,14 @@
 - Pallet 48 x 40 x 50 in, 250 to 650 kg, up to 900 kg on top.
 
 ## Packing rules
-- Last in, first out by stop: the last stop is loaded first at the nose and each stop occupies one contiguous slice of the length, so the first stop is at the door.
-- Within a stop: extreme-point placement, sturdy cartons before fragile or high-value ones, then heavier first, then larger first. Rotation is yaw only (this side up).
-- The packer prefers the spot that extends the load least toward the door, then the lowest, then nearest the left wall, so freight builds as walls from floor to ceiling.
+- Multi-drop accessibility: the last stop is loaded first at the nose. At every stop, with earlier stops' freight already off, no carton for a later stop sits on top of a carton for this stop or between it and the door. Stops may share part of the length, so the boundary between two stops can be a staircase rather than a straight wall.
+- Load sequence: every carton is reachable from the door when it is placed (nothing already loaded is in front of it or above it) and rests on the floor or on cartons already loaded.
+- Extreme-point placement over the whole trailer, nose to door, floor up, full width and 108 in height. Rotation is yaw only (this side up). Within a stop, sturdy cartons go before fragile or high-value ones.
+- The packer prefers the spot that extends the load least toward the door, then the lowest, then nearest the left wall. It packs several orderings (by weight, volume, footprint, height and longest side, then seeded shuffles of the best one) and keeps the plan that loads the most cube, then the most weight, then the best balance. A fixed budget of geometry checks keeps it deterministic and under about 200 ms.
 - A stacked carton needs at least 75% of its base resting on cartons directly below.
 - Nothing is stacked on fragile or high-value cartons.
 - A carton's weight is shared by contact area among the cartons under it and passed down every column; no carton may carry more than its limit.
-- The payload limit is enforced. Freight that does not fit by space or weight is listed as overflow for a second trailer.
+- The payload limit is enforced. Freight that does not fit by space or weight is listed as overflow for a second trailer, and the plan reports which limit bound first: cube or payload.
 - The longitudinal centre of gravity should sit between 40% and 60% of the length. If it is too far forward and there is free floor, the whole load is set back toward the door and the space at the nose is flagged for bracing.
 
 ## Limits

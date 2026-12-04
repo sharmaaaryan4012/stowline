@@ -21,7 +21,10 @@ export function buildModel(day: Day, route: RoutePlan): Model {
   const stops = route.order.map((id) => byId.get(id)).filter((s): s is Place => Boolean(s));
   // Any stop the route somehow missed goes last rather than vanishing.
   for (const s of day.stops) if (!stops.includes(s)) stops.push(s);
+  const t0 = performance.now();
   const plan = packTrailer(day.boxes, stops.map((s) => s.id));
+  // Visible in the browser's performance timeline as "stowline:pack".
+  performance.measure?.("stowline:pack", { start: t0, end: performance.now(), detail: { seed: day.seed } });
   return {
     day,
     route,

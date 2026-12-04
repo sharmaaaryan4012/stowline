@@ -1,6 +1,6 @@
 # Stowline | Route-Aware Trailer Loading
 
-**Stowline** plans a delivery day the way a distribution centre has to: route first, then load. It generates a day of orders, gets the stop order and a truck-legal road route from openrouteservice, then packs a 53 ft dry van so the last stop's freight sits at the nose and every stop's freight is at the door when the truck arrives. A warehouse floor view, a 3D trailer and the route map all play the same load sequence, box by box.
+**Stowline** plans a delivery day the way a distribution centre has to: route first, then load. It generates a day of orders, gets the stop order and a truck-legal road route from openrouteservice, then packs a 53 ft dry van so that at every stop, that stop's freight comes off through the door without moving anything for a later stop. A warehouse floor view, a 3D trailer and the route map all play the same load sequence, box by box.
 
 **[Preview](#preview)** · **[How it works](#how-it-works)** · **[Architecture](#architecture)** · **[Packing rules](#packing-rules)** · **[Local Development](#local-development)**
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-Trailer loading and routing are usually planned by different people with different tools. If the load plan ignores the route, freight for the first stop ends up behind freight for the last, and the driver unloads half the trailer at every door. Stowline ties them together: the route decides the stop order, the stop order decides the loading order (last in, first out), and the packer works inside that constraint while checking support, stacking limits, payload and axle balance.
+Trailer loading and routing are usually planned by different people with different tools. If the load plan ignores the route, freight for the first stop ends up behind freight for the last, and the driver unloads half the trailer at every door. Stowline ties them together: the route decides the stop order, the stop order decides the loading order (last stop at the nose), and the packer works inside that constraint while checking support, stacking limits, payload and axle balance.
 
 Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), so the same link always shows the same orders, the same route and the same load, paused at the same box.
 
@@ -35,12 +35,12 @@ Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), s
 ## Key Features
 
 - **Route first**: stop order from openrouteservice's optimization endpoint (VROOM) with the `driving-hgv` profile, and the road polyline from openrouteservice directions with the tractor-trailer's length, width, height and weight as restrictions.
-- **LIFO load plan**: the last stop is loaded first at the nose; each stop gets one contiguous slice of the trailer, so stop 1 is at the door.
+- **Multi-drop load plan**: the last stop is loaded first at the nose, and at every stop no freight for a later stop sits on top of that stop's freight or between it and the door. Stops can share part of the trailer, so the boundary between two stops is a staircase rather than a straight wall.
 - **Real constraints**: at least 75% base support, nothing stacked on fragile or high-value cartons, a stack-load limit per carton size passed down through every box underneath, the 45,000 lb payload limit, and a longitudinal centre of gravity kept in a 40% to 60% band.
 - **One timeline, three views**: the warehouse floor (SVG, a lift carries each box from its staging lane to the dock and a placement robot sets it), the 3D trailer (three.js) and the step list all follow the same step index. Play, pause, step, scrub, or click any box in the sequence.
 - **Map**: MapLibre GL with an OpenFreeMap basemap, the depot, numbered stops and the road route. Selecting a stop highlights its freight on the floor and in the trailer.
 - **Built for every screen**: on phones and small tablets one view fills the screen (Trailer, Floor, Load, Route) above a thumb-reach playback dock; two columns on 1024 px tablets; three columns from 1280 px. The 3D view frames the whole trailer for any screen shape, takes one-finger orbit and pinch zoom, and lets the page scroll where it needs to. Keyboard: Space plays or pauses, arrow keys step, Home and End jump.
-- **Overflow is reported, not hidden**: boxes that do not fit by space or by weight are listed as freight for a second trailer.
+- **Overflow is reported, not hidden**: boxes that do not fit by space or by weight are listed as freight for a second trailer, and the Load plan panel says which limit bound first, cube or payload.
 - **Never breaks without a key**: with no routing key, or if openrouteservice fails, the app falls back to nearest neighbour plus 2-opt over straight-line distances and says so on screen.
 
 ---
@@ -49,7 +49,7 @@ Every day is reproducible. The seed is in the URL (`/?day=20261203&step=120`), s
 
 1. **Generate.** A 32-bit mulberry32 RNG seeded from the URL (default: today's date in Central time) picks 6 to 10 stops from a pool of 32 commercial locations around the Twin Cities, then 40 to 80 orders. Each order is cartons from a fixed catalog of six sizes, or 1 to 3 standard 48 x 40 in pallets. About 8% of cartons are fragile and about 5% high value.
 2. **Route.** `GET /api/route?day=<seed>` rebuilds the stop set from the seed on the server, so the routing key is only spent on the app's own days. The result is cached by a hash of the stop set: in memory, then in committed files under `data/route-cache/`, then a live openrouteservice call.
-3. **Pack.** `lib/packing/pack.ts` walks the stops in reverse delivery order. Inside each stop's zone it uses extreme-point placement with yaw-only rotation (this side up), sorting sturdy before fragile, then heavier, then larger. It picks the spot that extends the load least toward the door, then the lowest, then nearest the left wall, so freight builds as walls from floor to ceiling.
+3. **Pack.** `lib/packing/pack.ts` loads the last stop first and uses extreme-point placement over the whole trailer, nose to door, floor up, with yaw-only rotation (this side up). A slot is only taken if it is reachable from the door at that moment: nothing already loaded in front of it or above it. Since everything already loaded is for the same or a later stop, that one check keeps every stop unloadable without moving later freight. It prefers the slot that extends the load least toward the door, then the lowest, then nearest the left wall. Several box orderings and seeded restarts are packed under a fixed work budget, and the plan that loads the most cube wins.
 4. **Balance.** It computes the centre of gravity and the kingpin and tandem split. If the load sits ahead of the 40% band and there is free floor, the whole load moves back toward the door and the void at the nose is flagged for bracing.
 5. **Play.** The placements become the load sequence that drives the floor animation, the 3D trailer and the step list.
 
@@ -62,7 +62,7 @@ graph TD
     subgraph Browser["Browser (Next.js client)"]
         URL["URL: ?day=seed&step=n"]
         Gen["lib/generate.ts<br/>seeded day: stops, orders, boxes"]
-        Pack["lib/packing/pack.ts<br/>LIFO zones, extreme points,<br/>support, stack load, CoG"]
+        Pack["lib/packing/pack.ts<br/>multi-drop reachability, extreme points,<br/>restarts, support, stack load, CoG"]
         Floor["Warehouse floor<br/>SVG, lift + placement robot"]
         Trailer["3D trailer<br/>three.js, react-three-fiber"]
         Map["Route map<br/>MapLibre + OpenFreeMap"]
@@ -101,7 +101,8 @@ graph TD
 | Decision | Why |
 | --- | --- |
 | Route before load | The delivery order fixes the loading order. Packing first and routing second gives a dense trailer that has to be dug through at every stop. |
-| One contiguous zone per stop | Each stop's freight comes off in one piece at the door. It costs some cube, since every zone ends at a straight wall. |
+| Multi-drop accessibility, not stop zones | v1 gave each stop one contiguous slice ending at a straight wall. Letting stops share slices, while keeping every stop unloadable from the door, placed 344 more boxes over 34 cached days and halved overflow on heavy days ([docs/packing-v2.md](docs/packing-v2.md)). |
+| Fixed work budget for restarts | The packer tries several orderings, but stops after a fixed number of geometry checks, so the same day always gives the same plan and the worst day packs in about 200 ms in a browser. |
 | Yaw-only rotation | Cartons stay "this side up". The packer may turn a box on the floor but never tip it. |
 | Stack load passed down the whole column | A box resting on two others shares its weight by contact area, and that share is checked against every box beneath, not only the one directly under it. |
 | Seeded days in the URL | Any plan can be shared, reproduced and tested. Same seed, same orders, same route, same load. |
@@ -124,7 +125,7 @@ The trailer (`lib/packing/trailer.ts`) is a typical 53 ft dry van interior from 
 | Tall | 20 x 16 x 30 | 10 to 26 | 90 |
 | Pallet | 48 x 40 x 50 | 250 to 650 | 900 |
 
-Over 31 consecutive generated days with their cached openrouteservice routes, the packer placed 8,554 of 9,014 boxes (the other 460 were reported as second-trailer freight), used 31% to 67% of the cube and 33% to 85% of the payload, and kept the centre of gravity in band on 30 of 31 days. The packer is a greedy heuristic, not an optimal solver.
+Over the 34 days with cached openrouteservice routes (9,964 boxes), the packer placed 9,848 boxes and sent 116 to a second trailer, against 9,504 and 460 for the earlier contiguous-zone packer. It used 31% to 73% of the cube (mean 54%) and 33% to 91% of the payload, kept the centre of gravity in band on all 34 days, and packed in 21 ms median, 176 ms at worst. On 20 heavy days that each need more than one trailer, overflow fell from 1,913 boxes to 969 and mean cube rose from 66% to 71%. Full method and per-day table: [docs/packing-v2.md](docs/packing-v2.md). The packer is a greedy heuristic with restarts, not an optimal solver.
 
 ---
 
@@ -135,7 +136,7 @@ Over 31 consecutive generated days with their cached openrouteservice routes, th
 - **Map**: MapLibre GL JS 5 with the OpenFreeMap style (no key)
 - **Routing**: openrouteservice optimization (VROOM) and directions, `driving-hgv` profile
 - **Styling**: Tailwind CSS 4, IBM Plex Sans and IBM Plex Mono
-- **Tests**: Vitest (17 tests: packer, day generator, route fallback)
+- **Tests**: Vitest (19 tests: packer including multi-drop accessibility and load-sequence checks, day generator, route fallback)
 - **Discoverability**: per-page titles, descriptions and canonical URLs, Open Graph and Twitter cards, schema.org `SoftwareApplication` JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt`
 - **Hosting**: Vercel (planned at stowline.saaryan.com). The only server code is the `/api/route` function; there is no database.
 
@@ -167,7 +168,8 @@ stowline/
 ├── public/                      # llms.txt, llms-full.txt, Open Graph image
 ├── data/route-cache/            # Precomputed routes, one file per stop set
 ├── scripts/precompute-routes.mjs
-└── docs/screens/                # README screenshots
+├── bench/                       # Packer v1 vs v2 benchmark (not part of npm test)
+└── docs/                        # packing-v2.md, UX notes, screenshots
 ```
 
 ---
@@ -188,6 +190,9 @@ npm test
 
 # Production build
 npm run build
+
+# Packer benchmark, v1 against v2 (writes bench/results.json)
+npx vitest run -c bench/vitest.config.mts
 ```
 
 ### Routing key (optional)
@@ -211,8 +216,8 @@ Each uncached day costs one optimization call and one directions call.
 
 ## Known Limits
 
-- The packer is greedy. On heavy days it reaches about 55% to 67% of the cube before freight overflows, partly because each stop's zone ends at a straight wall.
-- The load sequence assumes the placement robot can reach any free slot inside the current stop's zone.
+- The packer is greedy with restarts. On heavy days it reaches about 64% to 77% of the cube before freight overflows; mixed carton sizes and the 75% support rule leave gaps.
+- The load sequence assumes the placement robot can reach any slot that is clear in front and above; there is no reach-depth or forklift-mast limit.
 - There is no lateral (left to right) balance check.
 - Locations are plausible commercial areas with generic labels; no real customers are named.
 

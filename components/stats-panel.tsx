@@ -41,6 +41,16 @@ export const StatsPanel = memo(function StatsPanel({ model, step }: { model: Mod
           tone={plan.overflow.length ? "warn" : undefined}
         />
       </dl>
+      <p className="flex items-baseline gap-2 border-b border-rule px-3 py-2 text-xs text-ink-2">
+        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">Binding limit</span>
+        <span>
+          {plan.binding === "payload"
+            ? `Payload. Weight ran out at ${pct(plan.weightUtil)} with ${pct(plan.volumeUtil)} of the cube used.`
+            : plan.binding === "space"
+              ? `Cube. No reachable slot was left at ${pct(plan.volumeUtil)} of the cube and ${pct(plan.weightUtil)} of payload.`
+              : "None. The whole order fits on one trailer."}
+        </span>
+      </p>
       {plan.shiftIn > 0 ? (
         <p className="px-3 py-2 text-xs text-ink-2">
           Load set {ftIn(plan.shiftIn)} back from the nose to bring the centre of gravity into the {pct(t.cogBand[0])} to {pct(t.cogBand[1])} band. Brace the void at the nose.

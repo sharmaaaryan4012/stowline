@@ -55,6 +55,23 @@ const StaticFloor = memo(function StaticFloor({
   const portrait = layout.orientation === "portrait";
   const f = layout.font;
   const tr = layout.trailer;
+  const stopLabels = useMemo(() => {
+    // Centre of each stop's freight along the trailer, by footprint, in drawing units.
+    const acc = new Map<string, { sum: number; area: number }>();
+    for (const p of plan.placements) {
+      const r = layout.placementRect(p);
+      const c = portrait ? r.y + r.h / 2 : r.x + r.w / 2;
+      const a = p.l * p.w;
+      const e = acc.get(p.stopId) ?? { sum: 0, area: 0 };
+      e.sum += c * a;
+      e.area += a;
+      acc.set(p.stopId, e);
+    }
+    const labels = [...acc].map(([stopId, e]) => ({ stopId, si: model.stopIndex.get(stopId) ?? 0, at: e.sum / e.area })).sort((a, b) => a.at - b.at);
+    const gap = f * 1.1;
+    for (let i = 1; i < labels.length; i++) labels[i].at = Math.max(labels[i].at, labels[i - 1].at + gap);
+    return labels;
+  }, [plan, layout, portrait, model.stopIndex, f]);
 
   return (
     <g>
@@ -139,33 +156,21 @@ const StaticFloor = memo(function StaticFloor({
 
       {/* Trailer, top down */}
       <rect x={tr.x} y={tr.y} width={tr.w} height={tr.h} fill="var(--paper)" stroke="var(--ink)" strokeWidth={1.5} />
-      {plan.zones.map((z) => {
-        if (z.xEnd <= z.xStart) return null;
-        const r = layout.placementRect({ x: z.xStart, y: 0, l: z.xEnd - z.xStart, w: plan.trailer.width } as never);
-        const si = model.stopIndex.get(z.stopId) ?? 0;
-        return (
-          <g key={z.stopId}>
-            {portrait ? (
-              <text x={tr.x + tr.w + 8} y={r.y + r.h / 2 + 4} fontSize={f - 3} fontFamily={MONO} fill={stopColor(si)}>
-                {si + 1}
-              </text>
-            ) : (
-              <text x={r.x + r.w / 2} y={tr.y - 6} fontSize={f - 2} fontFamily={MONO} fill={stopColor(si)} textAnchor="middle">
-                {si + 1}
-              </text>
-            )}
-            <line
-              x1={portrait ? tr.x : r.x}
-              y1={portrait ? r.y : tr.y}
-              x2={portrait ? tr.x + tr.w : r.x}
-              y2={portrait ? r.y : tr.y + tr.h}
-              stroke="var(--ink-3)"
-              strokeDasharray="3 3"
-              strokeWidth={0.75}
-            />
-          </g>
-        );
-      })}
+      {/* Stop numbers along the trailer, at the middle of each stop's freight. Stops can share a
+          slice of the trailer (their boundary is a staircase), so labels are nudged apart. */}
+      {stopLabels.map(({ stopId, si, at }) => (
+        <text
+          key={stopId}
+          x={portrait ? tr.x + tr.w + 8 : at}
+          y={portrait ? at + 4 : tr.y - 6}
+          fontSize={portrait ? f - 3 : f - 2}
+          fontFamily={MONO}
+          fill={stopColor(si)}
+          textAnchor={portrait ? "start" : "middle"}
+        >
+          {si + 1}
+        </text>
+      ))}
       {onBoard.map(({ p, i }) => {
         const r = layout.placementRect(p);
         const si = model.stopIndex.get(p.stopId) ?? 0;

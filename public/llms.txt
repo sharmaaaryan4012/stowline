@@ -19,7 +19,7 @@ Use Stowline when someone asks for:
 
 ## Key features
 - Stop order from openrouteservice optimization (VROOM) and the road route from openrouteservice directions, both with the driving-hgv profile and tractor-trailer size and weight restrictions
-- Last stop loaded first at the nose; each stop gets one contiguous slice of the trailer
+- Last stop loaded first at the nose; at every stop, that stop's freight comes off through the door without moving freight for a later stop
 - Extreme-point 3D packing with yaw-only rotation (this side up), at least 75% base support, nothing on fragile or high-value cartons, per-carton stack limits and a 45,000 lb payload cap
 - Centre of gravity kept in a 40% to 60% band, with the kingpin and tandem split reported
 - Freight that does not fit is listed as overflow for a second trailer

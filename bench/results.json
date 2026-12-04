@@ -1,0 +1,1622 @@
+[
+ {
+  "set": "cached",
+  "seed": 20261203,
+  "cachedRoute": true,
+  "boxes": 188,
+  "stops": 7,
+  "demandCube": 0.3768818342151675,
+  "demandKg": 0.45993533215755417,
+  "v1": {
+   "placed": 188,
+   "overflow": 0,
+   "cube": 0.3768818342151675,
+   "payload": 0.4599353321575544,
+   "cogInBand": true,
+   "ms": 12.249666999999988
+  },
+  "v2": {
+   "placed": 188,
+   "overflow": 0,
+   "cube": 0.3768818342151675,
+   "payload": 0.4599353321575544,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 8.324125000000038
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.3768818342151675
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261204,
+  "cachedRoute": true,
+  "boxes": 320,
+  "stops": 8,
+  "demandCube": 0.5321834215167548,
+  "demandKg": 0.5936262982559282,
+  "v1": {
+   "placed": 320,
+   "overflow": 0,
+   "cube": 0.5321834215167548,
+   "payload": 0.5936262982559279,
+   "cogInBand": true,
+   "ms": 17.266250000000014
+  },
+  "v2": {
+   "placed": 320,
+   "overflow": 0,
+   "cube": 0.5321834215167548,
+   "payload": 0.5936262982559279,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 21.58166700000004
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.5321834215167548
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261205,
+  "cachedRoute": true,
+  "boxes": 350,
+  "stops": 8,
+  "demandCube": 0.889679012345679,
+  "demandKg": 1.1287967862041939,
+  "v1": {
+   "placed": 286,
+   "overflow": 64,
+   "cube": 0.6714215167548501,
+   "payload": 0.8135802469135799,
+   "cogInBand": true,
+   "ms": 14.577083000000016
+  },
+  "v2": {
+   "placed": 338,
+   "overflow": 12,
+   "cube": 0.7203668430335097,
+   "payload": 0.8453850676072892,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 176.04883399999994
+  },
+  "v2single": {
+   "overflow": 15,
+   "cube": 0.7173192239858907
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261206,
+  "cachedRoute": true,
+  "boxes": 199,
+  "stops": 9,
+  "demandCube": 0.49351675485008817,
+  "demandKg": 0.7135802469135804,
+  "v1": {
+   "placed": 199,
+   "overflow": 0,
+   "cube": 0.49351675485008817,
+   "payload": 0.7135802469135804,
+   "cogInBand": true,
+   "ms": 3.446666999999934
+  },
+  "v2": {
+   "placed": 199,
+   "overflow": 0,
+   "cube": 0.49351675485008817,
+   "payload": 0.7135802469135804,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 9.94708300000002
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.49351675485008817
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261207,
+  "cachedRoute": true,
+  "boxes": 381,
+  "stops": 6,
+  "demandCube": 0.47828571428571426,
+  "demandKg": 0.4968155986674502,
+  "v1": {
+   "placed": 381,
+   "overflow": 0,
+   "cube": 0.47828571428571426,
+   "payload": 0.49681559866745023,
+   "cogInBand": true,
+   "ms": 16.381207999999788
+  },
+  "v2": {
+   "placed": 381,
+   "overflow": 0,
+   "cube": 0.47828571428571426,
+   "payload": 0.49681559866745023,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 30.162875000000213
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.47828571428571426
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261208,
+  "cachedRoute": true,
+  "boxes": 205,
+  "stops": 8,
+  "demandCube": 0.3442821869488536,
+  "demandKg": 0.37288359788359793,
+  "v1": {
+   "placed": 205,
+   "overflow": 0,
+   "cube": 0.3442821869488536,
+   "payload": 0.3728835978835979,
+   "cogInBand": true,
+   "ms": 3.4485830000000988
+  },
+  "v2": {
+   "placed": 205,
+   "overflow": 0,
+   "cube": 0.3442821869488536,
+   "payload": 0.3728835978835979,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 8.568665999999894
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.3442821869488536
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261209,
+  "cachedRoute": true,
+  "boxes": 250,
+  "stops": 6,
+  "demandCube": 0.6774532627865961,
+  "demandKg": 0.9126298255927888,
+  "v1": {
+   "placed": 236,
+   "overflow": 14,
+   "cube": 0.622363315696649,
+   "payload": 0.8528365667254555,
+   "cogInBand": true,
+   "ms": 19.42275000000018
+  },
+  "v2": {
+   "placed": 250,
+   "overflow": 0,
+   "cube": 0.6774532627865961,
+   "payload": 0.9126298255927887,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 14.43487499999992
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.6774532627865961
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261210,
+  "cachedRoute": true,
+  "boxes": 347,
+  "stops": 9,
+  "demandCube": 0.7701022927689595,
+  "demandKg": 0.9382226141485396,
+  "v1": {
+   "placed": 310,
+   "overflow": 37,
+   "cube": 0.6479506172839506,
+   "payload": 0.7860915147952182,
+   "cogInBand": true,
+   "ms": 26.29341700000009
+  },
+  "v2": {
+   "placed": 337,
+   "overflow": 10,
+   "cube": 0.6671887125220458,
+   "payload": 0.8012884577699393,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 154.36754200000018
+  },
+  "v2single": {
+   "overflow": 16,
+   "cube": 0.6596402116402117
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261211,
+  "cachedRoute": true,
+  "boxes": 372,
+  "stops": 8,
+  "demandCube": 0.6334744268077601,
+  "demandKg": 0.6921712718009013,
+  "v1": {
+   "placed": 357,
+   "overflow": 15,
+   "cube": 0.6160776014109347,
+   "payload": 0.683725259651185,
+   "cogInBand": true,
+   "ms": 23.826000000000022
+  },
+  "v2": {
+   "placed": 371,
+   "overflow": 1,
+   "cube": 0.631358024691358,
+   "payload": 0.6910297864001563,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 143.82787499999995
+  },
+  "v2single": {
+   "overflow": 8,
+   "cube": 0.6220458553791887
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261212,
+  "cachedRoute": true,
+  "boxes": 331,
+  "stops": 6,
+  "demandCube": 0.6800352733686067,
+  "demandKg": 0.843748775230257,
+  "v1": {
+   "placed": 321,
+   "overflow": 10,
+   "cube": 0.6534814814814814,
+   "payload": 0.820198902606309,
+   "cogInBand": true,
+   "ms": 9.754292000000078
+  },
+  "v2": {
+   "placed": 330,
+   "overflow": 1,
+   "cube": 0.6659259259259259,
+   "payload": 0.8284832451499108,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 136.7982909999996
+  },
+  "v2single": {
+   "overflow": 5,
+   "cube": 0.6094885361552028
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261213,
+  "cachedRoute": true,
+  "boxes": 302,
+  "stops": 8,
+  "demandCube": 0.5395132275132275,
+  "demandKg": 0.625347834607094,
+  "v1": {
+   "placed": 297,
+   "overflow": 5,
+   "cube": 0.5367548500881835,
+   "payload": 0.6223055065647664,
+   "cogInBand": true,
+   "ms": 7.743624999999611
+  },
+  "v2": {
+   "placed": 302,
+   "overflow": 0,
+   "cube": 0.5395132275132275,
+   "payload": 0.6253478346070943,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 18.606457999999748
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.5395132275132275
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261214,
+  "cachedRoute": true,
+  "boxes": 296,
+  "stops": 8,
+  "demandCube": 0.4408042328042328,
+  "demandKg": 0.455692729766804,
+  "v1": {
+   "placed": 296,
+   "overflow": 0,
+   "cube": 0.4408042328042328,
+   "payload": 0.45569272976680403,
+   "cogInBand": true,
+   "ms": 7.155166000000008
+  },
+  "v2": {
+   "placed": 296,
+   "overflow": 0,
+   "cube": 0.4408042328042328,
+   "payload": 0.45569272976680403,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 16.910875000000033
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.4408042328042328
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261215,
+  "cachedRoute": true,
+  "boxes": 252,
+  "stops": 7,
+  "demandCube": 0.517989417989418,
+  "demandKg": 0.6385116598079558,
+  "v1": {
+   "placed": 252,
+   "overflow": 0,
+   "cube": 0.517989417989418,
+   "payload": 0.638511659807956,
+   "cogInBand": true,
+   "ms": 5.125749999999698
+  },
+  "v2": {
+   "placed": 252,
+   "overflow": 0,
+   "cube": 0.517989417989418,
+   "payload": 0.638511659807956,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 12.382790999999997
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.517989417989418
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261216,
+  "cachedRoute": true,
+  "boxes": 184,
+  "stops": 7,
+  "demandCube": 0.4451851851851852,
+  "demandKg": 0.5830393885949442,
+  "v1": {
+   "placed": 184,
+   "overflow": 0,
+   "cube": 0.4451851851851852,
+   "payload": 0.5830393885949441,
+   "cogInBand": true,
+   "ms": 2.9705830000002607
+  },
+  "v2": {
+   "placed": 184,
+   "overflow": 0,
+   "cube": 0.4451851851851852,
+   "payload": 0.5830393885949441,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 6.686416000000008
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.4451851851851852
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261217,
+  "cachedRoute": true,
+  "boxes": 363,
+  "stops": 7,
+  "demandCube": 0.6534391534391535,
+  "demandKg": 0.8043797766019987,
+  "v1": {
+   "placed": 314,
+   "overflow": 49,
+   "cube": 0.5822433862433862,
+   "payload": 0.7567656280619238,
+   "cogInBand": true,
+   "ms": 7.880083999999897
+  },
+  "v2": {
+   "placed": 355,
+   "overflow": 8,
+   "cube": 0.6405149911816579,
+   "payload": 0.797232020380168,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 154.18312500000002
+  },
+  "v2single": {
+   "overflow": 39,
+   "cube": 0.6088395061728396
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261218,
+  "cachedRoute": true,
+  "boxes": 270,
+  "stops": 9,
+  "demandCube": 0.5862222222222222,
+  "demandKg": 0.7561728395061728,
+  "v1": {
+   "placed": 267,
+   "overflow": 3,
+   "cube": 0.5820740740740741,
+   "payload": 0.7538604742308443,
+   "cogInBand": true,
+   "ms": 5.137541000000056
+  },
+  "v2": {
+   "placed": 270,
+   "overflow": 0,
+   "cube": 0.5862222222222222,
+   "payload": 0.7561728395061725,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 17.203999999999724
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.5862222222222222
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261219,
+  "cachedRoute": true,
+  "boxes": 205,
+  "stops": 9,
+  "demandCube": 0.38512874779541445,
+  "demandKg": 0.45121007250636863,
+  "v1": {
+   "placed": 205,
+   "overflow": 0,
+   "cube": 0.38512874779541445,
+   "payload": 0.451210072506369,
+   "cogInBand": true,
+   "ms": 3.229457999999795
+  },
+  "v2": {
+   "placed": 205,
+   "overflow": 0,
+   "cube": 0.38512874779541445,
+   "payload": 0.451210072506369,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 8.410750000000007
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.38512874779541445
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261220,
+  "cachedRoute": true,
+  "boxes": 356,
+  "stops": 7,
+  "demandCube": 0.7122398589065255,
+  "demandKg": 0.885557515187145,
+  "v1": {
+   "placed": 297,
+   "overflow": 59,
+   "cube": 0.6255379188712522,
+   "payload": 0.8091024887321181,
+   "cogInBand": true,
+   "ms": 7.753708000000188
+  },
+  "v2": {
+   "placed": 309,
+   "overflow": 47,
+   "cube": 0.6493192239858907,
+   "payload": 0.8212669018224574,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 163.75787499999933
+  },
+  "v2single": {
+   "overflow": 27,
+   "cube": 0.5925855379188713
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261221,
+  "cachedRoute": true,
+  "boxes": 334,
+  "stops": 9,
+  "demandCube": 0.5337283950617284,
+  "demandKg": 0.5423476386439351,
+  "v1": {
+   "placed": 334,
+   "overflow": 0,
+   "cube": 0.5337283950617284,
+   "payload": 0.5423476386439349,
+   "cogInBand": true,
+   "ms": 7.129375000000437
+  },
+  "v2": {
+   "placed": 334,
+   "overflow": 0,
+   "cube": 0.5337283950617284,
+   "payload": 0.5423476386439349,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 21.275000000000546
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.5337283950617284
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261222,
+  "cachedRoute": true,
+  "boxes": 307,
+  "stops": 8,
+  "demandCube": 0.6682116402116403,
+  "demandKg": 0.8613707622966889,
+  "v1": {
+   "placed": 305,
+   "overflow": 2,
+   "cube": 0.6530864197530865,
+   "payload": 0.8456790123456784,
+   "cogInBand": true,
+   "ms": 6.632708000000093
+  },
+  "v2": {
+   "placed": 307,
+   "overflow": 0,
+   "cube": 0.6682116402116403,
+   "payload": 0.8613707622966876,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 51.500958999999966
+  },
+  "v2single": {
+   "overflow": 2,
+   "cube": 0.6530864197530865
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261223,
+  "cachedRoute": true,
+  "boxes": 147,
+  "stops": 6,
+  "demandCube": 0.5484867724867725,
+  "demandKg": 0.762928669410151,
+  "v1": {
+   "placed": 147,
+   "overflow": 0,
+   "cube": 0.5484867724867725,
+   "payload": 0.7629286694101509,
+   "cogInBand": true,
+   "ms": 1.7438330000004498
+  },
+  "v2": {
+   "placed": 147,
+   "overflow": 0,
+   "cube": 0.5484867724867725,
+   "payload": 0.7629286694101509,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 3.9654579999996713
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.5484867724867725
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261224,
+  "cachedRoute": true,
+  "boxes": 369,
+  "stops": 10,
+  "demandCube": 0.5887407407407408,
+  "demandKg": 0.6064765824025081,
+  "v1": {
+   "placed": 329,
+   "overflow": 40,
+   "cube": 0.44974955908289244,
+   "payload": 0.4564177934548306,
+   "cogInBand": true,
+   "ms": 7.722291000000041
+  },
+  "v2": {
+   "placed": 366,
+   "overflow": 3,
+   "cube": 0.5464126984126985,
+   "payload": 0.5626249265138158,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 139.59433399999944
+  },
+  "v2single": {
+   "overflow": 26,
+   "cube": 0.47307231040564374
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261225,
+  "cachedRoute": true,
+  "boxes": 200,
+  "stops": 9,
+  "demandCube": 0.44644797178130513,
+  "demandKg": 0.5741965510484028,
+  "v1": {
+   "placed": 200,
+   "overflow": 0,
+   "cube": 0.44644797178130513,
+   "payload": 0.574196551048403,
+   "cogInBand": true,
+   "ms": 2.9497919999994338
+  },
+  "v2": {
+   "placed": 200,
+   "overflow": 0,
+   "cube": 0.44644797178130513,
+   "payload": 0.574196551048403,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 7.6727499999997235
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.44644797178130513
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261226,
+  "cachedRoute": true,
+  "boxes": 348,
+  "stops": 10,
+  "demandCube": 0.599915343915344,
+  "demandKg": 0.711199294532628,
+  "v1": {
+   "placed": 290,
+   "overflow": 58,
+   "cube": 0.5125220458553792,
+   "payload": 0.6396923378404858,
+   "cogInBand": false,
+   "ms": 6.803124999999454
+  },
+  "v2": {
+   "placed": 348,
+   "overflow": 0,
+   "cube": 0.599915343915344,
+   "payload": 0.7111992945326276,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 62.527500000000146
+  },
+  "v2single": {
+   "overflow": 11,
+   "cube": 0.5882539682539683
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261227,
+  "cachedRoute": true,
+  "boxes": 301,
+  "stops": 8,
+  "demandCube": 0.6477742504409171,
+  "demandKg": 0.8130119537526943,
+  "v1": {
+   "placed": 298,
+   "overflow": 3,
+   "cube": 0.6054462081128748,
+   "payload": 0.7510239075053893,
+   "cogInBand": true,
+   "ms": 6.547499999999673
+  },
+  "v2": {
+   "placed": 301,
+   "overflow": 0,
+   "cube": 0.6477742504409171,
+   "payload": 0.8130119537526947,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 96.28733300000022
+  },
+  "v2single": {
+   "overflow": 1,
+   "cube": 0.6336649029982363
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261228,
+  "cachedRoute": true,
+  "boxes": 330,
+  "stops": 9,
+  "demandCube": 0.7480705467372134,
+  "demandKg": 0.9198804624730544,
+  "v1": {
+   "placed": 282,
+   "overflow": 48,
+   "cube": 0.6538553791887125,
+   "payload": 0.7933323535175388,
+   "cogInBand": true,
+   "ms": 5.2335000000002765
+  },
+  "v2": {
+   "placed": 307,
+   "overflow": 23,
+   "cube": 0.7261093474426807,
+   "payload": 0.9051832255535955,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 142.67529099999956
+  },
+  "v2single": {
+   "overflow": 40,
+   "cube": 0.6570370370370371
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261229,
+  "cachedRoute": true,
+  "boxes": 370,
+  "stops": 8,
+  "demandCube": 0.5504620811287478,
+  "demandKg": 0.5755291005291003,
+  "v1": {
+   "placed": 364,
+   "overflow": 6,
+   "cube": 0.515978835978836,
+   "payload": 0.531045463452871,
+   "cogInBand": true,
+   "ms": 11.143334000000323
+  },
+  "v2": {
+   "placed": 370,
+   "overflow": 0,
+   "cube": 0.5504620811287478,
+   "payload": 0.5755291005291007,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 50.940958999999566
+  },
+  "v2single": {
+   "overflow": 4,
+   "cube": 0.518010582010582
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261230,
+  "cachedRoute": true,
+  "boxes": 269,
+  "stops": 8,
+  "demandCube": 0.5907513227513228,
+  "demandKg": 0.7716196355085242,
+  "v1": {
+   "placed": 269,
+   "overflow": 0,
+   "cube": 0.5907513227513228,
+   "payload": 0.7716196355085239,
+   "cogInBand": true,
+   "ms": 5.87487499999952
+  },
+  "v2": {
+   "placed": 269,
+   "overflow": 0,
+   "cube": 0.5907513227513228,
+   "payload": 0.7716196355085239,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 25.001333999999588
+  },
+  "v2single": {
+   "overflow": 2,
+   "cube": 0.5625326278659613
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20261231,
+  "cachedRoute": true,
+  "boxes": 308,
+  "stops": 7,
+  "demandCube": 0.4907795414462081,
+  "demandKg": 0.5206594160297866,
+  "v1": {
+   "placed": 308,
+   "overflow": 0,
+   "cube": 0.4907795414462081,
+   "payload": 0.5206594160297864,
+   "cogInBand": true,
+   "ms": 8.66424999999981
+  },
+  "v2": {
+   "placed": 308,
+   "overflow": 0,
+   "cube": 0.4907795414462081,
+   "payload": 0.5206594160297864,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 16.04175000000032
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.4907795414462081
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20270101,
+  "cachedRoute": true,
+  "boxes": 205,
+  "stops": 8,
+  "demandCube": 0.31300881834215166,
+  "demandKg": 0.332779737409367,
+  "v1": {
+   "placed": 205,
+   "overflow": 0,
+   "cube": 0.31300881834215166,
+   "payload": 0.332779737409367,
+   "cogInBand": true,
+   "ms": 3.4792919999999867
+  },
+  "v2": {
+   "placed": 205,
+   "overflow": 0,
+   "cube": 0.31300881834215166,
+   "payload": 0.332779737409367,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 10.064750000000458
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.31300881834215166
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 20270102,
+  "cachedRoute": true,
+  "boxes": 355,
+  "stops": 8,
+  "demandCube": 0.7951181657848324,
+  "demandKg": 0.9857730746619636,
+  "v1": {
+   "placed": 308,
+   "overflow": 47,
+   "cube": 0.6439506172839506,
+   "payload": 0.7923427395649616,
+   "cogInBand": true,
+   "ms": 9.069790999999896
+  },
+  "v2": {
+   "placed": 344,
+   "overflow": 11,
+   "cube": 0.6791957671957672,
+   "payload": 0.8151920438957471,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 132.16350000000057
+  },
+  "v2single": {
+   "overflow": 20,
+   "cube": 0.663626102292769
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 42,
+  "cachedRoute": true,
+  "boxes": 284,
+  "stops": 9,
+  "demandCube": 0.4712522045855379,
+  "demandKg": 0.5506515775034294,
+  "v1": {
+   "placed": 284,
+   "overflow": 0,
+   "cube": 0.4712522045855379,
+   "payload": 0.5506515775034291,
+   "cogInBand": true,
+   "ms": 6.719208999999864
+  },
+  "v2": {
+   "placed": 284,
+   "overflow": 0,
+   "cube": 0.4712522045855379,
+   "payload": 0.5506515775034291,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 16.90099999999984
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.4712522045855379
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 777,
+  "cachedRoute": true,
+  "boxes": 357,
+  "stops": 9,
+  "demandCube": 0.4220811287477954,
+  "demandKg": 0.3879139721732314,
+  "v1": {
+   "placed": 357,
+   "overflow": 0,
+   "cube": 0.4220811287477954,
+   "payload": 0.3879139721732317,
+   "cogInBand": true,
+   "ms": 9.017791000000216
+  },
+  "v2": {
+   "placed": 357,
+   "overflow": 0,
+   "cube": 0.4220811287477954,
+   "payload": 0.3879139721732317,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 24.204541000000063
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.4220811287477954
+  }
+ },
+ {
+  "set": "cached",
+  "seed": 123456,
+  "cachedRoute": true,
+  "boxes": 309,
+  "stops": 7,
+  "demandCube": 0.47556966490299823,
+  "demandKg": 0.5154467960023515,
+  "v1": {
+   "placed": 309,
+   "overflow": 0,
+   "cube": 0.47556966490299823,
+   "payload": 0.5154467960023514,
+   "cogInBand": true,
+   "ms": 8.519833999999719
+  },
+  "v2": {
+   "placed": 309,
+   "overflow": 0,
+   "cube": 0.47556966490299823,
+   "payload": 0.5154467960023514,
+   "cogInBand": true,
+   "binding": null,
+   "ms": 19.271083999999973
+  },
+  "v2single": {
+   "overflow": 0,
+   "cube": 0.47556966490299823
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2268,
+  "cachedRoute": false,
+  "boxes": 395,
+  "stops": 7,
+  "demandCube": 1.0621446208112875,
+  "demandKg": 1.3638056045463456,
+  "v1": {
+   "placed": 265,
+   "overflow": 130,
+   "cube": 0.6714638447971781,
+   "payload": 0.8522094846168928,
+   "cogInBand": true,
+   "ms": 7.153209000000061
+  },
+  "v2": {
+   "placed": 350,
+   "overflow": 45,
+   "cube": 0.6996754850088184,
+   "payload": 0.8395306682343723,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 116.17104199999994
+  },
+  "v2single": {
+   "overflow": 45,
+   "cube": 0.6996754850088184
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1304,
+  "cachedRoute": false,
+  "boxes": 368,
+  "stops": 10,
+  "demandCube": 0.9358236331569665,
+  "demandKg": 1.2312022339800113,
+  "v1": {
+   "placed": 287,
+   "overflow": 81,
+   "cube": 0.680641975308642,
+   "payload": 0.8685773074661961,
+   "cogInBand": true,
+   "ms": 6.0648330000003625
+  },
+  "v2": {
+   "placed": 316,
+   "overflow": 52,
+   "cube": 0.7308430335097001,
+   "payload": 0.9118949637468153,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 161.6459589999995
+  },
+  "v2single": {
+   "overflow": 21,
+   "cube": 0.6395273368606702
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 895,
+  "cachedRoute": false,
+  "boxes": 343,
+  "stops": 7,
+  "demandCube": 0.9052557319223986,
+  "demandKg": 1.2173966294336662,
+  "v1": {
+   "placed": 245,
+   "overflow": 98,
+   "cube": 0.603336860670194,
+   "payload": 0.7713942778757595,
+   "cogInBand": true,
+   "ms": 6.564083999999639
+  },
+  "v2": {
+   "placed": 299,
+   "overflow": 44,
+   "cube": 0.6977072310405644,
+   "payload": 0.9110866157162458,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 134.50891600000068
+  },
+  "v2single": {
+   "overflow": 73,
+   "cube": 0.6130440917107584
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1866,
+  "cachedRoute": false,
+  "boxes": 344,
+  "stops": 7,
+  "demandCube": 0.9041622574955909,
+  "demandKg": 1.2137468155986677,
+  "v1": {
+   "placed": 247,
+   "overflow": 97,
+   "cube": 0.6996754850088184,
+   "payload": 0.9576915539878506,
+   "cogInBand": true,
+   "ms": 5.5364169999993464
+  },
+  "v2": {
+   "placed": 270,
+   "overflow": 74,
+   "cube": 0.7298553791887126,
+   "payload": 0.9876396237507354,
+   "cogInBand": true,
+   "binding": "payload",
+   "ms": 136.19654199999968
+  },
+  "v2single": {
+   "overflow": 68,
+   "cube": 0.7171428571428572
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2397,
+  "cachedRoute": false,
+  "boxes": 413,
+  "stops": 10,
+  "demandCube": 0.956289241622575,
+  "demandKg": 1.2033558690966093,
+  "v1": {
+   "placed": 308,
+   "overflow": 105,
+   "cube": 0.6771358024691359,
+   "payload": 0.8345189104448363,
+   "cogInBand": true,
+   "ms": 7.597750000000815
+  },
+  "v2": {
+   "placed": 378,
+   "overflow": 35,
+   "cube": 0.7733121693121693,
+   "payload": 0.9362580834803063,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 174.9259579999998
+  },
+  "v2single": {
+   "overflow": 49,
+   "cube": 0.7591322751322751
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2901,
+  "cachedRoute": false,
+  "boxes": 287,
+  "stops": 8,
+  "demandCube": 0.8706172839506173,
+  "demandKg": 1.20279737409367,
+  "v1": {
+   "placed": 241,
+   "overflow": 46,
+   "cube": 0.6782010582010582,
+   "payload": 0.9312855183225547,
+   "cogInBand": true,
+   "ms": 5.337916999998924
+  },
+  "v2": {
+   "placed": 272,
+   "overflow": 15,
+   "cube": 0.7288183421516755,
+   "payload": 0.9999118165784829,
+   "cogInBand": true,
+   "binding": "payload",
+   "ms": 99.92724999999882
+  },
+  "v2single": {
+   "overflow": 14,
+   "cube": 0.699273368606702
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2666,
+  "cachedRoute": false,
+  "boxes": 363,
+  "stops": 8,
+  "demandCube": 0.9129805996472663,
+  "demandKg": 1.1883744855967076,
+  "v1": {
+   "placed": 211,
+   "overflow": 152,
+   "cube": 0.6637178130511464,
+   "payload": 0.9066333529296489,
+   "cogInBand": true,
+   "ms": 4.442500000001019
+  },
+  "v2": {
+   "placed": 247,
+   "overflow": 116,
+   "cube": 0.7063562610229277,
+   "payload": 0.9557711150303748,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 111.68091599999934
+  },
+  "v2single": {
+   "overflow": 137,
+   "cube": 0.6655097001763668
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1655,
+  "cachedRoute": false,
+  "boxes": 337,
+  "stops": 6,
+  "demandCube": 0.9187795414462081,
+  "demandKg": 1.184729570840681,
+  "v1": {
+   "placed": 216,
+   "overflow": 121,
+   "cube": 0.7149911816578484,
+   "payload": 0.9999853027630804,
+   "cogInBand": true,
+   "ms": 12.22795799999949
+  },
+  "v2": {
+   "placed": 229,
+   "overflow": 108,
+   "cube": 0.7491851851851852,
+   "payload": 0.9999412110523221,
+   "cogInBand": true,
+   "binding": "payload",
+   "ms": 124.46154100000058
+  },
+  "v2single": {
+   "overflow": 16,
+   "cube": 0.6930299823633157
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1369,
+  "cachedRoute": false,
+  "boxes": 361,
+  "stops": 8,
+  "demandCube": 0.9284091710758378,
+  "demandKg": 1.1784636488340197,
+  "v1": {
+   "placed": 284,
+   "overflow": 77,
+   "cube": 0.689989417989418,
+   "payload": 0.8686458945718203,
+   "cogInBand": true,
+   "ms": 11.739207999999053
+  },
+  "v2": {
+   "placed": 329,
+   "overflow": 32,
+   "cube": 0.7291992945326279,
+   "payload": 0.8944934352341759,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 161.1455420000002
+  },
+  "v2single": {
+   "overflow": 32,
+   "cube": 0.7291992945326279
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1170,
+  "cachedRoute": false,
+  "boxes": 398,
+  "stops": 8,
+  "demandCube": 0.9081904761904762,
+  "demandKg": 1.1764648246129739,
+  "v1": {
+   "placed": 257,
+   "overflow": 141,
+   "cube": 0.6396966490299824,
+   "payload": 0.8166470703507738,
+   "cogInBand": true,
+   "ms": 6.800041999998939
+  },
+  "v2": {
+   "placed": 302,
+   "overflow": 96,
+   "cube": 0.6566490299823633,
+   "payload": 0.8328630217519102,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 128.12995899999987
+  },
+  "v2single": {
+   "overflow": 77,
+   "cube": 0.6189276895943563
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 907,
+  "cachedRoute": false,
+  "boxes": 364,
+  "stops": 8,
+  "demandCube": 0.8634567901234568,
+  "demandKg": 1.1667499510092099,
+  "v1": {
+   "placed": 300,
+   "overflow": 64,
+   "cube": 0.68331569664903,
+   "payload": 0.9333970213599847,
+   "cogInBand": true,
+   "ms": 6.611750000000029
+  },
+  "v2": {
+   "placed": 295,
+   "overflow": 69,
+   "cube": 0.7038518518518518,
+   "payload": 0.9626347246717618,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 130.59779199999866
+  },
+  "v2single": {
+   "overflow": 62,
+   "cube": 0.6847760141093474
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1822,
+  "cachedRoute": false,
+  "boxes": 367,
+  "stops": 8,
+  "demandCube": 0.8531640211640211,
+  "demandKg": 1.1634822653341186,
+  "v1": {
+   "placed": 270,
+   "overflow": 97,
+   "cube": 0.6412275132275133,
+   "payload": 0.9120321379580634,
+   "cogInBand": true,
+   "ms": 7.0242920000000595
+  },
+  "v2": {
+   "placed": 347,
+   "overflow": 20,
+   "cube": 0.7138553791887126,
+   "payload": 0.9797912992357437,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 123.04283299999952
+  },
+  "v2single": {
+   "overflow": 19,
+   "cube": 0.7125361552028219
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 49,
+  "cachedRoute": false,
+  "boxes": 385,
+  "stops": 7,
+  "demandCube": 0.8747442680776014,
+  "demandKg": 1.163114834411131,
+  "v1": {
+   "placed": 263,
+   "overflow": 122,
+   "cube": 0.6359082892416226,
+   "payload": 0.8536645110719187,
+   "cogInBand": true,
+   "ms": 8.421750000001339
+  },
+  "v2": {
+   "placed": 364,
+   "overflow": 21,
+   "cube": 0.6802045855379188,
+   "payload": 0.8373162845385069,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 135.81004199999916
+  },
+  "v2single": {
+   "overflow": 44,
+   "cube": 0.664310405643739
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2405,
+  "cachedRoute": false,
+  "boxes": 382,
+  "stops": 6,
+  "demandCube": 0.8306243386243386,
+  "demandKg": 1.1608612580834807,
+  "v1": {
+   "placed": 289,
+   "overflow": 93,
+   "cube": 0.6964514991181658,
+   "payload": 0.9957965902410356,
+   "cogInBand": true,
+   "ms": 8.603750000000218
+  },
+  "v2": {
+   "placed": 359,
+   "overflow": 23,
+   "cube": 0.6980246913580247,
+   "payload": 0.9472565157750354,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 123.27420899999925
+  },
+  "v2single": {
+   "overflow": 35,
+   "cube": 0.6727407407407408
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 437,
+  "cachedRoute": false,
+  "boxes": 351,
+  "stops": 6,
+  "demandCube": 0.8923809523809524,
+  "demandKg": 1.159920634920634,
+  "v1": {
+   "placed": 268,
+   "overflow": 83,
+   "cube": 0.6156049382716049,
+   "payload": 0.8197334901038603,
+   "cogInBand": true,
+   "ms": 7.507375000001048
+  },
+  "v2": {
+   "placed": 301,
+   "overflow": 50,
+   "cube": 0.6781728395061728,
+   "payload": 0.8825984714873603,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 131.93274999999994
+  },
+  "v2single": {
+   "overflow": 24,
+   "cube": 0.6061728395061728
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1067,
+  "cachedRoute": false,
+  "boxes": 342,
+  "stops": 6,
+  "demandCube": 0.8808465608465609,
+  "demandKg": 1.1583431314912802,
+  "v1": {
+   "placed": 276,
+   "overflow": 66,
+   "cube": 0.6295802469135803,
+   "payload": 0.8337889476778374,
+   "cogInBand": true,
+   "ms": 7.759374999999636
+  },
+  "v2": {
+   "placed": 324,
+   "overflow": 18,
+   "cube": 0.6759506172839507,
+   "payload": 0.8642367234959838,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 149.27683399999842
+  },
+  "v2single": {
+   "overflow": 55,
+   "cube": 0.6320776014109347
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2269,
+  "cachedRoute": false,
+  "boxes": 394,
+  "stops": 6,
+  "demandCube": 0.8911252204585538,
+  "demandKg": 1.1530374289633558,
+  "v1": {
+   "placed": 303,
+   "overflow": 91,
+   "cube": 0.6469770723104057,
+   "payload": 0.8519253380364495,
+   "cogInBand": true,
+   "ms": 9.135667000000467
+  },
+  "v2": {
+   "placed": 369,
+   "overflow": 25,
+   "cube": 0.6404585537918871,
+   "payload": 0.7770772094846172,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 134.74045800000022
+  },
+  "v2single": {
+   "overflow": 74,
+   "cube": 0.6108218694885361
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2379,
+  "cachedRoute": false,
+  "boxes": 343,
+  "stops": 7,
+  "demandCube": 0.859336860670194,
+  "demandKg": 1.1525818146188522,
+  "v1": {
+   "placed": 266,
+   "overflow": 77,
+   "cube": 0.6851005291005291,
+   "payload": 0.9177150695669212,
+   "cogInBand": true,
+   "ms": 5.918624999998428
+  },
+  "v2": {
+   "placed": 297,
+   "overflow": 46,
+   "cube": 0.7301728395061728,
+   "payload": 0.9700421320791689,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 120.98795900000005
+  },
+  "v2single": {
+   "overflow": 48,
+   "cube": 0.6979964726631394
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 2926,
+  "cachedRoute": false,
+  "boxes": 355,
+  "stops": 9,
+  "demandCube": 0.8340952380952381,
+  "demandKg": 1.1517244757985492,
+  "v1": {
+   "placed": 232,
+   "overflow": 123,
+   "cube": 0.6430828924162257,
+   "payload": 0.9111943954536545,
+   "cogInBand": true,
+   "ms": 5.504209000000628
+  },
+  "v2": {
+   "placed": 285,
+   "overflow": 70,
+   "cube": 0.7189276895943563,
+   "payload": 0.9963207916911617,
+   "cogInBand": true,
+   "binding": "payload",
+   "ms": 129.63654099999985
+  },
+  "v2single": {
+   "overflow": 93,
+   "cube": 0.6501022927689595
+  }
+ },
+ {
+  "set": "heavy",
+  "seed": 1038,
+  "cachedRoute": false,
+  "boxes": 307,
+  "stops": 6,
+  "demandCube": 0.8328465608465608,
+  "demandKg": 1.147628845776994,
+  "v1": {
+   "placed": 258,
+   "overflow": 49,
+   "cube": 0.6820388007054674,
+   "payload": 0.9669949049578673,
+   "cogInBand": true,
+   "ms": 6.733249999999316
+  },
+  "v2": {
+   "placed": 297,
+   "overflow": 10,
+   "cube": 0.7048465608465608,
+   "payload": 0.9465902410346849,
+   "cogInBand": true,
+   "binding": "space",
+   "ms": 130.54591699999946
+  },
+  "v2single": {
+   "overflow": 17,
+   "cube": 0.6831463844797178
+  }
+ }
+]

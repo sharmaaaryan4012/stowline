@@ -26,7 +26,7 @@ const jsonLd = {
   featureList: [
     "Seeded daily orders, shareable by URL",
     "Stop order and truck route from openrouteservice (driving-hgv)",
-    "Last in, first out trailer zones by stop",
+    "Multi-drop load order: each stop unloads without moving later freight",
     "Support, stack-load, payload and centre of gravity checks",
     "3D trailer, warehouse floor and route map on one timeline",
   ],
