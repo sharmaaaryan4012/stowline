@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { kg, type Model } from "@/lib/model";
-import { ACCENT, INK, stopColor } from "@/lib/palette";
+import { ACCENT, AIRBAG, INK, stopColor, VOID_FILL } from "@/lib/palette";
 
 import { CartonIso } from "./carton-iso";
 
@@ -60,8 +60,9 @@ export function ViewerKey() {
             <Row swatch={<CartonIso l={24} w={18} h={14} scale={0.8} width={36} height={30} band />} label="Fragile" note="light band across the top" />
             <Row swatch={<CartonIso l={24} w={18} h={14} scale={0.8} width={36} height={30} cross />} label="High value" note="light cross on the top" />
             <Row swatch={sw(28, 20, <rect x="2" y="2" width="24" height="16" fill="#c9b89a" stroke={ACCENT} strokeWidth="2.5" />)} label="Box just loaded" />
-            <Row swatch={sw(28, 20, <rect x="4" y="2" width="20" height="16" fill="#e6dfcf" stroke="var(--rule)" />)} label="Airbag" note="fills a gap of 3 to 18 in" />
-            <Row swatch={sw(28, 20, <rect x="12" y="1" width="4" height="18" fill={INK} />)} label="Load bar" note="holds the open face" />
+            <Row swatch={sw(28, 20, <rect x="4" y="2" width="20" height="16" fill={AIRBAG} stroke={INK} strokeOpacity="0.35" />)} label="Airbag" note="fills a gap of 3 to 18 in" />
+            <Row swatch={sw(28, 20, <rect x="4" y="2" width="20" height="16" fill={VOID_FILL} stroke={INK} strokeOpacity="0.35" />)} label="Void fill" note="blocks a wider gap" />
+            <Row swatch={sw(28, 20, <rect x="2" y="8" width="24" height="4" fill={INK} />)} label="Load bar" note="across the trailer at a face or step" />
             <Row
               swatch={sw(
                 36,

@@ -52,7 +52,7 @@ Four steps, in the order the problem is solved: plan the route, check the cargo,
 - **Route first**: stop order from openrouteservice's optimization endpoint (VROOM) with the `driving-hgv` profile, and the road polyline from openrouteservice directions with the tractor-trailer's length, width, height and weight as restrictions.
 - **One or two trucks**: when a day's freight is more than one van can carry at a practical fill (65% of the cube or 95% of the payload), openrouteservice optimization gets two vehicles with cube and weight capacities, so each truck has its own stops, road route and load plan. Without a routing key the stops are split by sweep angle from the depot under the same capacities. Truck 1 / Truck 2 tabs on the Load and Explain steps switch the 3D view, floor, sequence and figures; both routes show on the map in their own colours.
 - **Stable walls, no stop walls**: freight is loaded in walls across the full 100 in width, floor to ceiling, each tight against the nose or the wall before it. The last stop is loaded first, and at every stop no freight for a later stop sits on top of that stop's freight or between it and the door; an earlier stop's cartons may ride on top of a later stop's, so stops share walls instead of ending in one.
-- **Securement**: dunnage airbags in every gap of 3 to 18 in, a load bar across the open face that the driver moves up after each stop, and a plain-words note on how that meets the FMCSA cargo securement rules (49 CFR 393.100 to 393.136).
+- **Securement**: dunnage airbags in every gap of 3 to 18 in, void fill in wider gaps, load bars at the door, at each stop's face and across steps in the face, and a plain-words note on how that meets the FMCSA cargo securement rules (49 CFR 393.100 to 393.136).
 - **Real constraints**: at least 75% base support, nothing stacked on fragile or high-value cartons, a stack-load limit per carton size passed down through every box underneath, the 45,000 lb payload limit, and a longitudinal centre of gravity kept in a 40% to 60% band.
 - **Four guided steps**: Route (the map is the hero, with the delivery order beside it), Cargo (carton catalog drawn to scale, space and weight against one trailer, and the one-or-two-truck decision with its reason), Load (3D trailer or warehouse floor on one timeline, a card for the current box with the rule that put it there, and a legend), Explain (outcome, the rules in plain language with links into the 3D view, securement, and a searchable load sequence). The URL keeps the day, step, box and truck, so any view can be shared.
 - **Map**: MapLibre GL with an OpenFreeMap basemap, the depot, numbered stops and the road route. Selecting a stop highlights its freight in the trailer.
@@ -66,7 +66,7 @@ Four steps, in the order the problem is solved: plan the route, check the cargo,
 
 1. **Generate.** A 32-bit mulberry32 RNG seeded from the URL (default: today's date in Central time) picks 6 to 10 stops from a pool of 32 commercial locations around the Twin Cities, then 40 to 76 orders. Each order is cartons from a fixed catalog of six sizes, or (about 20% of orders) 1 to 3 standard 48 x 40 in pallets. About 26% of days need a second truck and about 8% are over one truck's planned payload on weight alone. About 8% of cartons are fragile and about 5% high value.
 2. **Route.** `GET /api/route?day=<seed>` rebuilds the stop set from the seed on the server, so the routing key is only spent on the app's own days. `lib/dispatch.ts` decides one truck or two from the day's cube and weight. The result is cached by a hash of the stops and their freight: in memory, then in committed files under `data/route-cache/`, then a live openrouteservice call (optimization with one or two capacitated vehicles, then directions per truck).
-3. **Pack.** `lib/packing/pack.ts` packs each truck. It loads the last stop first and builds walls: a wall's depth comes from the next box in hand, and slots inside it are filled lowest first, then nose-most, then left-most, each with the box that fills it best. A slot is only taken if it is reachable from the door at that moment, its box rests on at least 75% support with no overhang over bare floor, nothing goes on fragile or high-value cartons, stacking limits hold down the column, and a stack taller than three times its base is braced by a neighbour or the sidewall. Fragile and high-value cartons may cap a column that is already within 8 in of the ceiling instead of waiting for the end of their stop. Several strategies (how deep each wall is, lowest-first or column-by-column filling, whether to keep usable headroom), each with two box orderings and then seeded restarts, are packed under a fixed work budget: the first plan that loads everything wins, otherwise the one with the most cube. `lib/packing/secure.ts` then places airbags in the gaps and load bars at the open face.
+3. **Pack.** `lib/packing/pack.ts` packs each truck. It loads the last stop first and builds walls across eight 12.5 in lanes: 25 in deep for cartons, 40 in for pallets, with boxes of one size in a row to fill the depth. The lowest run of lanes fills first and each level keeps one height, so tops come out flat. A box is only placed if it is reachable from the door at that moment, at least 75% of its base is supported and no point of it is more than 2.5 in from a box underneath, nothing goes on fragile or high-value cartons, stacking limits hold down every path to the floor, and a stack taller than three times its base has a neighbour or wall within 3 in. Fragile and high-value cartons load last in their stop unless they top out a column within 24 in of the wall height. Wall heights of 108, 96, 84, 72 and 60 in are tried and the plan with the most freight wins. `lib/packing/secure.ts` then walks every side of every box: airbags in gaps of 3 to 18 in, void fill in wider ones, load bars at the door, each stop's face and steps in the face. `lib/packing/audit.ts` checks the result independently.
 4. **Balance.** It computes the centre of gravity and the kingpin and tandem split. If the load sits ahead of the 40% band and there is free floor, the whole load moves back toward the door and the void at the nose is flagged for bracing.
 5. **Play.** The placements become the load sequence that drives the floor animation, the 3D trailer and the step list.
 
@@ -121,8 +121,9 @@ graph TD
 | Multi-drop accessibility, not stop zones | v1 gave each stop one contiguous slice ending at a straight wall. Letting stops share slices, while keeping every stop unloadable from the door, placed 344 more boxes over 34 cached days and halved overflow on heavy days ([docs/packing-v2.md](docs/packing-v2.md)). |
 | Stable walls over the densest score | v2's score filled wherever a box fitted and let boxes hang over bare floor, so towers stood with gaps between them. v3 builds walls and refuses overhangs over open floor: trapped space under the top fell from 34 ft3 to 8 ft3 per load and boxes with an open side from 56% to 40% ([docs/packing-v3.md](docs/packing-v3.md)). |
 | A strategy portfolio over a single rule | No one wall rule suits every day. v4 tries several under one budget with v3's first, and lets fragile cartons cap nearly full columns. A day whose cartons fill 65% of the trailer now fits in one trailer 24 times in 25, against 18 for v3 ([docs/packing-v4.md](docs/packing-v4.md)). |
+| Solid loads over open gaps | v4 drew airbags in gaps up to 18 in and only counted wider ones, so most boxes had a side nothing held. v5 uses modular cartons and 12.5 in lanes so walls close across the width, fills every wider gap with void fill, and puts load bars at every stop's face and every step. An audit that does not reuse the securement code checks every box side ([docs/packing-v5.md](docs/packing-v5.md)). |
 | A second truck instead of overflow | Dispatch plans each truck to the share the packer fits reliably, 65% of the cube, and sends a second one when the day needs more. The brief's 75% to 80% was not reached with every loading rule kept. |
-| Fixed work budget for restarts | The packer tries several strategies and orderings, but stops after a fixed number of geometry checks, so the same day always gives the same plan and the slowest cached day packs in 270 ms in a browser. |
+| Several wall heights, one winner | The packer tries five wall heights and keeps the plan with the most freight, then the least dunnage, so the same day always gives the same plan; the slowest truck over 582 packs in 354 ms in Node. |
 | Yaw-only rotation | Cartons stay "this side up". The packer may turn a box on the floor but never tip it. |
 | Stack load passed down the whole column | A box resting on two others shares its weight by contact area, and that share is checked against every box beneath, not only the one directly under it. |
 | Seeded days in the URL | Any plan can be shared, reproduced and tested. Same seed, same orders, same route, same load. |
@@ -137,15 +138,17 @@ The trailer (`lib/packing/trailer.ts`) is a typical 53 ft dry van interior from 
 
 | Carton | Size (in) | Weight (kg) | Max load on top (kg) |
 | --- | --- | --- | --- |
-| Small | 12 x 10 x 8 | 2 to 7 | 35 |
-| Medium | 18 x 14 x 12 | 4 to 14 | 70 |
-| Large | 24 x 18 x 16 | 8 to 22 | 110 |
-| Extra-large | 30 x 24 x 20 | 12 to 32 | 150 |
-| Flat | 36 x 24 x 8 | 6 to 18 | 60 |
-| Tall | 20 x 16 x 30 | 10 to 26 | 90 |
+| Small | 12.5 x 12.5 x 9 | 2 to 7 | 35 |
+| Medium | 25 x 12.5 x 12 | 4 to 14 | 70 |
+| Large | 25 x 25 x 12 | 8 to 22 | 110 |
+| Extra-large | 25 x 25 x 24 | 12 to 32 | 150 |
+| Flat | 37.5 x 25 x 9 | 6 to 18 | 60 |
+| Tall | 25 x 12.5 x 36 | 10 to 26 | 90 |
 | Pallet | 48 x 40 x 50 | 250 to 650 | 900 |
 
-Over the 32 days with cached openrouteservice routes (Dec 3 2026 to Jan 3 2027, 8,882 boxes), v4 with dispatch used 44 trucks (12 two-truck days) and left nothing at the dock, against 48 trucks and 13 boxes left on 2 days for v3 (and 179 boxes on 13 days for v2 in one trailer). Per truck it used 43% of the cube on average (max 65%, v3 39% and 60%), kept the centre of gravity in band on all 44 loads, placed about 34 airbags per truck, and packed a whole day in 27 ms median, 199 ms at worst in Node. In one trailer, days whose cartons fill 65% to 70% of it now fit 17 times in 25 (v3: 8). On the 20 heaviest of 3,000 generated days both use two trucks and leave nothing behind. Full method and tables: [docs/packing-v4.md](docs/packing-v4.md); the walls and securement rules are in [docs/packing-v3.md](docs/packing-v3.md) and the v1 to v2 change in [docs/packing-v2.md](docs/packing-v2.md). The packer is a greedy heuristic with restarts, not an optimal solver.
+Carton footprints are multiples of 12.5 in, so any mix tiles the 100 in width with no gap, and the heights stack to the 108 in door in many ways (the idea behind modular packaging standards such as ISO 3394). No carton is taller than three times its narrow side. The pallet stays 48 x 40 in because that is what customers ship on.
+
+Over the 32 days with cached openrouteservice routes (Dec 3 2026 to Jan 3 2027, 8,882 boxes), v5 with dispatch used 47 trucks (15 two-truck days), left nothing at the dock and used 42% of the cube per truck. An independent audit finds no box with a loose side: every side is within 3 in of a box, an airbag, void fill, a wall or a load bar over its lower half. Void fill takes about 11% of the trailer, space that was open air before. On 432 days (582 trucks) v4 left 60% of boxes with a loose side on the same cartons and v5 none, at the same 44% cube per truck; the slowest truck packs in 354 ms in Node. Full method and tables: [docs/packing-v5.md](docs/packing-v5.md); earlier versions in [docs/packing-v4.md](docs/packing-v4.md), [docs/packing-v3.md](docs/packing-v3.md) and [docs/packing-v2.md](docs/packing-v2.md). The packer is a greedy heuristic, not an optimal solver.
 
 ---
 
@@ -191,8 +194,8 @@ stowline/
 ├── public/                      # llms.txt, llms-full.txt, Open Graph image
 ├── data/route-cache/            # Precomputed routes, one file per dispatched day
 ├── scripts/precompute-routes.mjs
-├── bench/                       # Packer benchmarks, v1 to v4 (not part of npm test)
-└── docs/                        # packing-v2.md to packing-v4.md, UX notes, screenshots
+├── bench/                       # Packer benchmarks, v1 to v5 (not part of npm test)
+└── docs/                        # packing-v2.md to packing-v5.md, UX notes, screenshots
 ```
 
 ---
@@ -214,8 +217,8 @@ npm test
 # Production build
 npm run build
 
-# Packer benchmark, v3 against v4 with dispatch (writes bench/results-v4.json)
-npx vitest run -c bench/vitest.config.mts --root . bench/compare-v4.test.ts
+# Packer benchmark, v4 against v5 (writes bench/results-v5.json)
+npx vitest run -c bench/vitest.config.mts --root . bench/compare-v5.test.ts
 ```
 
 ### Routing key (optional)

@@ -70,7 +70,7 @@ export function CargoStep({ day, onBack, onNext }: { day: DayModel | null; onBac
       why = cubeOver && kgOver
         ? `The cartons fill ${pct(data.cubeShare)} of one trailer's space and weigh ${pct(data.kgShare)} of its legal payload, past the ${pct(PLAN_CUBE_SHARE)} and ${pct(PLAN_PAYLOAD_SHARE)} a trailer is planned to.`
         : cubeOver
-        ? `The cartons fill ${pct(data.cubeShare)} of one trailer's space. A trailer is planned to ${pct(PLAN_CUBE_SHARE)}: keeping every stop reachable from the door, stacking only on firm support and leaving room for airbags takes the rest.`
+        ? `The cartons fill ${pct(data.cubeShare)} of one trailer's space. A trailer is planned to ${pct(PLAN_CUBE_SHARE)}: keeping every stop reachable from the door, stacking only on flat, firm support and the dunnage that fills the gaps take the rest.`
         : kgOver
           ? `The cartons weigh ${pct(data.kgShare)} of one trailer's legal payload, past the ${pct(PLAN_PAYLOAD_SHARE)} a trailer is planned to.`
           : "The routing service split the stops between two trucks.";

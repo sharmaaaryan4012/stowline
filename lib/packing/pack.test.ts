@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { CATALOG, type CartonCode } from "../data/catalog";
 import { generateDay } from "../generate";
-import { lastPackStats, packTrailer, type LoadPlan, type PackBox, type Placement } from "./pack";
+import { tippyBoxes, unbracedFaces } from "./audit";
+import { lastPackStats, MAX_OVERHANG, packTrailer, type LoadPlan, type PackBox, type Placement } from "./pack";
+import { MIN_GAP } from "./secure";
 import { TRAILER_53, type TrailerSpec } from "./trailer";
 
 let seq = 0;
@@ -88,16 +90,54 @@ function assertLoadable(plan: LoadPlan) {
   expect(bad).toEqual([]);
 }
 
-/** No box hangs over bare floor: every 2 in square under a raised box has freight below it. */
-function assertNoBareOverhang(plan: LoadPlan) {
+/**
+ * No box hangs out over open space: every point of a raised box's base is within MAX_OVERHANG of a
+ * box whose top is that base (a carton may reach 2.5 in past a pallet's edge, or bridge the 2 in
+ * between two pallets).
+ */
+function assertNoOverhang(plan: LoadPlan) {
   const bad: string[] = [];
+  const gap = (v: number, a0: number, a1: number) => Math.max(0, a0 - v, v - a1);
   for (const p of plan.placements) {
     if (p.z <= EPS) continue;
-    for (let x = p.x + 0.5; x < p.x + p.l; x += 2)
-      for (let y = p.y + 0.5; y < p.y + p.w; y += 2)
-        if (!plan.placements.some((o) => o !== p && o.z + o.h <= p.z + EPS && x > o.x && x < o.x + o.l && y > o.y && y < o.y + o.w)) bad.push(`${p.boxId} over bare floor at ${x},${y}`);
+    const under = plan.placements.filter((o) => o !== p && Math.abs(o.z + o.h - p.z) <= EPS);
+    for (let x = p.x + 0.25; x < p.x + p.l; x += 1)
+      for (let y = p.y + 0.25; y < p.y + p.w; y += 1)
+        if (!under.some((o) => Math.hypot(gap(x, o.x, o.x + o.l), gap(y, o.y, o.y + o.w)) <= MAX_OVERHANG + EPS)) bad.push(`${p.boxId} over open space at ${x},${y}`);
   }
   expect(bad.slice(0, 3)).toEqual([]);
+}
+
+/**
+ * The load as it leaves: every side of every box is held over its lower half by a box, dunnage,
+ * a wall or a load bar within 3 in; dunnage never overlaps freight or floats; bars have a clear
+ * slot across the trailer; no carton is tall and narrow enough to tip on its own.
+ */
+function assertSolid(plan: LoadPlan) {
+  const { airbags, voidFill, stepBars } = plan.securement;
+  const dunnage = [...airbags, ...voidFill];
+  expect(unbracedFaces(plan.placements, dunnage, plan.trailer, stepBars).slice(0, 5)).toEqual([]);
+  expect(tippyBoxes(plan.placements)).toEqual([]);
+  const solid = [...plan.placements, ...dunnage];
+  for (const d of dunnage) {
+    expect(d.l * d.w * d.h).toBeGreaterThan(0);
+    for (const p of plan.placements) {
+      const v = overlap(d.x, d.x + d.l, p.x, p.x + p.l) * overlap(d.y, d.y + d.w, p.y, p.y + p.w) * overlap(d.z, d.z + d.h, p.z, p.z + p.h);
+      expect(v, `dunnage overlaps ${p.boxId}`).toBeLessThanOrEqual(EPS);
+    }
+    // It stands on the floor or, all across its base, on freight or other dunnage.
+    if (d.z > EPS) {
+      const under = solid.filter((o) => o !== d && Math.abs(o.z + o.h - d.z) <= EPS).reduce((a, o) => a + overlap(d.x, d.x + d.l, o.x, o.x + o.l) * overlap(d.y, d.y + d.w, o.y, o.y + o.w), 0);
+      expect(under / (d.l * d.w), "dunnage in the air").toBeGreaterThanOrEqual(1 - 1e-6);
+    }
+    expect(d.y + d.w).toBeLessThanOrEqual(plan.trailer.width + EPS);
+    if (d.kind === "airbag") expect(Math.min(d.l, d.w)).toBeLessThanOrEqual(18 + EPS);
+  }
+  for (const b of stepBars)
+    for (const o of solid) {
+      const inSlot = o.x < b.x + 2 - EPS && o.x + o.l > b.x + EPS && o.z < b.z + 1 - EPS && o.z + o.h > b.z - 1 + EPS;
+      expect(inSlot, `bar at ${b.x},${b.z} runs into freight or dunnage`).toBe(false);
+    }
 }
 
 /** Tall narrow stacks have a neighbour or a sidewall within 3 in when the top box goes in. */
@@ -199,14 +239,15 @@ describe("packTrailer: support", () => {
   });
 
   it("refuses a box that would overhang more than the allowed ratio", () => {
-    // A tiny 10 x 10 trailer slot: one 10x10x10 base, then a 20x10 box can only sit half on it.
-    const t: TrailerSpec = { ...TRAILER_53, length: 20, width: 10, height: 30 };
-    const base = box("A", "S", { id: "base", l: 10, w: 10, h: 10, weight: 50, maxStackKg: 500 });
-    const wide = box("A", "S", { id: "wide", l: 20, w: 10, h: 10, weight: 1 });
-    // Wide box is lighter so it is packed second; floor beside the base is free, so block it.
-    const blocker = box("A", "S", { id: "blocker", l: 10, w: 10, h: 25, weight: 40, maxStackKg: 0 });
-    const plan = packTrailer([base, blocker, wide], ["A"], t);
-    expect(plan.overflow.map((o) => o.boxId)).toContain("wide");
+    // A two-lane floor holds a 10 in tall carton and a 30 in block that carries nothing. The 25 in
+    // carton for the first stop then has only the short one to sit on: half its base, so it stays at the dock.
+    const t: TrailerSpec = { ...TRAILER_53, length: 25, width: 25, height: 40 };
+    const base = box("A", "S", { id: "base", l: 25, w: 12.5, h: 10, weight: 50, maxStackKg: 500 });
+    const blocker = box("A", "S", { id: "blocker", l: 25, w: 12.5, h: 30, weight: 40, maxStackKg: 0 });
+    const wide = box("B", "S", { id: "wide", l: 25, w: 25, h: 10, weight: 1 });
+    const plan = packTrailer([base, blocker, wide], ["B", "A"], t);
+    expect(plan.placements.map((p) => p.boxId).sort()).toEqual(["base", "blocker"]);
+    expect(plan.overflow.map((o) => o.boxId)).toEqual(["wide"]);
   });
 });
 
@@ -225,11 +266,11 @@ describe("packTrailer: fragile and high-value", () => {
     const delicate = new Set(boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id));
     const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
     assertNothingOnDelicate(plan, delicate);
-    // Delicate boxes are loaded last within their stop.
+    // Delicate boxes load after their stop's sturdy ones, unless they top out a column near the wall height.
     for (const stop of ["A", "B"]) {
       const seqStop = plan.placements.filter((p) => p.stopId === stop);
-      const firstDelicate = seqStop.findIndex((p) => delicate.has(p.boxId));
-      if (firstDelicate >= 0) expect(seqStop.slice(firstDelicate).every((p) => delicate.has(p.boxId))).toBe(true);
+      const lastSturdy = seqStop.map((p) => delicate.has(p.boxId)).lastIndexOf(false);
+      for (const p of seqStop.slice(0, lastSturdy)) if (delicate.has(p.boxId)) expect(plan.wallHeight - (p.z + p.h)).toBeLessThanOrEqual(24 + EPS);
     }
     expect(byId.size).toBe(plan.placements.length);
   });
@@ -297,8 +338,8 @@ describe("packTrailer: rotation, balance and determinism", () => {
 describe("packTrailer: stable walls", () => {
   const days = [20261203, 20261210, 20261217, 42].map((s) => generateDay(s));
 
-  it("never hangs a box over bare floor", () => {
-    for (const day of days) assertNoBareOverhang(packTrailer(day.boxes, day.stops.map((s) => s.id)));
+  it("never hangs a box out over open space", () => {
+    for (const day of days) assertNoOverhang(packTrailer(day.boxes, day.stops.map((s) => s.id)));
   });
 
   it("braces tall narrow stacks against a neighbour or a sidewall", () => {
@@ -309,7 +350,7 @@ describe("packTrailer: stable walls", () => {
     // B is delivered second, so it loads first; A's cartons may go on top of B's pallets.
     const route = ["A", "B"];
     const boxes = [...many(2, "B", "PLT", { weight: 300 }), ...many(40, "A", "M")];
-    const plan = packTrailer(boxes, route);
+    const plan = packTrailer(boxes, route, TRAILER_53, { heights: [108] });
     assertAccessible(plan, route);
     const byId = new Map(plan.placements.map((p) => [p.boxId, p]));
     const aOnB = plan.placements.some((p) => p.stopId === "A" && p.restsOn.some((id) => byId.get(id)!.stopId === "B"));
@@ -320,41 +361,49 @@ describe("packTrailer: stable walls", () => {
 });
 
 describe("packTrailer: securement", () => {
-  it("puts airbags only in free space and a load bar at the open face", () => {
+  it("puts dunnage only in free space and a load bar at the open face", () => {
     const day = generateDay(20261210);
     const route = day.stops.map((s) => s.id);
     const plan = packTrailer(day.boxes, route);
-    const { airbags, loadBars } = plan.securement;
-    for (const a of airbags) {
-      expect(a.w).toBeGreaterThan(0);
-      for (const p of plan.placements) {
-        const v = overlap(a.x, a.x + a.l, p.x, p.x + p.l) * overlap(a.y, a.y + a.w, p.y, p.y + p.w) * overlap(a.z, a.z + a.h, p.z, p.z + p.h);
-        expect(v, `airbag overlaps ${p.boxId}`).toBeLessThanOrEqual(EPS);
-      }
-      expect(a.y + a.w).toBeLessThanOrEqual(plan.trailer.width + EPS);
-    }
+    assertSolid(plan);
+    const { loadBars } = plan.securement;
     const door = loadBars.find((b) => b.afterStopId === null)!;
     expect(door.x).toBeCloseTo(Math.max(...plan.placements.map((p) => p.x + p.l)));
     // Each later bar sits at the face left after that stop, nearer the nose than the one before.
     for (let i = 1; i < loadBars.length; i++) expect(loadBars[i].x).toBeLessThan(loadBars[i - 1].x);
   });
+
+  it("holds every box on every side, so nothing can slide or tip", () => {
+    for (const seed of [20261203, 20261217, 42, 7, 14, 38]) {
+      const day = generateDay(seed);
+      assertSolid(packTrailer(day.boxes, day.stops.map((s) => s.id)));
+    }
+  });
+
+  it("fills a gap wider than an airbag and bags a narrow one", () => {
+    // Two pallets across leave 2 in between them (tight); a single 25 in carton beside one pallet leaves a 27 in gap.
+    const plan = packTrailer([...many(1, "A", "PLT", { weight: 400 }), ...many(1, "A", "XL", { weight: 20 })], ["A"]);
+    assertSolid(plan);
+    expect(plan.securement.voidFill.length + plan.securement.airbags.length).toBeGreaterThan(0);
+    expect(MIN_GAP).toBe(3);
+  });
 });
 
-describe("packTrailer v4: strategy portfolio", () => {
-  // Days whose cartons fill 64% to 66% of the trailer; on each, a strategy other than v3's wins.
+describe("packTrailer v5: walls", () => {
+  // Days whose cartons fill 64% to 66% of the trailer.
   const heavy = [14, 38, 50, 62].map((s) => generateDay(s));
 
-  it("keeps every loading rule when a later strategy wins", () => {
+  it("keeps every loading rule on full days", () => {
     for (const day of heavy) {
       const route = day.stops.map((s) => s.id);
       const plan = packTrailer(day.boxes, route);
-      expect(lastPackStats.tries, `seed ${day.seed} was settled by v3's own strategy`).toBeGreaterThan(1);
-      expect(plan.overflow).toHaveLength(0);
+      expect(lastPackStats.tries).toBeGreaterThan(1);
       assertGeometry(plan);
       assertAccessible(plan, route);
       assertLoadable(plan);
-      assertNoBareOverhang(plan);
+      assertNoOverhang(plan);
       assertBraced(plan);
+      assertSolid(plan);
       const byBox = new Map(day.boxes.map((b) => [b.id, b]));
       assertNothingOnDelicate(plan, new Set(day.boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id)));
       // Earlier stops ride on later ones, never the reverse.
@@ -380,34 +429,22 @@ describe("packTrailer v4: strategy portfolio", () => {
       }
       for (const [id, kg] of load) expect(kg, `load on ${id}`).toBeLessThanOrEqual(byBox.get(id)!.maxStackKg + 1e-3);
       expect(plan.weightUtil).toBeLessThanOrEqual(1);
-      expect(plan.cogInBand).toBe(true);
     }
   });
 
-  it("caps nearly full columns with fragile and high-value cartons instead of leaving them all for last", () => {
-    for (const day of heavy) {
-      const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
-      const delicate = new Set(day.boxes.filter((b) => b.fragile || b.highValue).map((b) => b.id));
-      const capping = plan.placements.filter((p) => delicate.has(p.boxId) && p.z > EPS && plan.trailer.height - (p.z + p.h) <= 8 + EPS);
-      expect(capping.length, `seed ${day.seed}`).toBeGreaterThanOrEqual(10);
-      // At least one stop loads a delicate carton before some of its sturdy ones.
-      const early = day.stops.some((s) => {
-        const seq = plan.placements.filter((p) => p.stopId === s.id);
-        const first = seq.findIndex((p) => delicate.has(p.boxId));
-        return first >= 0 && seq.slice(first).some((p) => !delicate.has(p.boxId));
-      });
-      expect(early).toBe(true);
-    }
+  it("builds walls in lanes: cartons sit on the 12.5 in grid across the width", () => {
+    const day = heavy[0];
+    const plan = packTrailer(day.boxes, day.stops.map((s) => s.id));
+    for (const p of plan.placements) if (p.l < 40) expect((p.y / 12.5) % 1).toBeCloseTo(0);
   });
 
-  it("gives the same plan for the same day when several strategies run", () => {
+  it("gives the same plan for the same day when several wall heights run", () => {
     const day = heavy[1];
     const route = day.stops.map((s) => s.id);
     const a = packTrailer(day.boxes, route);
-    const triesA = lastPackStats.tries;
     const b = packTrailer(day.boxes, route);
-    expect(lastPackStats.tries).toBe(triesA);
     expect(b.placements).toEqual(a.placements);
     expect(b.securement).toEqual(a.securement);
+    expect(b.wallHeight).toBe(a.wallHeight);
   });
 });

@@ -23,3 +23,7 @@ export const ACCENT = "#a8501e";
 
 /** Route line colours for truck 1 and truck 2. */
 export const TRUCK_COLORS = [INK, ACCENT];
+
+/** Dunnage in the 3D trailer: airbags pale kraft, void fill (blocking, foam) warm grey. */
+export const AIRBAG = "#e6dfcf";
+export const VOID_FILL = "#9d978a";

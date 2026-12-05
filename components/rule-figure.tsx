@@ -1,8 +1,7 @@
 import type { RuleId } from "@/lib/reasons";
-import { ACCENT, INK, stopColor } from "@/lib/palette";
+import { ACCENT, AIRBAG, INK, stopColor, VOID_FILL } from "@/lib/palette";
 
 const BOX = "#c9b89a";
-const PALE = "#e6dfcf";
 
 /** A small schematic for each packing rule. Side views have the nose at the left and the door at the right. */
 export function RuleFigure({ rule }: { rule: RuleId }) {
@@ -36,9 +35,9 @@ export function RuleFigure({ rule }: { rule: RuleId }) {
           <line x1="10" y1="56" x2="102" y2="56" stroke={INK} />
           <rect x="22" y="34" width="34" height="22" fill={BOX} stroke={INK} />
           <rect x="56" y="34" width="34" height="22" fill={BOX} stroke={INK} />
-          <rect x="30" y="12" width="48" height="22" fill={BOX} stroke={ACCENT} strokeWidth="2" />
-          <path d="M30 34h48" stroke={INK} strokeWidth="3" />
-          <text x="96" y="10" textAnchor="end" fontSize="8.5" fill={INK} fontFamily="var(--font-plex-mono)">75%+</text>
+          <rect x="22" y="12" width="68" height="22" fill={BOX} stroke={ACCENT} strokeWidth="2" />
+          <path d="M22 34h68" stroke={INK} strokeWidth="3" />
+          <text x="96" y="9" textAnchor="end" fontSize="8.5" fill={INK} fontFamily="var(--font-plex-mono)">flat</text>
         </g>
       ) : rule === "delicate-top" ? (
         <g>
@@ -51,15 +50,15 @@ export function RuleFigure({ rule }: { rule: RuleId }) {
         </g>
       ) : rule === "braced" ? (
         <g>
-          {/* top view: walls, boxes tight to them, an airbag in the gap, the load bar across the face */}
+          {/* top view: sidewalls, boxes tight on lanes, an airbag, void fill, the load bar across the face */}
           <path d="M4 8h100M4 56h100" stroke={INK} strokeWidth="1.5" />
-          <rect x="8" y="9" width="30" height="22" fill={BOX} stroke={INK} />
-          <rect x="8" y="31" width="30" height="24" fill={BOX} stroke={INK} />
+          <rect x="8" y="9" width="30" height="23" fill={BOX} stroke={INK} />
+          <rect x="8" y="32" width="30" height="23" fill={BOX} stroke={INK} />
           <rect x="38" y="9" width="30" height="16" fill={BOX} stroke={INK} />
-          <rect x="38" y="35" width="30" height="20" fill={BOX} stroke={INK} />
-          <rect x="40" y="26" width="26" height="8" fill={PALE} stroke="var(--rule)" />
-          <rect x="72" y="8" width="3" height="48" fill={INK} />
-          <text x="78" y="35" fontSize="8.5" fill={INK} fontFamily="var(--font-plex-mono)">bar</text>
+          <rect x="38" y="25" width="30" height="6" fill={AIRBAG} stroke={INK} strokeOpacity="0.4" />
+          <rect x="38" y="31" width="30" height="24" fill={VOID_FILL} stroke={INK} strokeOpacity="0.4" />
+          <rect x="70" y="8" width="3" height="48" fill={INK} />
+          <text x="77" y="35" fontSize="8.5" fill={INK} fontFamily="var(--font-plex-mono)">bar</text>
         </g>
       ) : (
         <g>

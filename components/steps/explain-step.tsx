@@ -3,6 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 
 import { cartonLabel, ftIn, kg, pct, type DayModel, type Model } from "@/lib/model";
+import { unbracedFaces } from "@/lib/packing/audit";
 import { stopColor } from "@/lib/palette";
 import { RULE_LABEL, RULES, ruleExamples, type Reason } from "@/lib/reasons";
 
@@ -59,30 +60,51 @@ function Outcomes({ model }: { model: Model }) {
 }
 
 function Securement({ model }: { model: Model }) {
-  const { airbags, loadBars, wideGaps } = model.plan.securement;
+  const { airbags, voidFill, loadBars, stepBars, voidVolume } = model.plan.securement;
   const door = loadBars.find((b) => b.afterStopId === null);
   const stopBars = loadBars.filter((b) => b.afterStopId !== null);
+  const t = model.plan.trailer;
+  // Checked here from the finished plan, independently of how the securement was worked out.
+  const loose = useMemo(() => unbracedFaces(model.plan.placements, [...airbags, ...voidFill], t, stepBars).length, [model, airbags, voidFill, t, stepBars]);
+  const faces = model.plan.placements.length * 4;
   return (
     <div className="max-w-[760px] space-y-2 text-sm leading-relaxed text-ink-2">
       <ul className="space-y-1 text-ink">
+        <li className={loose ? "text-warn" : undefined}>
+          {loose ? (
+            <>
+              <span className="font-mono">{loose}</span> of <span className="font-mono">{faces.toLocaleString("en-US")}</span> box sides not held within 3 in
+            </>
+          ) : (
+            <>
+              All <span className="font-mono">{faces.toLocaleString("en-US")}</span> box sides held within 3 in, so no box can slide or tip
+            </>
+          )}
+        </li>
         <li>
           <span className="font-mono">{airbags.length}</span> airbag{airbags.length === 1 ? "" : "s"} in gaps of 3 to 18 in
         </li>
+        <li>
+          <span className="font-mono">{voidFill.length}</span> void fill block{voidFill.length === 1 ? "" : "s"} in wider gaps,{" "}
+          <span className="font-mono">{Math.round(voidVolume / 1728).toLocaleString("en-US")} cu ft</span> or{" "}
+          <span className="font-mono">{pct(voidVolume / (t.length * t.width * t.height))}</span> of the trailer
+        </li>
+        {stepBars.length ? (
+          <li>
+            <span className="font-mono">{stepBars.length}</span> load bar{stepBars.length === 1 ? "" : "s"} across steps, where a wall ends higher than the freight next to it
+          </li>
+        ) : null}
         {door ? (
           <li>
             Load bar at the open face, <span className="font-mono">{ftIn(door.x)}</span> from the nose
             {stopBars.length ? `, moved up after ${stopBars.length === 1 ? "one stop" : `${stopBars.length} stops`} so the rest stays braced` : ""}
           </li>
         ) : null}
-        {wideGaps ? (
-          <li>
-            <span className="font-mono">{wideGaps}</span> gap{wideGaps === 1 ? "" : "s"} wider than 18 in, filled with void fill or blocking
-          </li>
-        ) : null}
       </ul>
       <p className="text-ink-3">
         FMCSA cargo securement rules (49 CFR 393.100 to 393.136) require that cargo cannot shift in a way that hurts the truck&apos;s stability. In a closed van that can be met by
-        freight touching the walls or each other, and by dunnage bags and shoring bars that hold it against 0.8 g of braking and 0.5 g sideways (393.102, 393.106(b)).
+        freight touching the walls or each other, and by dunnage and shoring bars that hold it against 0.8 g of braking and 0.5 g sideways (393.102, 393.106(b)). Here a side counts
+        as held when a box, dunnage, a wall or a bar stands within 3 in of at least its lower half.
       </p>
     </div>
   );

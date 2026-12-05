@@ -6,7 +6,7 @@
 Four steps, with a step bar always on screen. The URL keeps the day, step, box and truck (?day=20261203&step=route|cargo|load|explain&t=120&truck=2).
 1. Route: a large map (MapLibre GL, OpenFreeMap basemap) with the depot (a distribution centre in Maplewood, Minnesota), numbered stops and one road route per truck, each in its own colour. Beside it, the stops in delivery order grouped by truck, with each stop's boxes and weight. Above it: distance, drive time, stops, orders and the routing source.
 2. Cargo: the day's cartons against one 53 ft trailer: space and weight gauges with the planned limits (65% of space, 95% of payload), the decision (fits in 1 truck, or needs 2 trucks and why), the carton catalog drawn to scale with today's counts and weights, and a per-stop breakdown with fragile and high-value counts.
-3. Load: a 3D cut-away 53 ft dry van (or the warehouse floor, where a lift and a placement robot move each box from its staging lane) playing the load box by box, with play, step and scrub controls. A card names the current box, its stop, weight and size, and the rule that put it there. A legend explains the stop colours, the fragile band, the high-value cross, airbags, the load bar and the cut-away wall. On two-truck days, Truck 1 / Truck 2 tabs switch trucks.
+3. Load: a 3D cut-away 53 ft dry van (or the warehouse floor, where a lift and a placement robot move each box from its staging lane) playing the load box by box, with play, step and scrub controls. A card names the current box, its stop, weight and size, and the rule that put it there. A Key in the 3D toolbar explains the fragile band, the high-value cross, airbags, void fill, load bars and the cut-away wall; picking a stop shows the other freight as outlines. On two-truck days, Truck 1 / Truck 2 tabs switch trucks.
 4. Explain: the outcome (space used, payload, centre of gravity, axle split, boxes loaded, the limiting factor), the packing rules in plain language with links to an example in the 3D view, how the load is secured, and the full load sequence, searchable, with the reason for each box.
 
 ## How a day is built
@@ -22,32 +22,32 @@ Four steps, with a step bar always on screen. The URL keeps the day, step, box a
 
 ## Trailer and cartons
 - 53 ft dry van interior: 630 in long, 100 in wide, 108 in usable height (rear door opening). Payload 45,000 lb (about 20,412 kg). Kingpin taken as 36 in behind the nose wall and the tandem centre 480 in behind the kingpin; these are approximations for balance reporting.
-- Small carton 12 x 10 x 8 in, 2 to 7 kg, up to 35 kg on top.
-- Medium carton 18 x 14 x 12 in, 4 to 14 kg, up to 70 kg on top.
-- Large carton 24 x 18 x 16 in, 8 to 22 kg, up to 110 kg on top.
-- Extra-large carton 30 x 24 x 20 in, 12 to 32 kg, up to 150 kg on top.
-- Flat carton 36 x 24 x 8 in, 6 to 18 kg, up to 60 kg on top.
-- Tall carton 20 x 16 x 30 in, 10 to 26 kg, up to 90 kg on top.
+- Small carton 12.5 x 12.5 x 9 in, 2 to 7 kg, up to 35 kg on top.
+- Medium carton 25 x 12.5 x 12 in, 4 to 14 kg, up to 70 kg on top.
+- Large carton 25 x 25 x 12 in, 8 to 22 kg, up to 110 kg on top.
+- Extra-large carton 25 x 25 x 24 in, 12 to 32 kg, up to 150 kg on top.
+- Flat carton 37.5 x 25 x 9 in, 6 to 18 kg, up to 60 kg on top.
+- Tall carton 25 x 12.5 x 36 in, 10 to 26 kg, up to 90 kg on top.
 - Pallet 48 x 40 x 50 in, 250 to 650 kg, up to 900 kg on top.
 
 ## Packing rules
 - Multi-drop accessibility: the last stop is loaded first at the nose. At every stop, with earlier stops' freight already off, no carton for a later stop sits on top of a carton for this stop or between it and the door. An earlier stop's cartons may sit on top of a later stop's, never the reverse, so stops share walls instead of ending in a straight wall.
 - Load sequence: every carton is reachable from the door when it is placed (nothing already loaded is in front of it or above it) and rests on the floor or on cartons already loaded.
-- Wall building: walls across the full 100 in width, floor to the 108 in ceiling, each tight against the nose or the previous wall. A wall's depth comes from the next carton in hand; slots are filled lowest first, then nose-most, then left-most, each with the carton that fills it best. Rotation is yaw only (this side up). Fragile and high-value cartons go on top with nothing above; one may cap a column that is already within 8 in of the ceiling before the rest of its stop is loaded.
-- A stack taller than three times its base must be braced by a neighbour or the sidewall within 3 in. It packs several strategies (wall depth from the next carton, its long side or the side with the most freight left; walls filled lowest first or column by column; with or without keeping headroom usable), each with two orderings, then seeded shuffles of the best one. v3's strategy is tried first. The first plan that loads everything wins, otherwise the one that loads the most cube. A fixed budget of geometry checks keeps it deterministic; the slowest cached day packs in 270 ms in a browser.
-- A stacked carton needs at least 75% of its base resting on cartons directly below, and no part of it may hang over bare floor.
+- Wall building: cartons tile eight 12.5 in lanes across the 100 in width. Walls are 25 in deep for cartons and 40 in for pallets, each tight against the nose or the previous wall; the lowest run of lanes fills first and each level keeps one height, so tops are flat. Rotation is yaw only (this side up). Fragile and high-value cartons go on top with nothing above; they load last in their stop unless they top out a column within 24 in of the wall height.
+- A stack taller than three times its base must have a neighbour or wall within 3 in. Wall heights of 108, 96, 84, 72 and 60 in are tried; the plan with the most freight wins, then the least dunnage. The same day always gives the same plan; the slowest truck in the benchmark packs in 354 ms in Node.
+- A stacked carton needs at least 75% of its base resting on cartons directly below, and no point of its base may be more than 2.5 in from a carton underneath.
 - Nothing is stacked on fragile or high-value cartons.
 - A carton's weight is shared by contact area among the cartons under it and passed down every column; no carton may carry more than its limit.
 - The payload limit is enforced. Freight that still does not fit is listed as left at the dock, and the plan reports which limit bound first: cube or payload.
 - The longitudinal centre of gravity should sit between 40% and 60% of the length. If it is too far forward and there is free floor, the whole load is set back toward the door and the space at the nose is flagged for bracing.
 
 ## Securement
-- Dunnage airbags fill gaps of 3 to 18 in between cartons and between cartons and the sidewalls or toward the nose. Wider gaps are reported as needing void fill or blocking.
+- Dunnage airbags fill gaps of 3 to 18 in between cartons and between cartons and the sidewalls or toward the nose. Wider gaps get void fill (blocking) standing on the floor or freight, and load bars go across steps in the face. Every side of every box is held within 3 in, checked by an independent audit.
 - A load bar goes across the open face of the load, and the driver moves it up to the new face after each stop.
 - FMCSA cargo securement rules (49 CFR 393.100 to 393.136) require cargo to be contained, immobilized or secured so it cannot shift in a way that hurts the vehicle's stability. In a closed van that can be met by cargo touching the walls or other cargo, and by dunnage bags and shoring bars (393.102(c), 393.106(b)). No cargo net is drawn.
 
 ## Results
-Over 32 days with cached routes (8,882 boxes), the current packer (v4) used 44 trucks and left nothing at the dock; v3 used 48 trucks and left 13 boxes, and the v2 packer in one trailer left 179. Cube per truck averaged 43% (v3 39%). In one trailer, a day whose cartons fill 60% to 65% of it fits 24 times in 25 (v3 18), and 65% to 70% fits 17 times in 25 (v3 8). Details: https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v4.md and https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v3.md
+Over 32 days with cached routes (8,882 boxes), the current packer (v5) used 47 trucks, left nothing at the dock and used 42% of the cube per truck, with no box side left loose (an independent audit: every side within 3 in of a box, dunnage, wall or bar over its lower half). Void fill takes about 11% of the trailer. On 432 days, v4 left 60% of boxes with a loose side on the same cartons; v5 none, at the same 44% cube. Details: https://github.com/sharmaaaryan4012/stowline/blob/main/docs/packing-v5.md
 
 ## Limits
 - The packer is a greedy heuristic, not an optimal solver. It reliably fits a day whose cartons fill 65% of one trailer's cube and reaches about 70% on tighter days. At most two trucks per day.

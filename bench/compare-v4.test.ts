@@ -1,4 +1,7 @@
 /**
+ * Historical: the live packer is now v5 (see compare-v5), so rerunning this measures v5 where it
+ * calls lib/, and "wideGaps" then counts void-fill blocks. The committed results JSON is as measured.
+ *
  * Packer v4 against v3. v3 is read from bench/results-v3.json (as shipped: v3 packer, trucks
  * planned to 60% of the cube); v4 is measured here with the current dispatch (65%) on the same
  * days: the 32 days with cached openrouteservice routes and the 20 heaviest of seeds 1 to 3000.
@@ -92,7 +95,7 @@ it("compares v3 and v4", () => {
       overflow: t.plan.overflow.length,
       airbags: t.plan.securement.airbags.length,
       loadBars: t.plan.securement.loadBars.length,
-      wideGaps: t.plan.securement.wideGaps,
+      wideGaps: t.plan.securement.voidFill.length,
       cogInBand: t.plan.cogInBand,
       q: loadQuality(t.plan),
     }));

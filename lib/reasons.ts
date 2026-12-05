@@ -17,22 +17,22 @@ export const RULES: Array<{ id: RuleId; title: string; text: string }> = [
   {
     id: "stacked",
     title: "Stack only on firm support",
-    text: "A box goes on top of others only when at least 75% of its base is supported and every box below can carry the added weight.",
+    text: "A box goes on top of others only on a flat surface: its base rests on boxes of one height, reaches no more than 2.5 in past them, and every box below can carry the added weight.",
   },
   {
     id: "delicate-top",
     title: "Fragile and high value on top",
-    text: "Fragile and high-value cartons are loaded last for their stop, and nothing is ever stacked on them.",
+    text: "Fragile and high-value cartons are loaded last for their stop, or earlier where they top out a column near the wall height, and nothing is ever stacked on them.",
   },
   {
     id: "braced",
-    title: "Walls built tight",
-    text: "Freight is built in walls, tight to the sidewalls and to each other, so the load braces itself. Airbags fill the gaps that are left and a load bar holds the open face.",
+    title: "No loose gaps",
+    text: "Freight is built in walls across the full width, on 12.5 in lanes that the cartons are sized to, so boxes sit tight to the sidewalls and to each other. Every side of every box is then held within 3 in: by another box, a wall, an airbag (gaps of 3 to 18 in), void fill (wider gaps) or a load bar across a step or the open face.",
   },
   {
     id: "balance",
     title: "Balanced over the axles",
-    text: "The centre of gravity has to land between 40% and 60% of the trailer's length from the nose. When it would not, the whole load is set back from the nose.",
+    text: "The centre of gravity has to land between 40% and 60% of the trailer's length from the nose. A light load is built in lower walls so it spreads toward the door; if that is not enough, the whole load is set back from the nose and held by load bars at both ends.",
   },
 ];
 
@@ -90,16 +90,20 @@ export function explainPlacements(model: Model): Reason[] {
             : `Stop ${stopNo} is the ${ordinal(r + 1)} of ${deliveries} deliveries. It goes in after the later stops, so it sits nearer the door and comes off without moving them.`,
       };
 
-    if (box.fragile || box.highValue)
+    if (box.fragile || box.highValue) {
+      const early = plan.placements.slice(i + 1).some((o) => o.stopId === p.stopId && !model.boxById.get(o.boxId)?.fragile && !model.boxById.get(o.boxId)?.highValue);
       return {
         rule: "delicate-top",
-        text: `${box.fragile ? "Fragile" : "High value"}, so it goes in after the stop's sturdy cartons, ${p.z > 0 ? "on top" : "on the floor"}, and nothing is stacked on it.`,
+        text: early
+          ? `${box.fragile ? "Fragile" : "High value"}. It tops out this column ${Math.round(plan.wallHeight - (p.z + p.h))} in under the wall height, so little room is lost above it. It goes in before the rest of its stop and nothing is stacked on it.`
+          : `${box.fragile ? "Fragile" : "High value"}, so it goes in after the stop's sturdy cartons, ${p.z > 0 ? "on top" : "on the floor"}, and nothing is stacked on it.`,
       };
+    }
 
     if (p.z > 0)
       return {
         rule: "stacked",
-        text: `Stacked ${p.z} in off the floor. ${p.support >= 0.995 ? "Its whole base is" : `${pct(p.support)} of its base is`} supported and the boxes below can carry its weight.`,
+        text: `Stacked ${p.z} in off the floor on a flat surface. ${p.support >= 0.995 ? "Its whole base is" : `${pct(p.support)} of its base is`} supported and the boxes below can carry its weight.`,
       };
 
     if (p.weight >= heavyKg)

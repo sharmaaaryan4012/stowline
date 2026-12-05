@@ -43,7 +43,7 @@ export interface OverflowBox {
   reason: OverflowReason;
 }
 
-/** Where a stop's freight sits along the length. With staircase boundaries, stops' extents can overlap. */
+/** Where a stop's freight sits along the length. Stops can share a wall, so their extents can overlap. */
 export interface Zone {
   stopId: string;
   xStart: number;
@@ -70,49 +70,42 @@ export interface LoadPlan {
   /** inches the whole load was moved toward the door to bring the CoG into band */
   shiftIn: number;
   binding: Binding;
-  /** airbags and load bars that hold the load in place */
+  /** height the walls were built to, inches */
+  wallHeight: number;
+  /** airbags, void fill and load bars that hold the load in place */
   securement: Securement;
 }
 
 export interface PackOptions {
-  /** minimum fraction of a box's base that must be supported (default 0.75) */
+  /** minimum fraction of a box's base that must be supported (default 0.75; a box also may not reach more than MAX_OVERHANG past its support) */
   minSupport?: number;
-  /** packing passes to try (strategy x box ordering, then shuffles); the best plan wins (default: all, within the work budget) */
-  attempts?: number;
+  /** wall heights to try, tallest first; the best plan wins (default: WALL_HEIGHTS) */
+  heights?: number[];
 }
 
-/**
- * One way of building walls. The packer tries a portfolio of these and keeps the best plan.
- * depth: a new wall is as deep as the first box's short side ("first"), its long side ("long"),
- * or the box side that carries the most of the stop's remaining volume ("dominant").
- * fill: inside the open walls, take the lowest slot first ("level") or finish each column, left to
- * right, first ("column").
- * headroom: prefer boxes that leave either no headroom or enough for the smallest box still to load.
- */
-interface Strategy {
-  depth: "first" | "long" | "dominant";
-  fill: "level" | "column";
-  headroom: boolean;
-  /** a delicate carton topping out within this many inches of the ceiling beats a sturdy one for a slot (0 = off, as in v3) */
-  capWithin: number;
-}
-
-/** In the order they are tried. The first one is v3 unchanged, so a day can only get better. */
-const PORTFOLIO: Strategy[] = [
-  { depth: "first", fill: "level", headroom: false, capWithin: 0 },
-  { depth: "first", fill: "level", headroom: false, capWithin: 8 },
-  { depth: "first", fill: "column", headroom: false, capWithin: 8 },
-  { depth: "first", fill: "level", headroom: true, capWithin: 8 },
-  { depth: "long", fill: "level", headroom: false, capWithin: 8 },
-  { depth: "dominant", fill: "level", headroom: false, capWithin: 8 },
-];
-/** Passes and geometry checks used by the most recent packTrailer call (for benchmarks). */
+/** Passes and boxes placed by the most recent packTrailer call (for benchmarks). */
 export const lastPackStats = { tries: 0, work: 0 };
 
-/** Seeded shuffles of the best plan tried after the portfolio, when freight is still left over. */
-const MAX_SHUFFLES = 6;
-/** Box orderings packed with each strategy before moving to the next. */
-const ORDERINGS_PER_STRATEGY = 2;
+/**
+ * Width of one lane, inches. Cartons in the catalog are multiples of it, so eight lanes tile the
+ * 100 in trailer width with no gap.
+ */
+export const LANE = 12.5;
+/**
+ * Wall heights tried, inches. A full-height wall keeps the load short; a lower one spreads light
+ * freight along the floor so the weight sits between the axles instead of against the nose.
+ */
+export const WALL_HEIGHTS = [108, 96, 84, 72, 60];
+/** A box whose top is within this of the wall height, or of a neighbour's top, leaves a flat top. */
+const LEVEL = 3;
+/** A stack taller than this many times its narrowest base side needs a neighbour or wall on a side. */
+const TOWER_RATIO = 3;
+/** A fragile or high-value carton may load before the rest of its stop when it tops out a column within this many inches of the wall height. */
+const DELICATE_EARLY = 24;
+/** Gaps of this many inches or less are tight. */
+const TIGHT = 3;
+/** A box may reach past the boxes under it by this much (a carton over a pallet's edge). */
+export const MAX_OVERHANG = 2.5;
 
 const EPS = 1e-6;
 
@@ -125,58 +118,38 @@ interface Internal extends Placement {
   supporters: Array<{ idx: number; share: number }>;
 }
 
-interface Point {
-  x: number;
-  y: number;
-  z: number;
-  /** for a point on top of a box: that box's width, so a narrower box can also sit flush with its far edge */
-  sw?: number;
+interface Attempt {
+  cap: number;
+  placed: Internal[];
+  overflow: OverflowBox[];
+  volume: number;
+  weight: number;
+  cogMiss: number;
+  inBand: boolean;
+  /** cubic inches of airbags and void fill the load needs */
+  dunnage: number;
+  securement: Securement;
 }
 
-/** Geometry checks allowed across all attempts for one plan (about 15 ms per million on a laptop). */
-const WORK_BUDGET = 24_000_000;
-
-type SortKey = (a: PackBox, b: PackBox) => number;
-
-const vol = (b: PackBox) => b.l * b.w * b.h;
-const byId = (a: PackBox, b: PackBox) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-
-/** Orderings tried within each stop (sturdy before delicate always comes first). */
-const SORTS: SortKey[] = [
-  (a, b) => b.weight - a.weight || vol(b) - vol(a) || byId(a, b),
-  (a, b) => vol(b) - vol(a) || b.weight - a.weight || byId(a, b),
-  (a, b) => b.l * b.w - a.l * a.w || b.h - a.h || byId(a, b),
-  (a, b) => b.h - a.h || b.l * b.w - a.l * a.w || byId(a, b),
-  (a, b) => Math.max(b.l, b.w) - Math.max(a.l, a.w) || b.weight - a.weight || byId(a, b),
-];
-
-/** mulberry32, seeded from the box ids so the same day always gets the same restarts. */
-function seededRng(boxes: readonly PackBox[]) {
-  let h = 0x811c9dc5;
-  for (const b of boxes) for (let i = 0; i < b.id.length; i++) h = Math.imul(h ^ b.id.charCodeAt(i), 0x01000193);
-  let a = h >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+const delicateOf = (b: PackBox) => b.fragile || b.highValue;
 
 /**
  * Pack boxes into one trailer.
  *
- * stopOrder is the delivery order. Boxes are loaded last stop first, nose to door, and every
- * placement must be reachable from the door when it is made: no box already loaded may sit
- * between it and the door (overlapping its width x height projection) or above it (overlapping
- * its footprint). Because every box already loaded belongs to the same or a later stop, this
- * gives the multi-drop accessibility rule: at each stop, all of that stop's freight comes off
- * through the door without moving freight for a later stop. Stops can share a slice of the
- * trailer, so their boundaries form staircases instead of flat walls.
+ * stopOrder is the delivery order. Boxes are loaded last stop first, nose to door, in walls: a
+ * wall is a slice of the trailer as deep as the cartons (25 in for most, 40 in for pallets), built
+ * across the full width in eight 12.5 in lanes, from the floor up. A box only goes on a flat
+ * surface it covers completely: the floor, or boxes whose tops are all at the same height. Each
+ * new box goes on the lowest open surface, and the box chosen is the one that fills the wall's
+ * depth, closes the surface's width and brings its top level with a neighbour or the wall height.
+ * A wall is finished before the next one starts, so nothing already loaded is ever between a box
+ * and the door or on top of it. Every stop's freight therefore comes off through the door without
+ * moving freight for a later stop.
  *
- * Several within-stop orderings (plus seeded shuffles) are packed and the plan that loads the
- * most cube, then the most weight, then the best balance, is kept.
+ * Fragile and high-value cartons carry nothing and load last within their stop. Stack limits,
+ * payload and a 3:1 limit on narrow stacks without a neighbour hold throughout. Several wall
+ * heights are tried; the plan that loads the most, keeps the centre of gravity in band and needs
+ * the least dunnage wins.
  */
 export function packTrailer(
   boxes: readonly PackBox[],
@@ -185,225 +158,68 @@ export function packTrailer(
   options: PackOptions = {},
 ): LoadPlan {
   const minSupport = options.minSupport ?? 0.75;
-  const attempts = Math.max(1, options.attempts ?? Infinity);
+  const caps = (options.heights ?? WALL_HEIGHTS).map((h) => Math.min(h, trailer.height)).filter((h, i, a) => a.indexOf(h) === i);
   const rank = new Map(stopOrder.map((s, i) => [s, i]));
   const onRoute = boxes.filter((b) => rank.has(b.stopId));
   // Boxes for stops that are not on the route cannot be sequenced: report them.
   const offRoute: OverflowBox[] = boxes.filter((b) => !rank.has(b.stopId)).map((b) => ({ boxId: b.id, stopId: b.stopId, reason: "space" }));
 
-  const orderWith = (key: SortKey) =>
-    onRoute.slice().sort((a, b) => {
-      const ra = rank.get(a.stopId)!;
-      const rb = rank.get(b.stopId)!;
-      if (ra !== rb) return rb - ra; // last stop first
-      const da = a.fragile || a.highValue ? 1 : 0;
-      const db = b.fragile || b.highValue ? 1 : 0;
-      if (da !== db) return da - db; // delicate last within a stop, so nothing lands on them
-      return key(a, b);
-    });
+  // Last stop first. Within a stop: sturdy cartons, then pallets, then delicate cartons. Cartons
+  // first finish the wall the stop starts in; the pallets then take a pallet-deep wall in front.
+  const kind = (b: PackBox) => (delicateOf(b) ? 2 : Math.min(b.l, b.w) > 2 * LANE + EPS ? 1 : 0);
+  const order = onRoute.slice().sort((a, b) => {
+    const ra = rank.get(a.stopId)!;
+    const rb = rank.get(b.stopId)!;
+    if (ra !== rb) return rb - ra;
+    if (kind(a) !== kind(b)) return kind(a) - kind(b);
+    return b.l * b.w - a.l * a.w || b.weight - a.weight || b.h - a.h || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  });
 
-  const better = (a: Attempt, b: Attempt) => {
-    if (Math.abs(a.volume - b.volume) > EPS) return a.volume > b.volume;
-    if (Math.abs(a.weight - b.weight) > EPS) return a.weight > b.weight;
-    return a.cogMiss < b.cogMiss;
-  };
-
-  // Each strategy with a couple of box orderings, then seeded shuffles of the best plan found so
-  // far. Stop as soon as a plan loads everything. A fixed budget of geometry checks keeps the worst
-  // day under about 500 ms in a browser while staying deterministic (the same day always stops
-  // after the same attempt, on any machine).
   let best: Attempt | null = null;
   let work = 0;
-  let tries = 0;
-  passes: for (const strategy of PORTFOLIO)
-    for (const key of SORTS.slice(0, ORDERINGS_PER_STRATEGY)) {
-      if (tries >= attempts || work >= WORK_BUDGET) break passes;
-      const run = packOnce(orderWith(key), trailer, minSupport, strategy);
-      tries++;
-      work += run.work;
-      if (!best || better(run, best)) best = run;
-      if (!best.overflow.length) break passes; // everything is on
-    }
-  const rng = seededRng(onRoute);
-  for (let shuffles = 0; shuffles < MAX_SHUFFLES && best!.overflow.length && tries < attempts && work < WORK_BUDGET; shuffles++) {
-    const base = best!.order.slice();
-    for (let k = 0; k < Math.max(4, base.length / 8); k++) {
-      const i = Math.floor(rng() * (base.length - 1));
-      const x = base[i];
-      const y = base[i + 1];
-      // Swap neighbours of the same stop; delicate boxes keep their place at the end of a stop.
-      if (x.stopId === y.stopId && !(x.fragile || x.highValue) && !(y.fragile || y.highValue)) [base[i], base[i + 1]] = [y, x];
-    }
-    const run = packOnce(base, trailer, minSupport, best!.strategy);
-    tries++;
-    work += run.work;
-    if (better(run, best!)) best = run;
+  for (const cap of caps) {
+    const run = packWalls(order, trailer, minSupport, cap, stopOrder);
+    work += run.placed.length;
+    if (!best || better(run, best)) best = run;
   }
-  lastPackStats.tries = tries;
+  lastPackStats.tries = caps.length;
   lastPackStats.work = work;
-  const chosen = best!;
-  return finish(chosen, [...offRoute, ...chosen.overflow], stopOrder, trailer);
+  return finish(best!, [...offRoute, ...best!.overflow], stopOrder, trailer);
 }
 
-interface Attempt {
-  order: PackBox[];
-  strategy: Strategy;
-  placed: Internal[];
-  overflow: OverflowBox[];
-  volume: number;
-  weight: number;
-  cogMiss: number;
-  /** rough count of geometry checks, for the work budget */
-  work: number;
+function better(a: Attempt, b: Attempt): boolean {
+  if (Math.abs(a.volume - b.volume) > EPS) return a.volume > b.volume;
+  if (Math.abs(a.weight - b.weight) > EPS) return a.weight > b.weight;
+  if (a.inBand !== b.inBand) return a.inBand;
+  if (Math.abs(a.dunnage - b.dunnage) > 1728) return a.dunnage < b.dunnage;
+  return a.cogMiss < b.cogMiss;
 }
 
-/** Placed boxes as flat arrays of their bounds, for the hot geometry checks. */
-interface Geo {
-  n: number;
-  x0: Float64Array;
-  x1: Float64Array;
-  y0: Float64Array;
-  y1: Float64Array;
-  z0: Float64Array;
-  z1: Float64Array;
-  /** box indices sorted by far end (x1), door-most first: a slot at x only meets boxes with x1 > x */
-  ord: Int32Array;
-  /** boxes examined, for the work budget */
-  visits: number;
-}
-
-function addToGeo(g: Geo, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
-  const k = g.n;
-  g.x0[k] = x0;
-  g.x1[k] = x1;
-  g.y0[k] = y0;
-  g.y1[k] = y1;
-  g.z0[k] = z0;
-  g.z1[k] = z1;
-  // Insert into ord, keeping it sorted by x1 descending (ties: older box first).
-  let lo = 0;
-  let hi = g.n;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (g.x1[g.ord[mid]] >= x1) lo = mid + 1;
-    else hi = mid;
-  }
-  g.ord.copyWithin(lo + 1, lo, g.n);
-  g.ord[lo] = k;
-  g.n++;
-}
-
-/**
- * Is a slot at (x, y, z) of this size taken, or out of reach from the door? It is out of reach
- * when a box already loaded sits between it and the door (overlapping its width x height) or
- * above it (overlapping its footprint).
- */
-function blockedOrColliding(g: Geo, x: number, y: number, z: number, L: number, W: number, H: number): boolean {
-  const xe = x + L;
-  const ye = y + W;
-  const ze = z + H;
-  for (let t = 0; t < g.n; t++) {
-    const k = g.ord[t];
-    if (g.x1[k] <= x + EPS) break; // this box and all after it end at or behind the slot
-    g.visits++;
-    if (g.y0[k] >= ye - EPS || g.y1[k] <= y + EPS) continue; // no overlap across the width: never in the way
-    const oz = g.z0[k] < ze - EPS && g.z1[k] > z + EPS;
-    const ox = g.x0[k] < xe - EPS && g.x1[k] > x + EPS;
-    if (oz && (ox || g.x0[k] >= xe - EPS)) return true; // collision, or in the way to the door
-    if (ox && g.z0[k] >= ze - EPS) return true; // above the slot
-  }
-  return false;
-}
-
-/** Gap to the nearest box or sidewall on each side of a slot, over the slot's length and height. */
-function sideGaps(g: Geo, x: number, y: number, z: number, L: number, W: number, H: number, width: number): [number, number] {
-  let left = y;
-  let right = width - (y + W);
-  for (let t = 0; t < g.n; t++) {
-    const k = g.ord[t];
-    if (g.x1[k] <= x + EPS) break;
-    g.visits++;
-    if (g.x0[k] >= x + L - EPS || g.x1[k] <= x + EPS || g.z0[k] >= z + H - EPS || g.z1[k] <= z + EPS) continue;
-    if (g.y1[k] <= y + EPS) left = Math.min(left, y - g.y1[k]);
-    else if (g.y0[k] >= y + W - EPS) right = Math.min(right, g.y0[k] - (y + W));
-  }
-  return [left, right];
-}
-
-/** Free width to the right of a slot: up to the nearest box beside it (over its length and height) or the sidewall. */
-function rightFree(g: Geo, width: number, x: number, y: number, z: number, L: number, H: number): number {
-  let free = width - y;
-  for (let t = 0; t < g.n; t++) {
-    const k = g.ord[t];
-    if (g.x1[k] <= x + EPS) break;
-    g.visits++;
-    if (g.y0[k] < y - EPS || g.x0[k] >= x + L - EPS || g.x1[k] <= x + EPS || g.z0[k] >= z + H - EPS || g.z1[k] <= z + EPS) continue;
-    free = Math.min(free, g.y0[k] - y);
-  }
-  return free;
-}
-
-/** Floor plan in 2 in cells: the top of the freight in each cell (0 = bare floor). */
-const CELL = 2;
-interface HeightMap {
-  nx: number;
-  ny: number;
-  top: Float64Array;
-}
-
-function coversFreight(hm: HeightMap, x: number, y: number, L: number, W: number): boolean {
-  // Every cell under the footprint must already hold freight, so no overhang shades bare floor.
-  const i0 = Math.floor((x + EPS) / CELL);
-  const i1 = Math.ceil((x + L - EPS) / CELL);
-  const j0 = Math.floor((y + EPS) / CELL);
-  const j1 = Math.ceil((y + W - EPS) / CELL);
-  for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) if (hm.top[i * hm.ny + j] <= EPS) return false;
-  return true;
-}
-
-function raise(hm: HeightMap, b: Internal) {
-  const i0 = Math.floor((b.x + EPS) / CELL);
-  const i1 = Math.ceil((b.x + b.l - EPS) / CELL);
-  const j0 = Math.floor((b.y + EPS) / CELL);
-  const j1 = Math.ceil((b.y + b.w - EPS) / CELL);
-  for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) hm.top[i * hm.ny + j] = Math.max(hm.top[i * hm.ny + j], b.z + b.h);
-}
-
-/** Free side gap above which a slot counts as unbraced (dunnage fills gaps up to this). */
-const BRACE_GAP = 3;
-/** A stack taller than this many times its narrowest base side needs a neighbour or wall on a side. */
-const TOWER_RATIO = 3;
-
-interface Candidate {
-  p: Point;
+/** One way a box type can stand in a wall: k boxes in a row from the nose side, turned so `along` runs down the trailer. */
+interface Item {
   box: PackBox;
-  L: number;
-  W: number;
+  along: number;
+  across: number;
+  k: number;
   rotated: boolean;
-  support: number;
-  supporters: Array<{ idx: number; share: number }>;
-  fit: number[];
 }
 
-/**
- * One wall-building pass. The trailer is filled in walls across the full width, floor to ceiling,
- * from the nose toward the door. A wall's depth is set by the first box of the stop being loaded.
- * Inside the walls opened so far, the lowest free slot (then nose-most, then left-most) is filled
- * with the box of the current stop that fits it best. When nothing of the current stop fits, the
- * next wall opens. Boxes shallower than their wall leave a step that later boxes fill, so walls
- * interlock. Stops change inside a wall, never at a wall of their own.
- */
-function packOnce(order: readonly PackBox[], trailer: TrailerSpec, minSupport: number, strategy: Strategy): Attempt {
+/** One packing pass with walls no taller than `cap`. */
+function packWalls(order: readonly PackBox[], trailer: TrailerSpec, minSupport: number, cap: number, stopOrder: readonly string[]): Attempt {
   const placed: Internal[] = [];
   const overflow: OverflowBox[] = [];
-  const cap = order.length;
-  const g: Geo = { n: 0, x0: new Float64Array(cap), x1: new Float64Array(cap), y0: new Float64Array(cap), y1: new Float64Array(cap), z0: new Float64Array(cap), z1: new Float64Array(cap), ord: new Int32Array(cap), visits: 0 };
-  const hm: HeightMap = { nx: Math.ceil(trailer.length / CELL), ny: Math.ceil(trailer.width / CELL), top: new Float64Array(Math.ceil(trailer.length / CELL) * Math.ceil(trailer.width / CELL)) };
   let totalWeight = 0;
   let volume = 0;
-  let points: Point[] = [{ x: 0, y: 0, z: 0 }];
 
-  // Group the boxes by stop, keeping the given order.
+  // Lanes across the width; the last one takes any remainder.
+  const nLanes = Math.max(1, Math.floor((trailer.width + EPS) / LANE));
+  const laneY = (k: number) => (nLanes === 1 ? 0 : k * LANE);
+  const laneEnd = (k: number) => (k === nLanes - 1 ? trailer.width : (k + 1) * LANE);
+
+  // Boxes that are interchangeable for packing share a key.
+  const keyOf = (b: PackBox) => `${b.l}x${b.w}x${b.h}|${delicateOf(b) ? 1 : 0}|${b.maxStackKg}`;
+
+  // Group by stop, keeping the order.
   const stops: PackBox[][] = [];
   for (const b of order) {
     const last = stops[stops.length - 1];
@@ -411,206 +227,297 @@ function packOnce(order: readonly PackBox[], trailer: TrailerSpec, minSupport: n
     else stops.push([b]);
   }
 
-  // Boxes that are interchangeable for packing share a key.
-  const shapeIds = new Map<string, number>();
-  const shapeKey = new Map<PackBox, number>();
-  for (const b of order) {
-    const k = `${b.l}x${b.w}x${b.h}|${b.fragile || b.highValue ? 1 : 0}|${b.maxStackKg}`;
-    if (!shapeIds.has(k)) shapeIds.set(k, shapeIds.size);
-    shapeKey.set(b, shapeIds.get(k)!);
+  interface Wall {
+    x: number;
+    depth: number;
+    /** indices into placed */
+    boxes: number[];
+    /** per lane: height of the freight */
+    top: number[];
+    /** per lane: nothing more goes on it (a fragile or high-value carton on top) */
+    closed: boolean[];
+    /** height of the boxes that started each level, so a level stays one height across the wall */
+    layer: Map<number, number>;
+  }
+  const walls: Wall[] = [];
+  const openWall = (x: number, depth: number) =>
+    walls.push({ x, depth, boxes: [], top: new Array(nLanes).fill(0), closed: new Array(nLanes).fill(false), layer: new Map() });
+
+  // Wall depth for what is left of a stop: two lanes (25 in), so 12.5 in cartons go in pairs, or
+  // the short side of a pallet (40 in; three 12.5 in cartons in a row fill it). When the stop's
+  // cartons would only half fill a wall and it has pallets, the wall is made pallet-deep: the
+  // pallets go in first and the cartons ride on them, instead of a low wall stranded behind them.
+  const palletDepth = (b: PackBox) => (Math.min(b.l, b.w) > 2 * LANE + EPS ? Math.min(b.l, b.w) : 0);
+  const depthFor = (left: readonly PackBox[]) => {
+    const own = palletDepth(left[0]);
+    if (own) return own;
+    const pallet = left.find((b) => palletDepth(b));
+    const cartons = left.reduce((v, b) => v + (palletDepth(b) ? 0 : b.l * b.w * b.h), 0);
+    return pallet && cartons < 0.5 * 2 * LANE * trailer.width * cap ? palletDepth(pallet) : 2 * LANE;
+  };
+
+  const supportOf = (wall: Wall, x: number, y: number, z: number, l: number, w: number) => {
+    // Boxes of this wall whose top is exactly z, under this footprint, and how far the box reaches
+    // past them on each side.
+    let area = 0;
+    const touching: Array<{ idx: number; a: number }> = [];
+    for (const k of wall.boxes) {
+      const o = placed[k];
+      if (Math.abs(o.z + o.h - z) > EPS) continue;
+      const dx = Math.min(x + l, o.x + o.l) - Math.max(x, o.x);
+      const dy = Math.min(y + w, o.y + o.w) - Math.max(y, o.y);
+      if (dx <= EPS || dy <= EPS) continue;
+      if (o.noStack) return null;
+      area += dx * dy;
+      touching.push({ idx: k, a: dx * dy });
+    }
+    // How far the base reaches past its support: the farthest point of the base from a supporting box.
+    let overhang = area > 0 ? 0 : Infinity;
+    if (area > 0 && area < l * w - EPS) {
+      const off = (v: number, a0: number, a1: number) => Math.max(0, a0 - v, v - a1);
+      for (let px = x + 0.625; px < x + l && overhang <= MAX_OVERHANG + EPS; px += 1.25)
+        for (let py = y + 0.625; py < y + w; py += 1.25) {
+          let d = Infinity;
+          for (const t of touching) {
+            const o = placed[t.idx];
+            d = Math.min(d, Math.hypot(off(px, o.x, o.x + o.l), off(py, o.y, o.y + o.w)));
+          }
+          overhang = Math.max(overhang, d);
+        }
+    }
+    return { support: area / (l * w), touching, area, overhang };
+  };
+
+  const braced = (wall: Wall, y: number, z: number, x: number, l: number, w: number, h: number) => {
+    if (y <= TIGHT + EPS || trailer.width - (y + w) <= TIGHT + EPS) return true;
+    for (const k of wall.boxes) {
+      const o = placed[k];
+      if (Math.min(x + l, o.x + o.l) - Math.max(x, o.x) <= EPS || Math.min(z + h, o.z + o.h) - Math.max(z, o.z) <= EPS) continue;
+      if (o.y + o.w <= y + EPS && y - (o.y + o.w) <= TIGHT + EPS) return true;
+      if (o.y >= y + w - EPS && o.y - (y + w) <= TIGHT + EPS) return true;
+    }
+    return false;
+  };
+
+  /** Items the remaining boxes of a stop offer for a wall of this depth. */
+  const itemsFor = (left: readonly PackBox[], depth: number): Item[] => {
+    const counts = new Map<string, { box: PackBox; n: number }>();
+    for (const b of left) {
+      const key = keyOf(b);
+      const c = counts.get(key);
+      if (c) c.n++;
+      else counts.set(key, { box: b, n: 1 });
+    }
+    const out: Item[] = [];
+    for (const { box, n } of counts.values()) {
+      const orients: Array<[number, number, boolean]> = [[box.l, box.w, false]];
+      if (box.l !== box.w) orients.push([box.w, box.l, true]);
+      for (const [along, across, rotated] of orients) {
+        if (along > depth + EPS) continue;
+        const k = Math.min(n, Math.floor((depth + EPS) / along));
+        out.push({ box, along, across, k, rotated });
+      }
+    }
+    return out;
+  };
+
+  /** Lanes a box of this width covers when it starts at lane s. */
+  const lanesFor = (s: number, across: number) => {
+    let e = s;
+    while (e < nLanes && laneEnd(e) - laneY(s) < across - EPS) e++;
+    return e < nLanes ? e - s + 1 : -1;
+  };
+
+  interface Choice {
+    wall: Wall;
+    item: Item;
+    s: number;
+    n: number;
+    y: number;
+    z: number;
+    picks: PackBox[];
+    supports: Array<Array<{ idx: number; share: number }>>;
+    score: number[];
   }
 
-  let wallEnd = 0;
-  const wallEnds: number[] = [];
-  const openWall = (left: readonly PackBox[]) => {
-    // Wall depth: by default the narrower side of the first box still to load, so it can face the
-    // door either way round.
-    let depth = Math.min(left[0].l, left[0].w);
-    if (strategy.depth === "long") depth = Math.max(left[0].l, left[0].w);
-    else if (strategy.depth === "dominant") {
-      const share = new Map<number, number>();
-      for (const b of left) for (const side of new Set([b.l, b.w])) share.set(side, (share.get(side) ?? 0) + b.l * b.w * b.h);
-      let most = -1;
-      for (const [side, v] of share) if (v > most + EPS || (Math.abs(v - most) <= EPS && side < depth)) [most, depth] = [v, side];
-    }
-    wallEnd = Math.min(trailer.length, wallEnd + depth);
-    wallEnds.push(wallEnd);
-  };
-  const wallOf = (x: number) => {
-    for (let i = 0; i < wallEnds.length; i++) if (x < wallEnds[i] - EPS) return i;
-    return wallEnds.length;
-  };
-
-  const tryPlace = (left: PackBox[], limit: number): Candidate | null => {
-    // Distinct box shapes still to load for this stop, sturdy before delicate, in queue order.
-    const seen = new Set<number>();
-    const kinds: PackBox[] = [];
-    for (const b of left) {
-      const key = shapeKey.get(b)!;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      kinds.push(b);
-    }
-    // Finish the walls nearest the nose first, floor to ceiling, before starting on a newer one.
-    const slots = points.filter((p) => p.x < limit - EPS).map((p) => ({ p, w: wallOf(p.x) }));
-    if (strategy.fill === "column") slots.sort((a, b) => a.w - b.w || a.p.y - b.p.y || a.p.z - b.p.z || a.p.x - b.p.x);
-    else slots.sort((a, b) => a.w - b.w || a.p.z - b.p.z || a.p.x - b.p.x || a.p.y - b.p.y);
-    // Fragile and high-value cartons carry nothing, so they go as high as they can: on top of the
-    // walls, where little would fit above them anyway. Sturdy cartons fill from the floor up.
-    if (kinds.every((k) => k.fragile || k.highValue)) slots.sort((a, b) => a.w - b.w || b.p.z - a.p.z || a.p.x - b.p.x || a.p.y - b.p.y);
-    const minSide = Math.min(...left.map((b) => Math.min(b.l, b.w)));
-    // Smallest box height still to load, this stop or any stop loaded after it.
-    const minH = Math.min(laterMinH, ...left.map((b) => b.h));
-    for (const { p } of slots) {
-      let best: Candidate | null = null;
-      // Free width to the right, per anchor, length and height: many shapes share them.
-      const freeCache = new Map<number, number>();
-      for (const box of kinds) {
-        if (box.weight + totalWeight > trailer.maxPayloadKg + EPS) continue;
-        if (p.z + box.h > trailer.height + EPS) continue;
-        const orients: Array<[number, number, boolean]> = [[box.l, box.w, false]];
-        if (box.l !== box.w) orients.push([box.w, box.l, true]);
-        const anchors: Array<[number, number, boolean, Point]> = [];
-        for (const [L, W, rotated] of orients) {
-          anchors.push([L, W, rotated, p]);
-          // On a box top, also try the far edge, so the box lines up with the wall side of its support.
-          if (p.sw && p.sw - W > EPS) anchors.push([L, W, rotated, { x: p.x, y: p.y + p.sw - W, z: p.z }]);
+  /**
+   * Best place for one of the stop's boxes. The open walls are the newest and the one before it
+   * (a loader reaches over one wall, not two); the older wall is finished first. In a wall, the
+   * lowest open surface comes first. A slot in the older wall is out of reach when the newer wall
+   * already stands higher than it in any of its lanes.
+   */
+  const choose = (left: PackBox[], minH: number): Choice | null => {
+    const open = walls.slice(-2);
+    // When only fragile and high-value cartons are left, the highest top anywhere in reach wins.
+    let topmost: Choice | null = null;
+    for (let wi = 0; wi < open.length; wi++) {
+      const wall = open[wi];
+      const ahead = open.slice(wi + 1);
+      const items = itemsFor(left, wall.depth);
+      if (!items.length) continue;
+      const runs: Array<{ s: number; e: number; z: number }> = [];
+      for (let k = 0; k < nLanes; ) {
+        if (wall.closed[k]) {
+          k++;
+          continue;
         }
-        for (const [L, W, rotated, q] of anchors) {
-          const p = q;
-          if (p.x + L > limit + EPS || p.y + W > trailer.width + EPS) continue;
-          // Delicate cartons carry nothing, so they wait for the end of their stop, unless this slot
-          // puts their top within capWithin of the ceiling: then they cap a nearly full column.
-          const topGap = trailer.height - (p.z + box.h);
-          const delicate = box.fragile || box.highValue ? (strategy.capWithin && topGap <= strategy.capWithin + EPS ? -1 : 1) : 0;
-          // Best fit: sturdy first, then the depth that fills the wall, then the width that closes
-          // the row against a box or the wall, then the biggest box.
-          const depthLeft = limit - (p.x + L);
-          // Width that tiles: the space left to the next box or the sidewall should be either closed
-          // (3 in or less) or wide enough for another box; anything between is a gap for dunnage.
-          // Headroom a later box can still use, or none: anything in between is lost.
-          const lostHead = strategy.headroom && topGap > BRACE_GAP + EPS && topGap < minH - EPS ? 1 : 0;
-          // Prune before measuring the width: even a perfect tile would not beat the best so far.
-          if (best && !lexLess([delicate, 0, lostHead, depthLeft, -(L * W * box.h)], best.fit)) continue;
-          const fk = (q.y * 1024 + L) * 1024 + box.h;
-          let free = freeCache.get(fk);
-          if (free === undefined) {
-            free = rightFree(g, trailer.width, p.x, p.y, p.z, L, box.h);
-            freeCache.set(fk, free);
+        let e = k;
+        while (e + 1 < nLanes && !wall.closed[e + 1] && Math.abs(wall.top[e + 1] - wall.top[k]) <= EPS) e++;
+        runs.push({ s: k, e, z: wall.top[k] });
+        k = e + 1;
+      }
+      // Fragile and high-value cartons carry nothing, so they go on top: highest surface first. They
+      // wait for the end of their stop unless they top out a column at the wall height.
+      const onlyDelicate = items.every((it) => delicateOf(it.box));
+      runs.sort((a, b) => (onlyDelicate ? b.z - a.z : a.z - b.z) || a.s - b.s);
+      for (const run of runs) {
+        let best: Choice | null = null;
+        const z = run.z;
+        // Height for this level: the one whose boxes cover most of the surface's width.
+        let layerH = wall.layer.get(z);
+        if (layerH === undefined) {
+          const cover = new Map<number, number>();
+          for (const it of items)
+            if (!delicateOf(it.box) && z + it.box.h <= cap + EPS && it.k * it.along >= wall.depth - TIGHT - EPS) {
+              const lanes = Math.max(1, Math.round(it.across / LANE));
+              const count = left.filter((b) => keyOf(b) === keyOf(it.box)).length / it.k;
+              cover.set(it.box.h, (cover.get(it.box.h) ?? 0) + lanes * Math.floor(count));
+            }
+          let most = 0;
+          for (const [h, c] of cover) {
+            const c2 = Math.min(c, run.e - run.s + 1);
+            if (c2 > most || (c2 === most && layerH !== undefined && h > layerH)) [most, layerH] = [c2, h];
           }
-          const residual = free - W;
-          const tile = residual <= BRACE_GAP + EPS || residual >= minSide - EPS ? 0 : 1;
-          const fit = [delicate, tile, lostHead, depthLeft, -(L * W * box.h)];
-          if (best && !lexLess(fit, best.fit)) continue;
-          if (blockedOrColliding(g, p.x, p.y, p.z, L, W, box.h)) continue;
-
-          let support = 1;
-          const supporters: Array<{ idx: number; share: number }> = [];
-          if (p.z > EPS) {
-            let area = 0;
-            let blocked = false;
-            const touching: Array<{ idx: number; a: number }> = [];
-            const xe = p.x + L;
-            const ye = p.y + W;
-            for (let t = 0; t < g.n; t++) {
-              const k = g.ord[t];
-              if (g.x1[k] <= p.x + EPS) break;
-              g.visits++;
-              if (Math.abs(g.z1[k] - p.z) > EPS) continue;
-              const dx = Math.min(xe, g.x1[k]) - Math.max(p.x, g.x0[k]);
-              if (dx <= 0) continue;
-              const dy = Math.min(ye, g.y1[k]) - Math.max(p.y, g.y0[k]);
-              if (dy <= 0) continue;
-              if (placed[k].noStack) {
-                blocked = true;
+        }
+        for (const item of items) {
+          const { box, along, across } = item;
+          if (z + box.h > cap + EPS || z + box.h > trailer.height + EPS) continue;
+          // Before the end of its stop, a delicate carton only goes where it nearly tops out a column.
+          if (delicateOf(box) && !onlyDelicate && cap - (z + box.h) > DELICATE_EARLY + EPS) continue;
+          for (let s = run.s; s <= run.e; s++) {
+            const n = lanesFor(s, across);
+            if (n < 0 || s + n - 1 > run.e) continue;
+            if (ahead.some((v) => v.top.slice(s, s + n).some((t) => t > z + EPS))) continue; // the newer wall is in the way
+            const y = laneY(s);
+            // The heaviest boxes of this type that the payload and the boxes below can take.
+            const same = left.filter((b) => keyOf(b) === keyOf(box)).sort((a, b) => b.weight - a.weight);
+            const picks: PackBox[] = [];
+            const supports: Array<Array<{ idx: number; share: number }>> = [];
+            let kg = totalWeight;
+            let ok = true;
+            for (let i = 0; i < item.k; i++) {
+              const x = wall.x + i * along;
+              let sup: Array<{ idx: number; share: number }> = [];
+              if (z > EPS) {
+                const r = supportOf(wall, x, y, z, along, across);
+                if (!r || r.support < minSupport - EPS || r.overhang > MAX_OVERHANG + EPS) {
+                  if (i === 0) ok = false;
+                  break;
+                }
+                sup = r.touching.map((t) => ({ idx: t.idx, share: t.a / r.area }));
+              }
+              const pick = same.find((b) => !picks.includes(b) && kg + b.weight <= trailer.maxPayloadKg + EPS && (!sup.length || loadFits(placed, sup, b.weight)));
+              // A tall, narrow stack must lean on something: a neighbour or the sidewall.
+              const base = sup.length ? Math.max(...sup.map((t) => placed[t.idx].colBase)) : Math.min(along, across);
+              const tower = z + box.h > TOWER_RATIO * Math.min(base, Math.max(along, across)) + EPS && !braced(wall, y, z, x, along, across, box.h);
+              if (!pick || tower) {
+                if (i === 0) ok = false;
                 break;
               }
-              area += dx * dy;
-              touching.push({ idx: k, a: dx * dy });
+              picks.push(pick);
+              supports.push(sup);
+              kg += pick.weight;
+              // Count this box's weight before checking the next one in the row (they may share a box below).
+              applyLoad(placed, sup, pick.weight);
             }
-            if (blocked) continue;
-            support = area / (L * W);
-            if (support < minSupport - EPS) continue;
-            if (!coversFreight(hm, p.x, p.y, L, W)) continue;
-            // A tall, narrow stack must lean on something: a neighbour or the sidewall. The stack's
-            // base is the widest footprint it stands on at the floor.
-            let base = 0;
-            for (const t of touching) base = Math.max(base, placed[t.idx].colBase);
-            if (p.z + box.h > TOWER_RATIO * Math.min(base, Math.max(L, W))) {
-              const [gl, gr] = sideGaps(g, p.x, p.y, p.z, L, W, box.h, trailer.width);
-              if (gl > BRACE_GAP && gr > BRACE_GAP) continue;
-            }
-            for (const t of touching) supporters.push({ idx: t.idx, share: t.a / area });
-            if (!loadFits(placed, supporters, box.weight)) continue;
+            picks.forEach((b, i) => applyLoad(placed, supports[i], -b.weight));
+            if (!ok || !picks.length) continue;
+            const filled = picks.length * along;
+            const newTop = z + box.h;
+            const neighbour = (s > 0 && Math.abs(wall.top[s - 1] - newTop) <= LEVEL) || (s + n < nLanes && Math.abs(wall.top[s + n] - newTop) <= LEVEL);
+            const level = cap - newTop <= LEVEL + EPS || neighbour ? 0 : cap - newTop < minH - EPS ? 2 : 1;
+            const score = [
+              onlyDelicate ? cap - newTop : 0, // a carton that carries nothing goes as high as it can
+              z <= EPS && wall.depth > 2 * LANE + EPS && !palletDepth(box) && left.some((b) => palletDepth(b)) ? 1 : 0, // pallets take a pallet wall's floor first
+              wall.depth - filled > TIGHT + EPS ? 1 : 0, // fills the wall's depth
+              layerH === undefined || Math.abs(layerH - box.h) <= EPS ? 0 : 1, // same height as the level it starts on
+              level, // top level with a neighbour or the wall height, and no headroom too small to use
+              run.e - run.s + 1 - n, // closes the surface's width
+              s - run.s, // from the left of the surface
+              -(along * across * box.h * picks.length), // biggest first
+            ];
+            if (!best || lexLess(score, best.score)) best = { wall, item, s, n, y, z, picks, supports, score };
           }
-          best = { p, box, L, W, rotated, support, supporters, fit };
         }
-      }
-      if (best) return best;
-    }
-    return null;
-  };
-
-  const place = (c: Candidate, left: PackBox[]) => {
-    const { p, box, L, W, rotated, support, supporters } = c;
-    // Take the heaviest box of that shape still waiting: heavy freight low.
-    let pick = left.indexOf(box);
-    for (let i = 0; i < left.length; i++) {
-      const b = left[i];
-      if (b.l === box.l && b.w === box.w && b.h === box.h && b.fragile === box.fragile && b.highValue === box.highValue && b.maxStackKg === box.maxStackKg && b.weight > left[pick].weight) {
-        if (b.weight + totalWeight > trailer.maxPayloadKg + EPS) continue;
-        if (supporters.length && !loadFits(placed, supporters, b.weight)) continue;
-        pick = i;
+        if (best && !onlyDelicate) return best;
+        if (best && (!topmost || lexLess(best.score, topmost.score))) topmost = best;
       }
     }
-    const chosen = left.splice(pick, 1)[0];
-    const rec: Internal = {
-      boxId: chosen.id,
-      stopId: chosen.stopId,
-      step: placed.length,
-      x: p.x,
-      y: p.y,
-      z: p.z,
-      l: L,
-      w: W,
-      h: chosen.h,
-      rotated,
-      weight: chosen.weight,
-      support: Math.min(1, support),
-      restsOn: supporters.map((sp) => placed[sp.idx].boxId),
-      colBase: supporters.length ? Math.max(...supporters.map((sp) => placed[sp.idx].colBase)) : Math.min(L, W),
-      maxStackKg: chosen.maxStackKg,
-      loadAboveKg: 0,
-      noStack: chosen.fragile || chosen.highValue,
-      supporters,
-    };
-    applyLoad(placed, supporters, chosen.weight);
-    placed.push(rec);
-    addToGeo(g, rec.x, rec.x + rec.l, rec.y, rec.y + rec.w, rec.z, rec.z + rec.h);
-    raise(hm, rec);
-    totalWeight += chosen.weight;
-    volume += L * W * chosen.h;
-    points = nextPoints(points, rec, placed);
+    return topmost;
   };
 
-  // Smallest box height among the stops loaded after each stop.
+  const place = (c: Choice, left: PackBox[]) => {
+    const { wall, item, y, z, picks, supports } = c;
+    picks.forEach((chosen, i) => {
+      const sup = supports[i];
+      const x = wall.x + i * item.along;
+      const rec: Internal = {
+        boxId: chosen.id,
+        stopId: chosen.stopId,
+        step: placed.length,
+        x,
+        y,
+        z,
+        l: item.along,
+        w: item.across,
+        h: chosen.h,
+        rotated: item.rotated,
+        weight: chosen.weight,
+        support: z > EPS ? Math.min(1, supportOf(wall, x, y, z, item.along, item.across)?.support ?? 1) : 1,
+        restsOn: sup.map((t) => placed[t.idx].boxId),
+        colBase: sup.length ? Math.max(...sup.map((t) => placed[t.idx].colBase)) : Math.min(item.along, item.across),
+        maxStackKg: chosen.maxStackKg,
+        loadAboveKg: 0,
+        noStack: delicateOf(chosen),
+        supporters: sup,
+      };
+      applyLoad(placed, sup, chosen.weight);
+      wall.boxes.push(placed.length);
+      placed.push(rec);
+      left.splice(left.indexOf(chosen), 1);
+      totalWeight += chosen.weight;
+      volume += item.along * item.across * chosen.h;
+    });
+    if (!wall.layer.has(z)) wall.layer.set(z, item.box.h);
+    for (let k = c.s; k < c.s + c.n; k++) {
+      wall.top[k] = z + item.box.h;
+      if (delicateOf(item.box)) wall.closed[k] = true;
+    }
+  };
+
+  // Smallest box height among each stop and the stops loaded after it.
   const laterH: number[] = new Array(stops.length + 1).fill(Infinity);
   for (let i = stops.length - 1; i >= 0; i--) laterH[i] = Math.min(laterH[i + 1], ...stops[i].map((b) => b.h));
-  let laterMinH = Infinity;
+
+  if (stops.length) openWall(0, Math.min(depthFor(stops[0]), trailer.length));
   for (let si = 0; si < stops.length; si++) {
-    const stop = stops[si];
-    laterMinH = laterH[si + 1];
-    const left = stop.slice();
+    const left = stops[si].slice();
     while (left.length) {
       if (left.every((b) => totalWeight + b.weight > trailer.maxPayloadKg + EPS)) {
         for (const b of left) overflow.push({ boxId: b.id, stopId: b.stopId, reason: "payload" });
         break;
       }
-      if (wallEnd === 0) openWall(left);
-      let c = tryPlace(left, wallEnd);
-      while (!c && wallEnd < trailer.length - EPS) {
-        openWall(left);
-        c = tryPlace(left, wallEnd);
+      const minH = Math.min(laterH[si + 1], ...left.map((b) => b.h));
+      let c = choose(left, minH);
+      const last = walls[walls.length - 1];
+      if (!c && last.boxes.length) {
+        // The open walls can take nothing more of this stop: start the next one behind them.
+        const x = last.x + last.depth;
+        const d = Math.min(depthFor(left), trailer.length - x);
+        if (d >= Math.min(...left.map((b) => Math.min(b.l, b.w))) - EPS) {
+          openWall(x, d);
+          c = choose(left, minH);
+        }
       }
       if (!c) {
         // The trailer is full for this stop: what is left goes to the next truck.
@@ -624,7 +531,20 @@ function packOnce(order: readonly PackBox[], trailer: TrailerSpec, minSupport: n
 
   const cogX = totalWeight > 0 ? placed.reduce((sum, o) => sum + o.weight * (o.x + o.l / 2), 0) / totalWeight : trailer.length / 2;
   const mid = ((trailer.cogBand[0] + trailer.cogBand[1]) / 2) * trailer.length;
-  return { order: order.slice(), strategy, placed, overflow, volume, weight: totalWeight, cogMiss: Math.abs(cogX - mid), work: g.visits };
+  const frac = cogX / trailer.length;
+  const securement = secureLoad(placed, stopOrder, trailer);
+  const dunnage = [...securement.airbags, ...securement.voidFill].reduce((s, d) => s + d.l * d.w * d.h, 0);
+  return {
+    cap,
+    placed,
+    overflow,
+    volume,
+    weight: totalWeight,
+    cogMiss: Math.abs(cogX - mid),
+    inBand: totalWeight === 0 || (frac >= trailer.cogBand[0] - EPS && frac <= trailer.cogBand[1] + EPS),
+    dunnage,
+    securement,
+  };
 }
 
 function finish(run: Attempt, overflow: OverflowBox[], stopOrder: readonly string[], trailer: TrailerSpec): LoadPlan {
@@ -655,24 +575,25 @@ function finish(run: Attempt, overflow: OverflowBox[], stopOrder: readonly strin
   const cogFraction = cogX / trailer.length;
   const tandemShare = Math.min(1, Math.max(0, (cogX - trailer.kingpinX) / (trailer.tandemX - trailer.kingpinX)));
   const binding: Binding = overflow.some((o) => o.reason === "payload") ? "payload" : overflow.length ? "space" : null;
+  const placements: Placement[] = placed.map((o) => ({
+    boxId: o.boxId,
+    stopId: o.stopId,
+    step: o.step,
+    x: o.x,
+    y: o.y,
+    z: o.z,
+    l: o.l,
+    w: o.w,
+    h: o.h,
+    rotated: o.rotated,
+    weight: o.weight,
+    support: o.support,
+    restsOn: o.restsOn,
+  }));
 
   return {
     trailer,
-    placements: placed.map((o) => ({
-      boxId: o.boxId,
-      stopId: o.stopId,
-      step: o.step,
-      x: o.x,
-      y: o.y,
-      z: o.z,
-      l: o.l,
-      w: o.w,
-      h: o.h,
-      rotated: o.rotated,
-      weight: o.weight,
-      support: o.support,
-      restsOn: o.restsOn,
-    })),
+    placements,
     overflow,
     zones,
     totalWeightKg: Math.round(totalWeight * 10) / 10,
@@ -684,7 +605,8 @@ function finish(run: Attempt, overflow: OverflowBox[], stopOrder: readonly strin
     tandemShare,
     shiftIn,
     binding,
-    securement: secureLoad(placed, stopOrder, trailer),
+    wallHeight: run.cap,
+    securement: shiftIn ? secureLoad(placements, stopOrder, trailer) : run.securement,
   };
 }
 
@@ -696,14 +618,18 @@ function lexLess(a: number[], b: number[]) {
   return false;
 }
 
-/** Would adding `kg` on top of these supporters exceed any stack limit, all the way down? */
+/** Would adding `kg` on top of these supporters exceed any stack limit, all the way down? Weight
+ * reaching one box by two paths (a box resting on two stacks that share a base) counts twice. */
 function loadFits(placed: Internal[], supporters: Array<{ idx: number; share: number }>, kg: number): boolean {
-  for (const s of supporters) {
-    const o = placed[s.idx];
-    const add = kg * s.share;
-    if (o.loadAboveKg + add > o.maxStackKg + EPS) return false;
-    if (!loadFits(placed, o.supporters, add)) return false;
-  }
+  const add = new Map<number, number>();
+  const spread = (sup: Array<{ idx: number; share: number }>, w: number) => {
+    for (const s of sup) {
+      add.set(s.idx, (add.get(s.idx) ?? 0) + w * s.share);
+      spread(placed[s.idx].supporters, w * s.share);
+    }
+  };
+  spread(supporters, kg);
+  for (const [idx, w] of add) if (placed[idx].loadAboveKg + w > placed[idx].maxStackKg + EPS) return false;
   return true;
 }
 
@@ -714,43 +640,4 @@ function applyLoad(placed: Internal[], supporters: Array<{ idx: number; share: n
     o.loadAboveKg += add;
     applyLoad(placed, o.supporters, add);
   }
-}
-
-/**
- * Add the three extreme points of a new box (the side ones also dropped to the surface below),
- * and drop points the new box makes useless: inside it, behind it (it blocks the way to the door)
- * or under it.
- */
-function nextPoints(points: Point[], b: Internal, placed: Internal[]): Point[] {
-  const cand: Point[] = [
-    { x: b.x + b.l, y: b.y, z: b.z },
-    { x: b.x, y: b.y + b.w, z: b.z },
-    { x: b.x, y: b.y, z: b.z + b.h, sw: b.w },
-  ];
-  for (const c of cand.slice(0, 2)) {
-    if (c.z <= EPS) continue;
-    let floor = 0;
-    for (const o of placed) {
-      const top = o.z + o.h;
-      if (top <= c.z + EPS && top > floor && c.x >= o.x - EPS && c.x < o.x + o.l - EPS && c.y >= o.y - EPS && c.y < o.y + o.w - EPS) floor = top;
-    }
-    if (floor < c.z - EPS) cand.push({ x: c.x, y: c.y, z: floor });
-  }
-
-  // Coordinates are whole or half inches, so a point packs into one number.
-  const seen = new Set<number>();
-  const out: Point[] = [];
-  const inY = (p: Point) => p.y >= b.y - EPS && p.y < b.y + b.w - EPS;
-  const inZ = (p: Point) => p.z >= b.z - EPS && p.z < b.z + b.h - EPS;
-  const inX = (p: Point) => p.x >= b.x - EPS && p.x < b.x + b.l - EPS;
-  for (const p of [...points, ...cand]) {
-    const key = (Math.round(p.x * 8) * 1024 + Math.round(p.y * 8)) * 1024 + Math.round(p.z * 8);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    if (inY(p) && inZ(p) && (inX(p) || b.x >= p.x - EPS)) continue; // inside the box, or behind it
-    if (inX(p) && inY(p) && b.z >= p.z - EPS) continue; // under it
-    out.push(p);
-  }
-  // Lowest first, then nearest the nose, then nearest the left wall: walls build in level tiers.
-  return out.sort((a, c) => a.z - c.z || a.x - c.x || a.y - c.y);
 }

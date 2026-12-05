@@ -7,7 +7,8 @@ import * as THREE from "three";
 
 import type { Model } from "@/lib/model";
 import type { Placement } from "@/lib/packing/pack";
-import { ACCENT, INK, stopColor } from "@/lib/palette";
+import type { Dunnage } from "@/lib/packing/secure";
+import { ACCENT, AIRBAG, INK, stopColor, VOID_FILL } from "@/lib/palette";
 
 /** Scene units are feet; the packer works in inches. */
 const S = 1 / 12;
@@ -29,21 +30,28 @@ function BoxMesh({ p, color, opacity, current, fragile, highValue, L, W }: {
   const cz = (p.y + p.w / 2) * S - (W * S) / 2;
   const transparent = opacity < 1;
   const tape = 2.5 * S;
+  // Out of focus, a box is drawn as its outline only, so the freight in focus shows through.
+  if (transparent)
+    return (
+      <mesh geometry={unitBox} position={[cx, cy, cz]} scale={[p.l * S - 0.02, p.h * S - 0.02, p.w * S - 0.02]}>
+        <Edges color={color} transparent opacity={opacity} />
+      </mesh>
+    );
   return (
     <group position={[cx, cy, cz]}>
       <mesh geometry={unitBox} scale={[p.l * S - 0.02, p.h * S - 0.02, p.w * S - 0.02]}>
-        <meshStandardMaterial color={color} transparent={transparent} opacity={opacity} depthWrite={!transparent} roughness={0.9} metalness={0} />
-        <Edges color={current ? ACCENT : fragile || highValue ? INK : "#1b1e21"} lineWidth={current ? 2.5 : 1} transparent opacity={transparent ? opacity : current ? 1 : 0.55} />
+        <meshStandardMaterial color={color} roughness={0.9} metalness={0} />
+        <Edges color={current ? ACCENT : fragile || highValue ? INK : "#1b1e21"} lineWidth={current ? 2.5 : 1} transparent opacity={current ? 1 : 0.55} />
       </mesh>
       {fragile || highValue ? (
         <group position={[0, (p.h * S) / 2 + 0.006, 0]}>
           {/* Tape band across the top: fragile has one band, high value a cross. */}
           <mesh geometry={unitBox} scale={[tape, 0.01, p.w * S - 0.02]}>
-            <meshBasicMaterial color="#efe9dc" transparent={transparent} opacity={opacity} />
+            <meshBasicMaterial color="#efe9dc" />
           </mesh>
           {highValue ? (
             <mesh geometry={unitBox} scale={[p.l * S - 0.02, 0.012, tape]}>
-              <meshBasicMaterial color="#efe9dc" transparent={transparent} opacity={opacity} />
+              <meshBasicMaterial color="#efe9dc" />
             </mesh>
           ) : null}
         </group>
@@ -52,30 +60,36 @@ function BoxMesh({ p, color, opacity, current, fragile, highValue, L, W }: {
   );
 }
 
-/** Dunnage airbags (soft pale blocks) and the load bar across the open face, shown once the load is on. */
-function Securement({ model, L, W }: { model: Model; L: number; W: number }) {
-  const { airbags, loadBars } = model.plan.securement;
-  const door = loadBars.find((b) => b.afterStopId === null);
+/** Airbags and void fill, each a solid block, and the load bars across the trailer, put in as the load goes in. */
+function Securement({ model, step, L, W, faded }: { model: Model; step: number; L: number; W: number; faded: boolean }) {
+  const { airbags, voidFill, loadBars, stepBars } = model.plan.securement;
+  const total = model.plan.placements.length;
+  const door = step >= total ? loadBars.find((b) => b.afterStopId === null) : undefined;
+  const block = (d: Dunnage, i: number) => {
+    const color = d.kind === "airbag" ? AIRBAG : VOID_FILL;
+    return (
+      <mesh
+        key={`${d.kind}${i}`}
+        geometry={unitBox}
+        position={[(d.x + d.l / 2) * S - (L * S) / 2, (d.z + d.h / 2) * S, (d.y + d.w / 2) * S - (W * S) / 2]}
+        scale={[Math.max(0.03, d.l * S - 0.02), Math.max(0.03, d.h * S - 0.02), Math.max(0.03, d.w * S - 0.02)]}
+      >
+        {faded ? null : <meshStandardMaterial color={color} roughness={1} metalness={0} />}
+        <Edges color={INK} transparent opacity={faded ? 0.12 : 0.35} />
+      </mesh>
+    );
+  };
+  const bar = (x: number, z: number, key: string) => (
+    <mesh key={key} geometry={unitBox} position={[(x + 1) * S - (L * S) / 2, z * S, 0]} scale={[2 * S, 2 * S, W * S - 0.02]}>
+      <meshStandardMaterial color={INK} roughness={0.6} metalness={0.2} transparent={faded} opacity={faded ? 0.25 : 1} />
+    </mesh>
+  );
   return (
     <group>
-      {airbags.map((a, i) => (
-        <mesh
-          key={i}
-          geometry={unitBox}
-          position={[(a.x + a.l / 2) * S - (L * S) / 2, (a.z + a.h / 2) * S, (a.y + a.w / 2) * S - (W * S) / 2]}
-          scale={[Math.max(0.05, a.l * S - 0.04), a.h * S - 0.04, Math.max(0.05, a.w * S - 0.04)]}
-        >
-          {/* Bags on the open near side would hide the load, so they are drawn fainter. */}
-          <meshStandardMaterial color="#e6dfcf" transparent opacity={a.y + a.w >= W - 0.5 ? 0.18 : 0.5} depthWrite={false} roughness={1} />
-        </mesh>
-      ))}
-      {door
-        ? door.heights.map((h, i) => (
-            <mesh key={i} geometry={unitBox} position={[(door.x + 1) * S - (L * S) / 2, h * S, 0]} scale={[2 * S, 2 * S, W * S - 0.02]}>
-              <meshStandardMaterial color={INK} roughness={0.6} metalness={0.2} />
-            </mesh>
-          ))
-        : null}
+      {airbags.filter((d) => d.step <= step).map(block)}
+      {voidFill.filter((d) => d.step <= step).map(block)}
+      {stepBars.filter((b) => b.step <= step).map((b, i) => bar(b.x, b.z, `s${i}`))}
+      {door ? door.heights.map((h, i) => bar(door.x, h, `d${i}`)) : null}
     </group>
   );
 }
@@ -227,7 +241,7 @@ export const TrailerView = memo(function TrailerView({
         {model.plan.placements.slice(0, step).map((p, i) => {
           const box = model.boxById.get(p.boxId)!;
           const inFocus = !focus || p.stopId === focus;
-          const opacity = inFocus ? 1 : xray ? 0.07 : 0.22;
+          const opacity = inFocus ? 1 : xray ? 0.18 : 0.45;
           return (
             <BoxMesh
               key={p.boxId}
@@ -242,7 +256,7 @@ export const TrailerView = memo(function TrailerView({
             />
           );
         })}
-        {step >= model.plan.placements.length && model.plan.placements.length ? <Securement model={model} L={t.length} W={t.width} /> : null}
+        {model.plan.placements.length ? <Securement model={model} step={step} L={t.length} W={t.width} faded={!!focus} /> : null}
         <OrbitControls makeDefault target={[0, 3.5, 0]} enablePan={false} minDistance={12} maxDistance={160} maxPolarAngle={Math.PI / 2 - 0.05} />
         <TouchPolicy fills={!coarse} />
       </Canvas>
